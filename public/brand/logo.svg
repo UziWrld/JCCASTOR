@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#14161A" stroke="#262A31" stroke-width="2"/>
+  <path d="M12 31 32 14l20 17" stroke="#E86A17" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 30v19h26V30" stroke="#2B4C65" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M26 49V37h12v12" fill="#C68A38"/>
+  <rect x="29" y="40" width="6" height="5" fill="#0A0A0B"/>
+  <circle cx="32" cy="24" r="3" fill="#F8F8F7"/>
+  <text x="76" y="27" font-family="Arial Narrow, sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#E86A17">PVC</text>
+  <text x="76" y="50" font-family="Arial Narrow, sans-serif" font-size="25" font-weight="700" letter-spacing="1" fill="#F8F8F7">JC CASTOR</text>
+</svg>

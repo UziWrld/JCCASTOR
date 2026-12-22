@@ -1,0 +1,23 @@
+# Proveedor de datos: d1 | supabase
+DATA_PROVIDER=d1
+
+# Autenticación local admin (solo para modo D1 sin Cloudflare Access)
+# En producción usar Cloudflare Access o `wrangler secret put`
+ADMIN_EMAIL=admin@pvcjccastor.com
+ADMIN_PASSWORD=cambiar-esta-clave-local
+ADMIN_JWT_SECRET=cambiar-este-secreto-largo-hs256
+
+# Supabase (solo si DATA_PROVIDER=supabase)
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+SUPABASE_JWT_SECRET=
+
+# Cloudflare Access (opcional, recomendado en producción con D1)
+CF_ACCESS_TEAM_DOMAIN=
+CF_ACCESS_AUD=
+
+# Seguridad / antispam / origen
+TURNSTILE_SECRET_KEY=
+R2_PUBLIC_BASE_URL=
+ALLOWED_ORIGIN=http://localhost:5173
+IP_HASH_SALT=jc-castor-local-salt

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#EAEAE7"/>
+  <rect x="70" y="90" width="660" height="420" rx="8" fill="#14161A"/>
+  <rect x="110" y="135" width="580" height="58" fill="#7D4C27"/>
+  <rect x="110" y="203" width="580" height="58" fill="#6D4120"/>
+  <rect x="110" y="271" width="580" height="58" fill="#8A552D"/>
+  <rect x="110" y="339" width="580" height="58" fill="#6A3E1D"/>
+  <path d="M120,165 Q280,145 480,175 T680,158 M120,235 Q320,215 510,242 T680,226 M120,300 Q300,282 520,310 T680,295" stroke="#4D2C13" stroke-width="2" opacity="0.7"/>
+  <rect x="110" y="428" width="160" height="42" rx="6" fill="#E86A17"/>
+  <text x="190" y="455" text-anchor="middle" font-family="Arial Narrow, sans-serif" font-size="18" font-weight="700" fill="#0A0A0B">NOGAL PVC</text>
+  <text x="690" y="455" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#F8F8F7">Machihembrado · 25 cm × 6 m</text>
+</svg>

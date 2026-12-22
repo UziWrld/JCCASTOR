@@ -1,0 +1,217 @@
+import { useRef, useState } from "react";
+import { Link, NavLink } from "react-router";
+import { Menu, ClipboardList, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { StoreStatusBadge } from "@/components/layout/StoreStatusBadge";
+import { useQuoteStore } from "@/features/quote/useQuoteStore";
+import { gsap, GSAP_MEDIA, useGSAP, type GsapConditions } from "@/lib/gsap";
+import { cn } from "@/lib/utils";
+
+const NAV_LINKS = [
+  { to: "/", label: "Inicio", end: true },
+  { to: "/catalogo", label: "Catálogo" },
+  { to: "/nosotros", label: "Nosotros" },
+  { to: "/contacto", label: "Contacto" },
+];
+
+export function Navbar() {
+  const headerRef = useRef<HTMLElement>(null);
+  const prevCountRef = useRef<number | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const lineCount = useQuoteStore((s) => s.lines.length);
+  const setQuoteOpen = useQuoteStore((s) => s.setOpen);
+
+  useGSAP(
+    () => {
+      if (prevCountRef.current === null) {
+        prevCountRef.current = lineCount;
+        return;
+      }
+      if (prevCountRef.current === lineCount) return;
+      prevCountRef.current = lineCount;
+
+      if (window.matchMedia(GSAP_MEDIA.reduceMotion).matches) return;
+
+      gsap.fromTo(
+        ".js-quote-badge",
+        { scale: 1.45 },
+        {
+          scale: 1,
+          duration: 0.42,
+          ease: "back.out(2.4)",
+          overwrite: "auto",
+        },
+      );
+    },
+    { scope: headerRef, dependencies: [lineCount] },
+  );
+
+  useGSAP(
+    () => {
+      if (!menuOpen) return;
+      if (window.matchMedia(GSAP_MEDIA.reduceMotion).matches) return;
+      gsap.from(".js-mobile-menu-item", {
+        x: -12,
+        autoAlpha: 0,
+        duration: 0.25,
+        stagger: 0.04,
+        ease: "power2.out",
+      });
+    },
+    { scope: headerRef, dependencies: [menuOpen] },
+  );
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(
+        GSAP_MEDIA,
+        (context) => {
+          const { reduceMotion } =
+            (context.conditions as GsapConditions | undefined) ?? {};
+          if (reduceMotion) return;
+
+          gsap.fromTo(
+            ".js-scroll-progress",
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              ease: "none",
+              transformOrigin: "left center",
+              scrollTrigger: {
+                start: 0,
+                end: "max",
+                scrub: 0.2,
+              },
+            },
+          );
+        },
+        headerRef,
+      );
+    },
+    { scope: headerRef },
+  );
+
+  return (
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 bg-carbon-950/95 backdrop-blur text-paper-50 border-b border-graphite-700"
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <Link
+          to="/"
+          className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-brand-500 rounded-md"
+          aria-label="PVC JC CASTOR — Inicio"
+        >
+          <img
+            src="/brand/logo.svg"
+            alt="PVC JC CASTOR"
+            width={168}
+            height={42}
+            className="h-10 w-auto"
+          />
+        </Link>
+
+        <nav
+          aria-label="Navegación principal"
+          className="hidden md:flex items-center gap-1"
+        >
+          {NAV_LINKS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                cn(
+                  "px-3 py-2 text-sm font-medium rounded-md transition-colors min-h-11 inline-flex items-center",
+                  isActive
+                    ? "text-brand-500 bg-graphite-900"
+                    : "text-paper-50/90 hover:text-white hover:bg-graphite-900/70",
+                )
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2 sm:gap-3">
+          <StoreStatusBadge dark className="hidden lg:inline-flex" />
+
+          <Button
+            type="button"
+            onClick={() => setQuoteOpen(true)}
+            className="px-3 sm:px-4"
+            aria-label={`Abrir cotizador (${lineCount} productos)`}
+          >
+            <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">Cotizar</span>
+            <span
+              aria-live="polite"
+              className="js-quote-badge inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-carbon-950 px-1.5 text-xs font-bold text-paper-50 tabular-nums"
+            >
+              {lineCount}
+            </span>
+          </Button>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-md border border-graphite-700 text-paper-50 hover:bg-graphite-900 cursor-pointer"
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav
+          aria-label="Menú móvil"
+          className="md:hidden border-t border-graphite-700 bg-graphite-900 px-4 py-3 space-y-1"
+        >
+          <div className="pb-2 js-mobile-menu-item">
+            <StoreStatusBadge dark />
+          </div>
+          {NAV_LINKS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              onClick={() => setMenuOpen(false)}
+              className={({ isActive }) =>
+                cn(
+                  "js-mobile-menu-item flex min-h-11 items-center rounded-md px-3 text-base font-medium",
+                  isActive
+                    ? "bg-carbon-950 text-brand-500"
+                    : "text-paper-50 hover:bg-carbon-950/60",
+                )
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+          <NavLink
+            to="/cotizar"
+            onClick={() => setMenuOpen(false)}
+            className="js-mobile-menu-item flex min-h-11 items-center rounded-md px-3 text-base font-medium text-paper-50 hover:bg-carbon-950/60"
+          >
+            Ver página de cotizador ({lineCount})
+          </NavLink>
+        </nav>
+      )}
+
+      {/* Barra fluida de progreso de lectura */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none h-[2px] w-full bg-transparent overflow-hidden"
+      >
+        <div
+          className="js-scroll-progress h-full w-full bg-brand-500 origin-left scale-x-0"
+          style={{ willChange: "transform" }}
+        />
+      </div>
+    </header>
+  );
+}

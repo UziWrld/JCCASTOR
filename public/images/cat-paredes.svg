@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#14161A"/>
+  <rect x="0" y="0" width="400" height="420" fill="#7C4B27"/>
+  <g stroke="#3F230E" stroke-width="10">
+    <line x1="25" y1="0" x2="25" y2="420"/><line x1="65" y1="0" x2="65" y2="420"/>
+    <line x1="105" y1="0" x2="105" y2="420"/><line x1="145" y1="0" x2="145" y2="420"/>
+    <line x1="185" y1="0" x2="185" y2="420"/><line x1="225" y1="0" x2="225" y2="420"/>
+    <line x1="265" y1="0" x2="265" y2="420"/><line x1="305" y1="0" x2="305" y2="420"/>
+    <line x1="345" y1="0" x2="345" y2="420"/><line x1="385" y1="0" x2="385" y2="420"/>
+  </g>
+  <rect x="400" y="0" width="400" height="420" fill="#E8E7E3"/>
+  <path d="M410,90 Q540,40 650,150 T800,260" stroke="#9AA1AA" stroke-width="4"/>
+  <path d="M400,280 Q560,210 700,340 T800,400" stroke="#B7BDC4" stroke-width="3"/>
+  <rect x="396" y="0" width="8" height="420" fill="#E86A17"/>
+  <rect x="0" y="420" width="800" height="180" fill="#14161A"/>
+  <text x="48" y="492" font-family="Arial Narrow, sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#E86A17">CATEGORÍA</text>
+  <text x="48" y="544" font-family="Arial Narrow, sans-serif" font-size="52" font-weight="700" fill="#F8F8F7">PAREDES WPC Y MÁRMOL UV</text>
+</svg>

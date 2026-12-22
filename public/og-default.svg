@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0A0A0B"/>
+  <rect x="0" y="540" width="1200" height="90" fill="#14161A"/>
+  <path d="M760 0h440v540H620L760 0Z" fill="#14161A"/>
+  <path d="M800 90h340M770 160h370M740 230h400M710 300h430M680 370h460" stroke="#262A31" stroke-width="6"/>
+  <path d="M860 90v360M960 90v360M1060 90v360" stroke="#2B4C65" stroke-width="4" opacity="0.6"/>
+  <rect x="80" y="130" width="76" height="76" rx="14" fill="#14161A" stroke="#E86A17" stroke-width="3"/>
+  <path d="M96 168 118 148l22 20" stroke="#E86A17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 166v24h28v-24" stroke="#2B4C65" stroke-width="4" stroke-linejoin="round"/>
+  <text x="180" y="160" font-family="Arial Narrow, sans-serif" font-size="28" font-weight="700" letter-spacing="4" fill="#E86A17">MATERIALES EN PVC</text>
+  <text x="180" y="198" font-family="Arial Narrow, sans-serif" font-size="42" font-weight="700" fill="#F8F8F7">PVC JC CASTOR</text>
+  <text x="80" y="300" font-family="Arial Narrow, sans-serif" font-size="56" font-weight="700" fill="#F8F8F7">Techos, paredes, pisos,</text>
+  <text x="80" y="366" font-family="Arial Narrow, sans-serif" font-size="56" font-weight="700" fill="#E86A17">iluminación y accesorios</text>
+  <text x="80" y="430" font-family="Inter, Arial, sans-serif" font-size="24" fill="#B0B5BD">Al detal y por mayor · Cotiza directo por WhatsApp</text>
+  <text x="80" y="592" font-family="Inter, Arial, sans-serif" font-size="20" fill="#F8F8F7">Calle 32 # 21-15, Bucaramanga, Santander · WhatsApp 310 4192066</text>
+</svg>

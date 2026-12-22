@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#EAEAE7"/>
+  <rect x="70" y="90" width="660" height="420" rx="8" fill="#FFFFFF" stroke="#D6D6D3" stroke-width="2"/>
+  <rect x="110" y="135" width="580" height="58" fill="#F4F4F2" stroke="#DCDCD8"/>
+  <rect x="110" y="203" width="580" height="58" fill="#ECECE9" stroke="#DCDCD8"/>
+  <rect x="110" y="271" width="580" height="58" fill="#F4F4F2" stroke="#DCDCD8"/>
+  <rect x="110" y="339" width="580" height="58" fill="#ECECE9" stroke="#DCDCD8"/>
+  <rect x="110" y="428" width="160" height="42" rx="6" fill="#0A0A0B"/>
+  <text x="190" y="455" text-anchor="middle" font-family="Arial Narrow, sans-serif" font-size="18" font-weight="700" fill="#E86A17">PVC 8 MM</text>
+  <text x="690" y="455" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#2B4C65">Blanco Mate · 25 cm × 6 m</text>
+</svg>
