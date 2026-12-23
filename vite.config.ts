@@ -26,8 +26,12 @@ export default defineConfig({
             codeSplitting: {
               groups: [
                 {
+                  name: "three-vendor",
+                  test: /node_modules[\\/](three|@react-three|three-stdlib)[\\/]/,
+                },
+                {
                   name: "gsap-vendor",
-                  test: /node_modules[\\/](gsap|@gsap)[\\/]/,
+                  test: /node_modules[\\/](gsap|@gsap|lenis)[\\/]/,
                 },
                 {
                   name: "react-vendor",

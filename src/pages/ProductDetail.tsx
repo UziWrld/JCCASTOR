@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import {
-  AlertTriangle,
+  ArrowRight,
   ChevronRight,
   ClipboardList,
   MessageCircle,
@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Gallery } from "@/components/catalog/Gallery";
-import { ModalityToggle } from "@/components/catalog/ModalityToggle";
+import { ProductCard } from "@/components/catalog/ProductCard";
 import { SpecsTable } from "@/components/catalog/SpecsTable";
 import { VariantPicker } from "@/components/catalog/VariantPicker";
 import { WasteCalculator } from "@/components/quote/WasteCalculator";
@@ -21,21 +21,35 @@ import { Seo } from "@/components/seo/Seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { DEFAULT_SITE_SETTINGS } from "@/config/business";
 import { env } from "@/config/env";
-import { useProductBySlug, useSiteSettings } from "@/features/catalog/queries";
+import {
+  useProductBySlug,
+  useProducts,
+  useSiteSettings,
+} from "@/features/catalog/queries";
 import { useQuoteStore } from "@/features/quote/useQuoteStore";
 import { formatCOP, UNIT_LABELS } from "@/lib/format";
 import { gsap, GSAP_MEDIA, useGSAP } from "@/lib/gsap";
-import { needsMoreForWholesale, pickUnitPrice } from "@/lib/quote/calc";
 import { buildProductInquiryUrl } from "@/lib/quote/whatsapp";
 import { buildProductJsonLd } from "@/server/seo/jsonld";
 
+const COMPLEMENTARY_CATEGORY: Record<string, string> = {
+  "techos-pvc": "techos-pvc",
+  paredes: "accesorios-perfiles",
+  pisos: "pisos",
+  iluminacion: "techos-pvc",
+  "accesorios-perfiles": "paredes",
+};
+
 export function ProductDetail() {
-  const detailRef = useRef<HTMLDivElement>(null);
   const { slug } = useParams<{ slug: string }>();
+  return <ProductDetailContent key={slug ?? "none"} slug={slug} />;
+}
+
+function ProductDetailContent({ slug }: { slug: string | undefined }) {
+  const detailRef = useRef<HTMLDivElement>(null);
   const { data: settings = DEFAULT_SITE_SETTINGS } = useSiteSettings();
   const { data: product, isLoading, isError } = useProductBySlug(slug);
 
-  const modality = useQuoteStore((s) => s.modality);
   const addLine = useQuoteStore((s) => s.addLine);
   const setQuoteOpen = useQuoteStore((s) => s.setOpen);
 
@@ -43,10 +57,21 @@ export function ProductDetail() {
     null,
   );
   const [qty, setQty] = useState(1);
+  const [qtyDraft, setQtyDraft] = useState<string | null>(null);
   const [calcMeta, setCalcMeta] = useState<{
     areaM2?: number;
     wastePercent?: number;
   }>({});
+
+  const complementaryCategory = product
+    ? COMPLEMENTARY_CATEGORY[product.category.slug]
+    : undefined;
+  const complementaryQuery = useProducts({
+    categorySlug: complementaryCategory,
+    page: 1,
+    pageSize: 4,
+    sort: "relevance",
+  });
 
   useGSAP(
     () => {
@@ -108,12 +133,8 @@ export function ProductDetail() {
       : undefined) ??
     product.variants[0] ??
     null;
-  const unitPrice = activeVariant
-    ? pickUnitPrice(activeVariant, modality, qty)
-    : null;
-  const wholesaleMinNeeded = activeVariant
-    ? needsMoreForWholesale(activeVariant, modality, qty)
-    : null;
+  const unitPrice = activeVariant?.priceRetail ?? null;
+  const subtotal = unitPrice != null ? unitPrice * qty : null;
 
   const variantLabel = activeVariant
     ? [activeVariant.finish, activeVariant.color, activeVariant.format]
@@ -126,6 +147,10 @@ export function ProductDetail() {
     product.name,
     activeVariant?.sku,
   );
+
+  const complementaryItems = (complementaryQuery.data?.items ?? [])
+    .filter((item) => item.id !== product.id)
+    .slice(0, 4);
 
   const handleAddToQuote = () => {
     if (!activeVariant) return;
@@ -158,7 +183,7 @@ export function ProductDetail() {
         description={
           product.seoDescription ??
           product.shortDesc ??
-          `${product.name} — cotiza al detal y por mayor por WhatsApp.`
+          `${product.name} — cotiza disponibilidad y cantidades por WhatsApp.`
         }
         path={`/producto/${product.slug}`}
         image={product.coverImageUrl ?? undefined}
@@ -166,7 +191,7 @@ export function ProductDetail() {
       />
       <JsonLd data={buildProductJsonLd(env.VITE_SITE_URL, product)} />
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-10 overflow-x-hidden">
+      <div className="mx-auto max-w-7xl px-4 pt-6 pb-28 sm:px-6 md:py-8 lg:px-8 space-y-10 overflow-x-hidden">
         {/* Breadcrumbs */}
         <nav
           aria-label="Migas de pan"
@@ -188,8 +213,14 @@ export function ProductDetail() {
 
         {/* Principal */}
         <div className="grid gap-8 lg:grid-cols-12 items-start">
-          <div className="js-detail-gallery min-w-0 lg:col-span-6">
-            <Gallery images={product.images} productName={product.name} />
+          <div className="js-detail-gallery min-w-0 lg:col-span-6 lg:sticky lg:top-20">
+            <Gallery
+              images={product.images}
+              productName={product.name}
+              categorySlug={product.category.slug}
+              productSlug={product.slug}
+              activeVariant={activeVariant}
+            />
           </div>
 
           <div className="min-w-0 lg:col-span-6 space-y-6">
@@ -200,7 +231,7 @@ export function ProductDetail() {
                   <Badge variant="default">Destacado</Badge>
                 )}
               </div>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase text-carbon-950">
+              <h1 className="font-display text-3xl sm:text-4xl font-bold text-carbon-950 leading-tight">
                 {product.name}
               </h1>
               {product.shortDesc && (
@@ -210,48 +241,28 @@ export function ProductDetail() {
               )}
             </div>
 
-            {/* Precio y modalidad */}
-            <div className="js-detail-block rounded-lg border border-stone-300 bg-white p-4 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-wide text-stone-500 block">
-                    Precio referencial (
-                    {modality === "mayor" ? "Por mayor" : "Al detal"})
-                  </span>
-                  <div className="font-display text-3xl font-bold text-carbon-950 tabular-nums">
-                    {unitPrice != null ? (
-                      <>
-                        {formatCOP(unitPrice)}{" "}
-                        <span className="font-sans text-sm font-normal text-stone-600">
-                          /{" "}
-                          {activeVariant
-                            ? UNIT_LABELS[activeVariant.saleUnit]
-                            : "und"}
-                        </span>
-                      </>
-                    ) : (
-                      <span className="text-brand-ink">Precio a consultar</span>
-                    )}
-                  </div>
+            {/* Precio estándar referencial */}
+            <div className="js-detail-block rounded-xl border border-stone-300 bg-white p-4 sm:p-5 space-y-2.5 shadow-card">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wide text-stone-500 block">
+                  Precio referencial
+                </span>
+                <div className="font-display text-3xl font-bold text-carbon-950 tabular-nums">
+                  {unitPrice != null ? (
+                    <>
+                      {formatCOP(unitPrice)}{" "}
+                      <span className="font-sans text-sm font-normal text-stone-600">
+                        /{" "}
+                        {activeVariant
+                          ? UNIT_LABELS[activeVariant.saleUnit]
+                          : "und"}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-brand-ink">Precio a consultar</span>
+                  )}
                 </div>
-                <ModalityToggle />
               </div>
-
-              {wholesaleMinNeeded != null && (
-                <div className="flex items-center gap-2 rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-[#7A4E0B]">
-                  <AlertTriangle
-                    className="h-4 w-4 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    Mínimo <strong>{wholesaleMinNeeded}</strong>{" "}
-                    {activeVariant
-                      ? UNIT_LABELS[activeVariant.saleUnit]
-                      : "und"}{" "}
-                    para precio por mayor. Se muestra precio detal referencial.
-                  </span>
-                </div>
-              )}
 
               <p className="text-xs text-stone-600">
                 {settings.quoteDisclaimer}
@@ -270,13 +281,14 @@ export function ProductDetail() {
               />
             </div>
 
-            {/* Calculadora de material */}
+            {/* Calculadora de material (Área m² o Largo × Ancho) */}
             {activeVariant?.coverageM2PerUnit != null && (
               <div className="js-detail-block">
                 <WasteCalculator
                   coveragePerUnit={activeVariant.coverageM2PerUnit}
                   saleUnit={activeVariant.saleUnit}
                   defaultWastePercent={settings.defaultWastePercent}
+                  unitPrice={unitPrice}
                   onApply={(res) => {
                     setQty(res.units);
                     setCalcMeta({
@@ -291,49 +303,82 @@ export function ProductDetail() {
               </div>
             )}
 
-            {/* Cantidad + CTAs */}
-            <div className="js-detail-block space-y-3">
-              <div className="flex items-center gap-3">
-                <span className="text-sm font-semibold text-carbon-950">
-                  Cantidad:
-                </span>
-                <div className="inline-flex items-center rounded-md border border-stone-300 bg-white p-0.5 focus-within:ring-2 focus-within:ring-brand-500 focus-within:ring-offset-1">
-                  <button
-                    type="button"
-                    onClick={() => setQty((q) => Math.max(1, q - 1))}
-                    aria-label="Disminuir cantidad"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-sm hover:bg-stone-100 cursor-pointer"
-                  >
-                    <Minus className="h-4 w-4" />
-                  </button>
-                  <input
-                    id="product-qty"
-                    name="qty"
-                    type="number"
-                    min={1}
-                    max={10000}
-                    inputMode="numeric"
-                    aria-label="Cantidad a cotizar"
-                    value={qty}
-                    onChange={(e) => {
-                      const val = Number(e.target.value);
-                      if (Number.isFinite(val) && val >= 1) setQty(val);
-                    }}
-                    className="h-10 w-16 text-center font-bold tabular-nums focus-visible:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setQty((q) => q + 1)}
-                    aria-label="Aumentar cantidad"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-sm hover:bg-stone-100 cursor-pointer"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </button>
-                </div>
-                {activeVariant && (
-                  <span className="text-sm text-stone-600">
-                    {UNIT_LABELS[activeVariant.saleUnit]}
+            {/* Cantidad + Subtotal en tiempo real + CTAs */}
+            <div className="js-detail-block space-y-3.5 rounded-xl border border-stone-300 bg-white p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="text-sm font-semibold text-carbon-950">
+                    Cantidad:
                   </span>
+                  <div className="inline-flex items-center rounded-md border border-stone-300 bg-white p-0.5 focus-within:ring-2 focus-within:ring-brand-500 focus-within:ring-offset-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQtyDraft(null);
+                        setCalcMeta({});
+                        setQty((q) => Math.max(1, q - 1));
+                      }}
+                      aria-label="Disminuir cantidad"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-sm hover:bg-stone-100 cursor-pointer"
+                    >
+                      <Minus className="h-4 w-4" />
+                    </button>
+                    <input
+                      id="product-qty"
+                      name="qty"
+                      type="text"
+                      inputMode="numeric"
+                      aria-label="Cantidad a cotizar"
+                      value={qtyDraft ?? String(qty)}
+                      onChange={(e) => {
+                        const raw = e.target.value.replace(/[^\d]/g, "");
+                        setQtyDraft(raw);
+                        setCalcMeta({});
+                        const val = Number(raw);
+                        if (Number.isInteger(val) && val >= 1 && val <= 10000) {
+                          setQty(val);
+                        }
+                      }}
+                      onBlur={() => {
+                        const parsed = Number(qtyDraft ?? qty);
+                        const clamped =
+                          Number.isFinite(parsed) && parsed >= 1
+                            ? Math.min(10000, Math.floor(parsed))
+                            : 1;
+                        setQty(clamped);
+                        setQtyDraft(null);
+                      }}
+                      className="h-11 w-16 text-center font-bold tabular-nums focus-visible:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQtyDraft(null);
+                        setCalcMeta({});
+                        setQty((q) => Math.min(10000, q + 1));
+                      }}
+                      aria-label="Aumentar cantidad"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-sm hover:bg-stone-100 cursor-pointer"
+                    >
+                      <Plus className="h-4 w-4" />
+                    </button>
+                  </div>
+                  {activeVariant && (
+                    <span className="text-sm text-stone-600">
+                      {UNIT_LABELS[activeVariant.saleUnit]}
+                    </span>
+                  )}
+                </div>
+
+                {subtotal != null && (
+                  <div className="text-right">
+                    <span className="block text-[11px] uppercase tracking-wide text-stone-500">
+                      Subtotal ref.
+                    </span>
+                    <span className="font-display text-xl font-bold text-carbon-950 tabular-nums">
+                      {formatCOP(subtotal)}
+                    </span>
+                  </div>
                 )}
               </div>
 
@@ -367,8 +412,8 @@ export function ProductDetail() {
 
         {/* Descripción larga */}
         {product.longDesc && (
-          <section className="js-detail-block rounded-lg border border-stone-300 bg-white p-6 space-y-2">
-            <h2 className="font-display text-2xl font-bold uppercase text-carbon-950">
+          <section className="js-detail-block rounded-xl border border-stone-300 bg-white p-6 space-y-2">
+            <h2 className="font-display text-2xl font-bold text-carbon-950">
               Descripción del producto
             </h2>
             <p className="text-sm sm:text-base text-stone-700 leading-relaxed max-w-4xl">
@@ -379,7 +424,78 @@ export function ProductDetail() {
 
         {/* Ficha técnica y características */}
         <div className="js-detail-block">
-          <SpecsTable specs={product.specs} features={product.features} />
+          <SpecsTable
+            specs={product.specs}
+            features={product.features}
+            activeVariant={activeVariant}
+          />
+        </div>
+
+        {/* Complementa tu obra (venta cruzada) */}
+        {complementaryItems.length > 0 && (
+          <section className="js-detail-block space-y-5 border-t border-stone-300 pt-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-brand-ink">
+                  Instalación completa
+                </p>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-carbon-950">
+                  Complementa tu obra
+                </h2>
+              </div>
+              <Link
+                to="/catalogo"
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-ink hover:underline"
+              >
+                <span>Ver todo el catálogo</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+              {complementaryItems.map((item) => (
+                <ProductCard key={item.id} product={item} />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      {/* Barra sticky contextual en móvil para cotizar sin volver arriba */}
+      <div
+        className="fixed bottom-0 inset-x-0 z-30 md:hidden bg-carbon-950/95 backdrop-blur border-t border-graphite-700 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+        role="region"
+        aria-label="Cotizar producto actual"
+      >
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1 pr-1">
+            <span className="block text-[10px] font-mono uppercase text-stone-400 truncate">
+              {qty} {activeVariant ? UNIT_LABELS[activeVariant.saleUnit] : "und"}
+            </span>
+            <span className="block font-display text-lg font-bold text-paper-50 tabular-nums leading-tight">
+              {subtotal != null ? formatCOP(subtotal) : "A consultar"}
+            </span>
+          </div>
+
+          <a
+            href={inquiryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-1.5 rounded-md border border-graphite-700 bg-graphite-900 px-3 text-xs font-semibold text-paper-50 hover:bg-graphite-700"
+          >
+            <MessageCircle className="h-4 w-4 text-brand-500 shrink-0" aria-hidden="true" />
+            <span>WhatsApp</span>
+          </a>
+
+          <button
+            type="button"
+            disabled={!activeVariant}
+            onClick={handleAddToQuote}
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-1.5 rounded-md bg-brand-500 px-4 text-sm font-bold text-carbon-950 hover:bg-brand-600 disabled:opacity-50 cursor-pointer"
+          >
+            <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Cotizar</span>
+          </button>
         </div>
       </div>
     </div>

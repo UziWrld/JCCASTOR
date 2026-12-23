@@ -11,6 +11,7 @@ export function buildStoreJsonLd(
     name: settings.businessName,
     description: BUSINESS_DEFAULTS.description,
     url: siteUrl,
+    logo: `${siteUrl}/brand/jc.png`,
     telephone: `+57 ${settings.whatsappDisplay}`,
     image: `${siteUrl}/og-default.svg`,
     sameAs: [settings.instagramUrl],
@@ -72,7 +73,7 @@ export function buildProductJsonLd(
       price: product.priceFromRetail,
       url: `${siteUrl}/producto/${product.slug}`,
       description:
-        "Precio referencial al detal; sujeto a confirmación de disponibilidad y cantidades.",
+        "Precio referencial estándar; sujeto a confirmación de disponibilidad y cantidades.",
     };
   }
 

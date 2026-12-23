@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { MapPin, MessageCircle, Clock } from "lucide-react";
+import { MapPin, MessageCircle, Clock, Phone } from "lucide-react";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
 import { BUSINESS_DEFAULTS, DEFAULT_SITE_SETTINGS } from "@/config/business";
 import { useSiteSettings } from "@/features/catalog/queries";
@@ -15,11 +15,11 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-2 space-y-4">
             <img
-              src="/brand/logo.svg"
+              src="/brand/jc.png"
               alt={settings.businessName}
-              width={180}
-              height={44}
-              className="h-11 w-auto"
+              width={593}
+              height={390}
+              className="h-20 sm:h-24 w-auto"
               loading="lazy"
             />
             <p className="text-sm text-stone-300 max-w-md leading-relaxed">
@@ -45,10 +45,19 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href={`tel:+${settings.whatsappNumber}`}
+                  className="inline-flex min-h-11 items-center gap-2 text-paper-50 hover:text-brand-500 transition-colors"
+                >
+                  <Phone className="h-4 w-4 text-brand-500" aria-hidden="true" />
+                  <span>Llamar: {settings.whatsappDisplay}</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-paper-50 hover:text-brand-500 transition-colors"
+                  className="inline-flex min-h-11 items-center gap-2 text-paper-50 hover:text-brand-500 transition-colors"
                 >
                   <MessageCircle className="h-4 w-4 text-brand-500" aria-hidden="true" />
                   <span>WhatsApp: {settings.whatsappDisplay}</span>
@@ -59,7 +68,7 @@ export function Footer() {
                   href={settings.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-paper-50 hover:text-brand-500 transition-colors"
+                  className="inline-flex min-h-11 items-center gap-2 text-paper-50 hover:text-brand-500 transition-colors"
                 >
                   <InstagramIcon className="h-4 w-4 text-brand-500" />
                   <span>@pvcjccastor</span>
@@ -72,35 +81,30 @@ export function Footer() {
             <h2 className="font-display text-lg font-bold uppercase tracking-wide text-ochre-500">
               Enlaces
             </h2>
-            <ul className="space-y-2 text-sm text-stone-300">
+            <ul className="space-y-0.5 text-sm text-stone-300">
               <li>
-                <Link to="/catalogo" className="hover:text-white transition-colors">
+                <Link to="/catalogo" className="inline-flex min-h-11 items-center hover:text-white transition-colors">
                   Catálogo completo
                 </Link>
               </li>
               <li>
-                <Link to="/cotizar" className="hover:text-white transition-colors">
+                <Link to="/cotizar" className="inline-flex min-h-11 items-center hover:text-white transition-colors">
                   Cotizador WhatsApp
                 </Link>
               </li>
               <li>
-                <Link to="/nosotros" className="hover:text-white transition-colors">
+                <Link to="/nosotros" className="inline-flex min-h-11 items-center hover:text-white transition-colors">
                   Nosotros
                 </Link>
               </li>
               <li>
-                <Link to="/contacto" className="hover:text-white transition-colors">
+                <Link to="/contacto" className="inline-flex min-h-11 items-center hover:text-white transition-colors">
                   Ubicación y horarios
                 </Link>
               </li>
               <li>
-                <Link to="/terminos" className="hover:text-white transition-colors">
+                <Link to="/terminos" className="inline-flex min-h-11 items-center hover:text-white transition-colors">
                   Términos y precios referenciales
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin" className="text-stone-400 hover:text-white transition-colors">
-                  Administración
                 </Link>
               </li>
             </ul>

@@ -1,15 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { Calculator, Minus, Plus, Trash2, AlertTriangle } from "lucide-react";
+import { Calculator, Minus, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WasteCalculator } from "@/components/quote/WasteCalculator";
-import { selectWholesaleWarning } from "@/features/quote/selectors";
 import { formatCOP, UNIT_LABELS } from "@/lib/format";
-import type { Modality, QuoteLine } from "@/types/domain";
+import type { QuoteLine } from "@/types/domain";
 
 interface QuoteLineItemProps {
   line: QuoteLine;
-  modality: Modality;
   defaultWastePercent: number;
   onUpdateQty: (lineId: string, qty: number) => void;
   onUpdateWaste: (
@@ -21,14 +19,13 @@ interface QuoteLineItemProps {
 
 export function QuoteLineItem({
   line,
-  modality,
   defaultWastePercent,
   onUpdateQty,
   onUpdateWaste,
   onRemove,
 }: QuoteLineItemProps) {
   const [showCalc, setShowCalc] = useState(false);
-  const wholesaleMinNeeded = selectWholesaleWarning(line, modality);
+  const [qtyDraft, setQtyDraft] = useState<string | null>(null);
   const subtotal =
     line.unitPrice != null ? line.unitPrice * line.qty : null;
 
@@ -40,7 +37,7 @@ export function QuoteLineItem({
           className="h-16 w-20 shrink-0 overflow-hidden rounded-md border border-stone-200 bg-stone-100"
         >
           <img
-            src={line.imageUrl ?? "/images/prod-techo-blanco.svg"}
+            src={line.imageUrl ?? "/images/prod-techo-blanco.jpg"}
             alt={line.productName}
             width={160}
             height={120}
@@ -60,7 +57,7 @@ export function QuoteLineItem({
               type="button"
               onClick={() => onRemove(line.lineId)}
               aria-label={`Eliminar ${line.productName}`}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-stone-500 hover:bg-danger/10 hover:text-danger cursor-pointer"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-stone-500 hover:bg-danger/10 hover:text-danger cursor-pointer"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -72,46 +69,53 @@ export function QuoteLineItem({
         </div>
       </div>
 
-      {wholesaleMinNeeded != null && (
-        <div className="flex items-center gap-2 rounded-md border border-warning/40 bg-warning/10 px-2.5 py-1.5 text-xs text-[#7A4E0B]">
-          <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>
-            Mínimo <strong>{wholesaleMinNeeded}</strong> {UNIT_LABELS[line.saleUnit]} para precio por mayor. Se muestra precio detal ref.
-          </span>
-        </div>
-      )}
-
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1 rounded-md border border-stone-300 bg-paper-50 p-0.5 focus-within:ring-2 focus-within:ring-brand-500 focus-within:ring-offset-1">
           <button
             type="button"
-            onClick={() => onUpdateQty(line.lineId, Math.max(1, line.qty - 1))}
+            onClick={() => {
+              setQtyDraft(null);
+              onUpdateQty(line.lineId, Math.max(1, line.qty - 1));
+            }}
             aria-label="Disminuir cantidad"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm hover:bg-stone-200 cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-sm hover:bg-stone-200 cursor-pointer"
           >
             <Minus className="h-4 w-4" />
           </button>
           <input
             id={`line-qty-${line.lineId}`}
             name="qty"
-            type="number"
-            min={1}
-            max={10000}
-            step={1}
+            type="text"
             inputMode="numeric"
             aria-label="Cantidad"
-            value={line.qty}
+            value={qtyDraft ?? String(line.qty)}
             onChange={(e) => {
-              const v = Number(e.target.value);
-              if (Number.isFinite(v) && v >= 1) onUpdateQty(line.lineId, v);
+              const raw = e.target.value.replace(/[^\d]/g, "");
+              setQtyDraft(raw);
+              const parsed = Number(raw);
+              if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 10000) {
+                onUpdateQty(line.lineId, parsed);
+              }
             }}
-            className="h-10 w-14 bg-transparent text-center text-sm font-bold tabular-nums focus-visible:outline-none"
+            onBlur={() => {
+              const parsed = Number(qtyDraft ?? line.qty);
+              const clamped =
+                Number.isFinite(parsed) && parsed >= 1
+                  ? Math.min(10000, Math.floor(parsed))
+                  : 1;
+              onUpdateQty(line.lineId, clamped);
+              setQtyDraft(null);
+            }}
+            className="h-11 w-14 bg-transparent text-center text-sm font-bold tabular-nums focus-visible:outline-none"
           />
           <button
             type="button"
-            onClick={() => onUpdateQty(line.lineId, line.qty + 1)}
+            onClick={() => {
+              setQtyDraft(null);
+              onUpdateQty(line.lineId, Math.min(10000, line.qty + 1));
+            }}
             aria-label="Aumentar cantidad"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm hover:bg-stone-200 cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-sm hover:bg-stone-200 cursor-pointer"
           >
             <Plus className="h-4 w-4" />
           </button>

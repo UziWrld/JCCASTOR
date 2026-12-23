@@ -17,7 +17,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { FiltersContent } from "@/components/catalog/Filters";
-import { ModalityToggle } from "@/components/catalog/ModalityToggle";
 import { ProductGrid } from "@/components/catalog/ProductGrid";
 import { Seo } from "@/components/seo/Seo";
 import {
@@ -37,7 +36,6 @@ export function Catalog() {
     routeCategorySlug,
     updateParams,
     toggleFacet,
-    setModality,
     resetFilters,
   } = useCatalogFilters();
 
@@ -99,7 +97,7 @@ export function Catalog() {
         title={activeCategory ? activeCategory.name : "Catálogo de materiales en PVC"}
         description={
           activeCategory?.description ??
-          "Explora techos en PVC, pisos SPC, paredes WPC, láminas tipo mármol UV, iluminación LED y perfiles al detal y por mayor."
+          "Explora techos en PVC, pisos SPC, paredes WPC, láminas tipo mármol UV, iluminación LED y perfiles con precios referenciales."
         }
         path={
           routeCategorySlug
@@ -123,7 +121,6 @@ export function Catalog() {
                 "Precios referenciales; se confirman al cotizar por WhatsApp."}
             </p>
           </div>
-          <ModalityToggle value={filters.modality} onChange={setModality} />
         </div>
 
         {/* Barra de búsqueda y orden */}
@@ -134,15 +131,19 @@ export function Catalog() {
             role="search"
           >
             <div className="relative flex-1">
+              <label htmlFor="catalog-search" className="sr-only">
+                Buscar producto, código SKU o acabado
+              </label>
               <Search
                 className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-500"
                 aria-hidden="true"
               />
               <Input
+                id="catalog-search"
                 key={filters.q ?? ""}
                 name="q"
                 type="search"
-                placeholder="Buscar producto, SKU o acabado…"
+                placeholder="Buscar producto, SKU (ej. LA, P02, SP01)…"
                 defaultValue={filters.q ?? ""}
                 className="pl-9"
               />
@@ -157,7 +158,10 @@ export function Catalog() {
               <SheetTrigger asChild>
                 <Button variant="outline" className="lg:hidden flex-1 sm:flex-none">
                   <Filter className="h-4 w-4" aria-hidden="true" />
-                  <span>Filtros ({total})</span>
+                  <span>
+                    Filtros
+                    {activeChips.length > 0 ? ` (${activeChips.length})` : ""}
+                  </span>
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="overflow-y-auto">
@@ -243,12 +247,46 @@ export function Catalog() {
 
             <ProductGrid
               products={productsQuery.data?.items ?? []}
-              modality={filters.modality ?? "detal"}
               isLoading={productsQuery.isLoading}
               isError={productsQuery.isError}
               onRetry={() => void productsQuery.refetch()}
               onClearFilters={resetFilters}
             />
+
+            {total > (filters.pageSize ?? 24) && (
+              <nav
+                aria-label="Paginación del catálogo"
+                className="flex items-center justify-center gap-3 pt-4"
+              >
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={(filters.page ?? 1) <= 1}
+                  onClick={() =>
+                    updateParams({ page: Math.max(1, (filters.page ?? 1) - 1) })
+                  }
+                >
+                  Anterior
+                </Button>
+                <span className="text-xs font-mono text-stone-700 tabular-nums">
+                  Página {filters.page ?? 1} de{" "}
+                  {Math.ceil(total / (filters.pageSize ?? 24))}
+                </span>
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={
+                    (filters.page ?? 1) >=
+                    Math.ceil(total / (filters.pageSize ?? 24))
+                  }
+                  onClick={() =>
+                    updateParams({ page: (filters.page ?? 1) + 1 })
+                  }
+                >
+                  Siguiente
+                </Button>
+              </nav>
+            )}
           </div>
         </div>
       </div>

@@ -22,7 +22,7 @@ export function StoreStatusBadge({ dark = true, className }: StoreStatusBadgePro
             ? "border-success/50 bg-success/15 text-[#9EE8C2]"
             : "border-graphite-700 bg-graphite-900 text-stone-300"
           : isOpen
-            ? "border-success/40 bg-success/10 text-success"
+            ? "border-success/40 bg-success/10 text-success-ink"
             : "border-stone-300 bg-stone-100 text-stone-700",
         className,
       )}

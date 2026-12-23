@@ -3,7 +3,6 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Flip } from "gsap/Flip";
 import { SplitText } from "gsap/SplitText";
-import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
 // Registro único a nivel de módulo (solo cliente) según gsap-react y gsap-plugins
@@ -13,7 +12,6 @@ if (typeof window !== "undefined") {
     ScrollTrigger,
     Flip,
     SplitText,
-    DrawSVGPlugin,
     ScrollToPlugin,
   );
   gsap.defaults({
@@ -40,6 +38,5 @@ export {
   ScrollTrigger,
   Flip,
   SplitText,
-  DrawSVGPlugin,
   ScrollToPlugin,
 };

@@ -84,13 +84,13 @@ const CUSTOMER_LABEL = {
 
 export function buildWhatsAppMessage(args: {
   folio: string;
-  modality: Modality;
+  modality?: Modality;
   customer: CustomerInfo;
   lines: QuoteLine[];
   settings: SiteSettings;
   now?: Date;
 }): string {
-  const { folio, modality, customer, lines, settings } = args;
+  const { folio, customer, lines, settings } = args;
   const open = getStoreStatus(settings, args.now).isOpen;
 
   const body = lines
@@ -110,10 +110,18 @@ export function buildWhatsAppMessage(args: {
     })
     .join("\n");
 
-  const priced = lines.every((l) => l.unitPrice != null);
-  const total = priced
-    ? fmtCOP(lines.reduce((s, l) => s + (l.unitPrice ?? 0) * l.qty, 0))
-    : "A confirmar";
+  const pricedLines = lines.filter((l) => l.unitPrice != null);
+  const unpricedCount = lines.length - pricedLines.length;
+  const pricedSum = pricedLines.reduce(
+    (s, l) => s + (l.unitPrice ?? 0) * l.qty,
+    0,
+  );
+  const total =
+    pricedLines.length === 0
+      ? "A confirmar"
+      : unpricedCount === 0
+        ? fmtCOP(pricedSum)
+        : `${fmtCOP(pricedSum)} (+ ${unpricedCount} ${unpricedCount === 1 ? "ítem por confirmar" : "ítems por confirmar"})`;
 
   const hours = open
     ? "Horario de atención: Lun–Sáb 8:00 a.m.–5:00 p.m. Te respondemos en breve."
@@ -122,7 +130,6 @@ export function buildWhatsAppMessage(args: {
   const rows = [
     "*COTIZACIÓN PVC JC CASTOR*",
     `Folio: ${folio}`,
-    `Modalidad: ${modality === "mayor" ? "Por mayor" : "Al detal"}`,
     "",
     "*Cliente*",
     `Nombre: ${sanitize(customer.name, 60)}`,

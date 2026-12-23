@@ -4,11 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { gsap, GSAP_MEDIA, useGSAP } from "@/lib/gsap";
-import type { Modality, Product } from "@/types/domain";
+import type { Product } from "@/types/domain";
 
 interface ProductGridProps {
   products: Product[];
-  modality: Modality;
   isLoading: boolean;
   isError: boolean;
   onRetry?: () => void;
@@ -17,7 +16,6 @@ interface ProductGridProps {
 
 export function ProductGrid({
   products,
-  modality,
   isLoading,
   isError,
   onRetry,
@@ -122,7 +120,7 @@ export function ProductGrid({
       className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4"
     >
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} modality={modality} />
+        <ProductCard key={product.id} product={product} />
       ))}
     </div>
   );

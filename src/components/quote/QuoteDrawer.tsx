@@ -7,6 +7,7 @@ import {
   ClipboardCopy,
   ExternalLink,
   MessageCircle,
+  Printer,
   ShoppingBag,
   Trash2,
 } from "lucide-react";
@@ -20,7 +21,6 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { ModalityToggle } from "@/components/catalog/ModalityToggle";
 import { QuoteLineItem } from "@/components/quote/QuoteLineItem";
 import { CustomerForm } from "@/components/quote/CustomerForm";
 import { QuoteSummary } from "@/components/quote/QuoteSummary";
@@ -29,6 +29,8 @@ import { useSiteSettings } from "@/features/catalog/queries";
 import {
   selectEstimatedTotal,
   selectHasUnpricedLines,
+  selectPricedSubtotal,
+  selectUnpricedCount,
 } from "@/features/quote/selectors";
 import { useQuoteStore } from "@/features/quote/useQuoteStore";
 import { api } from "@/lib/api";
@@ -36,6 +38,7 @@ import { checkAntispamClient } from "@/lib/quote/antispam";
 import {
   buildWhatsAppMessage,
   buildWhatsAppUrl,
+  makeFolio,
 } from "@/lib/quote/whatsapp";
 import { CustomerInfo } from "@/types/domain";
 
@@ -54,11 +57,9 @@ export function QuoteFlowContent({
 }) {
   const { data: settings = DEFAULT_SITE_SETTINGS } = useSiteSettings();
   const {
-    modality,
     lines,
     customer,
     openedAt,
-    setModality,
     updateQty,
     updateLineWaste,
     removeLine,
@@ -76,7 +77,7 @@ export function QuoteFlowContent({
       name: customer.name ?? "",
       city: customer.city ?? "",
       type: customer.type ?? "hogar",
-      notes: "",
+      notes: customer.notes ?? "",
       hp: "",
     },
   });
@@ -87,12 +88,15 @@ export function QuoteFlowContent({
         name: values.name,
         city: values.city,
         type: values.type,
+        notes: values.notes,
       });
     });
     return () => sub.unsubscribe();
   }, [form, setCustomer]);
 
   const estTotal = selectEstimatedTotal(lines);
+  const pricedSubtotal = selectPricedSubtotal(lines);
+  const unpricedCount = selectUnpricedCount(lines);
   const hasUnpriced = selectHasUnpricedLines(lines);
 
   const handleCopy = async (text: string) => {
@@ -114,11 +118,10 @@ export function QuoteFlowContent({
       return;
     }
 
-    const { makeFolio } = { makeFolio: () => buildFolio() };
     const folio = makeFolio();
     const message = buildWhatsAppMessage({
       folio,
-      modality,
+      modality: "detal",
       customer: data,
       lines,
       settings,
@@ -129,7 +132,7 @@ export function QuoteFlowContent({
     void api
       .logQuote({
         folio,
-        modality,
+        modality: "detal",
         customer: data,
         items: lines,
         estTotal,
@@ -183,10 +186,16 @@ export function QuoteFlowContent({
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-semibold uppercase tracking-wide text-slate-brand">
+          <h4
+            id="wa-preview-label"
+            className="text-xs font-semibold uppercase tracking-wide text-slate-brand"
+          >
             Vista previa del mensaje
-          </label>
-          <pre className="max-h-56 overflow-y-auto whitespace-pre-wrap rounded-md border border-stone-300 bg-white p-3 text-xs font-sans text-carbon-950">
+          </h4>
+          <pre
+            aria-labelledby="wa-preview-label"
+            className="max-h-56 overflow-y-auto whitespace-pre-wrap rounded-md border border-stone-300 bg-white p-3 text-xs font-sans text-carbon-950"
+          >
             {result.message}
           </pre>
         </div>
@@ -219,6 +228,17 @@ export function QuoteFlowContent({
           </Button>
         </div>
 
+        <Button
+          type="button"
+          variant="secondary"
+          size="lg"
+          className="w-full"
+          onClick={() => window.print()}
+        >
+          <Printer className="h-4 w-4" aria-hidden="true" />
+          <span>Imprimir / Guardar PDF</span>
+        </Button>
+
         <div className="flex flex-wrap gap-2 border-t border-stone-200 pt-4">
           <Button
             type="button"
@@ -226,7 +246,7 @@ export function QuoteFlowContent({
             className="flex-1"
             onClick={() => setResult(null)}
           >
-            Conservar carrito
+            Conservar lista
           </Button>
           <Button
             type="button"
@@ -238,7 +258,7 @@ export function QuoteFlowContent({
             }}
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
-            <span>Vaciar carrito</span>
+            <span>Vaciar lista</span>
           </Button>
         </div>
       </div>
@@ -268,13 +288,18 @@ export function QuoteFlowContent({
 
   return (
     <div className="flex flex-1 flex-col min-h-0">
-      <div className="flex-1 overflow-y-auto px-5 py-4 space-y-6">
+      <div
+        data-lenis-prevent
+        className="flex-1 overflow-y-auto px-5 py-4 space-y-6"
+      >
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <ModalityToggle value={modality} onChange={setModality} />
+          <span className="text-xs font-mono uppercase tracking-wide text-stone-600">
+            {lines.length} {lines.length === 1 ? "producto en tu lista" : "productos en tu lista"}
+          </span>
           <button
             type="button"
             onClick={clear}
-            className="text-xs font-medium text-stone-600 hover:text-danger underline underline-offset-2 cursor-pointer"
+            className="inline-flex min-h-11 items-center px-2 text-xs font-medium text-stone-600 hover:text-danger underline underline-offset-2 cursor-pointer"
           >
             Vaciar lista
           </button>
@@ -285,7 +310,6 @@ export function QuoteFlowContent({
             <QuoteLineItem
               key={line.lineId}
               line={line}
-              modality={modality}
               defaultWastePercent={settings.defaultWastePercent}
               onUpdateQty={updateQty}
               onUpdateWaste={updateLineWaste}
@@ -302,6 +326,8 @@ export function QuoteFlowContent({
       <SheetFooter>
         <QuoteSummary
           estimatedTotal={estTotal}
+          pricedSubtotal={pricedSubtotal}
+          unpricedCount={unpricedCount}
           hasUnpriced={hasUnpriced}
           settings={settings}
           onSubmit={handleSend}
@@ -310,9 +336,6 @@ export function QuoteFlowContent({
     </div>
   );
 }
-
-// Re-use folio generator helper
-import { makeFolio as buildFolio } from "@/lib/quote/whatsapp";
 
 export function QuoteDrawer() {
   const isOpen = useQuoteStore((s) => s.isOpen);

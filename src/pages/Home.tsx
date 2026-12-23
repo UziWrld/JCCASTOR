@@ -12,7 +12,6 @@ import {
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
 import { Button } from "@/components/ui/button";
 import { ProductGrid } from "@/components/catalog/ProductGrid";
-import { ModalityToggle } from "@/components/catalog/ModalityToggle";
 import { HeroShowroom } from "@/components/home/HeroShowroom";
 import { MaterialMarquee } from "@/components/home/MaterialMarquee";
 import { AnatomyShowcase } from "@/components/home/AnatomyShowcase";
@@ -25,7 +24,6 @@ import {
   useProducts,
   useSiteSettings,
 } from "@/features/catalog/queries";
-import { useQuoteStore } from "@/features/quote/useQuoteStore";
 import {
   gsap,
   GSAP_MEDIA,
@@ -38,13 +36,11 @@ import { buildStoreJsonLd } from "@/server/seo/jsonld";
 
 export function Home() {
   const pageRef = useRef<HTMLDivElement>(null);
-  const modality = useQuoteStore((s) => s.modality);
   const { data: settings = DEFAULT_SITE_SETTINGS } = useSiteSettings();
   const { data: categories = [] } = useCategories();
   const featured = useProducts({
     page: 1,
     pageSize: 8,
-    modality,
     sort: "relevance",
   });
 
@@ -115,24 +111,31 @@ export function Home() {
             },
           });
 
-          gsap.from(".js-visit-panel", {
-            y: 24,
-            autoAlpha: 0,
-            duration: 0.6,
-            stagger: 0.12,
-            scrollTrigger: {
-              trigger: ".js-visit-section",
-              start: "top 84%",
-              once: true,
+          gsap.fromTo(
+            ".js-visit-panel",
+            { y: 24, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.6,
+              stagger: 0.12,
+              ease: "power3.out",
+              clearProps: "transform",
+              scrollTrigger: {
+                trigger: ".js-visit-section",
+                start: "top 92%",
+                once: true,
+                fastScrollEnd: true,
+              },
             },
-          });
+          );
 
           ScrollTrigger.refresh();
         },
         pageRef,
       );
     },
-    { scope: pageRef, dependencies: [categories.length] },
+    { scope: pageRef, dependencies: [categories.length], revertOnUpdate: true },
   );
 
   const handleScrollToAnatomy = contextSafe(() => {
@@ -174,7 +177,7 @@ export function Home() {
             <p className="text-xs font-bold uppercase tracking-widest text-brand-ink">
               Líneas de producto
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase text-carbon-950">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-carbon-950">
               Explora por categoría
             </h2>
           </div>
@@ -193,11 +196,10 @@ export function Home() {
               key={cat.id}
               to={`/categoria/${cat.slug}`}
               className="js-cat-card group overflow-hidden rounded-lg border border-stone-300 bg-white shadow-card transition-colors hover:border-brand-500"
-              style={{ willChange: "transform, opacity" }}
             >
               <div className="aspect-[4/3] w-full overflow-hidden bg-graphite-900">
                 <img
-                  src={cat.imageUrl ?? "/images/cat-techos.svg"}
+                  src={cat.imageUrl ?? "/images/cat-techos.jpg"}
                   alt={cat.name}
                   width={800}
                   height={600}
@@ -231,16 +233,21 @@ export function Home() {
               <p className="text-xs font-bold uppercase tracking-widest text-slate-brand">
                 Referencias más cotizadas
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase text-carbon-950">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-carbon-950">
                 Productos destacados
               </h2>
             </div>
-            <ModalityToggle />
+            <Link
+              to="/catalogo"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-ink hover:underline"
+            >
+              <span>Explorar todo el catálogo</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
 
           <ProductGrid
             products={displayProducts}
-            modality={modality}
             isLoading={featured.isLoading}
             isError={featured.isError}
             onRetry={() => void featured.refetch()}
@@ -254,6 +261,7 @@ export function Home() {
 
       {/* Propuesta de valor: Detal / Mayor */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <h2 className="sr-only">Beneficios según tu tipo de proyecto</h2>
         <div className="grid gap-4 md:grid-cols-3">
           {[
             {
@@ -268,8 +276,8 @@ export function Home() {
             },
             {
               icon: Building2,
-              title: "Constructoras y por mayor",
-              text: "Precios especiales por volumen. Arma tu lista con SKU y cantidades y recibe respuesta ágil en WhatsApp.",
+              title: "Obras y proyectos",
+              text: "Arma listas completas con código SKU y cantidades; confirmamos disponibilidad y despacho por WhatsApp.",
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -277,12 +285,11 @@ export function Home() {
               <div
                 key={item.title}
                 className="js-value-card rounded-lg border border-stone-300 bg-white p-6 space-y-3 shadow-card"
-                style={{ willChange: "transform, opacity" }}
               >
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-carbon-950 text-brand-500">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-2xl font-bold uppercase text-carbon-950">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-carbon-950">
                   {item.title}
                 </h3>
                 <p className="text-sm text-stone-600 leading-relaxed">
@@ -294,38 +301,38 @@ export function Home() {
         </div>
       </section>
 
-      {/* Ubicación y horario */}
+      {/* Ubicación y horario (contraste WCAG AA sobre slate-brand) */}
       <section className="js-visit-section bg-slate-brand text-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 grid gap-8 md:grid-cols-2 items-center">
           <div className="js-visit-panel space-y-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-ochre-500">
+            <p className="text-xs font-bold uppercase tracking-widest text-ochre-300">
               Punto de venta en Santander
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold">
               Visítanos en Bucaramanga
             </h2>
-            <ul className="space-y-3 text-sm sm:text-base text-white/90">
+            <ul className="space-y-3 text-sm sm:text-base text-white/95">
               <li className="flex items-start gap-2.5">
                 <MapPin
-                  className="h-5 w-5 text-brand-500 shrink-0 mt-0.5"
+                  className="h-5 w-5 text-ochre-300 shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <span>{settings.address}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock
-                  className="h-5 w-5 text-brand-500 shrink-0 mt-0.5"
+                  className="h-5 w-5 text-ochre-300 shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <span>{BUSINESS_DEFAULTS.hoursDisplay}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <InstagramIcon className="h-5 w-5 text-brand-500 shrink-0 mt-0.5" />
+                <InstagramIcon className="h-5 w-5 text-ochre-300 shrink-0 mt-0.5" />
                 <a
                   href={settings.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline underline-offset-4 hover:text-ochre-500"
+                  className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ochre-300"
                 >
                   @pvcjccastor en Instagram
                 </a>
@@ -334,7 +341,7 @@ export function Home() {
           </div>
 
           <div className="js-visit-panel rounded-lg border border-white/20 bg-carbon-950 p-6 space-y-4">
-            <h3 className="font-display text-2xl font-bold uppercase text-paper-50">
+            <h3 className="font-display text-2xl font-bold text-paper-50">
               ¿Ya tienes las medidas de tu obra?
             </h3>
             <p className="text-sm text-stone-300">

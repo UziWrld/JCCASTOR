@@ -1,8 +1,22 @@
-import { useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { ArrowDownRight, ArrowRight, Layers, MessageCircle } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowRight,
+  Layers,
+  MessageCircle,
+  Move3d,
+  Snowflake,
+  Sun,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import {
+  SHOWROOM_PRESETS,
+  type LedKelvin,
+  type ShowroomPresetId,
+  type ShowroomZoneId,
+} from "@/lib/three/presets";
 import {
   gsap,
   GSAP_MEDIA,
@@ -10,12 +24,15 @@ import {
   useGSAP,
   type GsapConditions,
 } from "@/lib/gsap";
+import { hasWebGLSupport } from "@/lib/three/webgl";
 import { cn } from "@/lib/utils";
 
-type ZoneId = "all" | "techos" | "paredes" | "pisos" | "led";
+const HeroShowroom3D = lazy(
+  () => import("@/components/home/HeroShowroom3D"),
+);
 
 interface ZoneSpec {
-  id: ZoneId;
+  id: ShowroomZoneId;
   label: string;
   spec: string;
   href: string;
@@ -31,33 +48,50 @@ const ZONES: ZoneSpec[] = [
   {
     id: "techos",
     label: "Techos PVC",
-    spec: "Panel machihembrado 25 cm × 6.0 m (1.5 m²)",
+    spec: "Lámina LA + Cornisa, Unión y Perfil F 5,95 m",
     href: "/categoria/techos-pvc",
   },
   {
     id: "paredes",
     label: "WPC & UV",
-    spec: "Listón 16 cm × 2.9 m · Lámina UV 1.22 × 2.44 m",
+    spec: "WPC interior/exterior 2,90 m · UV 1,22 × 2,44 m",
     href: "/categoria/paredes",
   },
   {
     id: "led",
     label: "LED",
-    spec: "Paneles incrustados 18W/24W y perfiles lineales",
+    spec: "Paneles 12W, 18W, 24W (redondos, cuadrados y Pastel)",
     href: "/categoria/iluminacion",
   },
   {
     id: "pisos",
     label: "Pisos SPC",
-    spec: "Núcleo rígido 4 mm + manta EVA · Caja 2.2 m²",
+    spec: "Caja 2,233 m² (nuevo 2 m²) + Guarda Escoba y Finalizador",
     href: "/categoria/pisos",
   },
 ];
+
+const PRESET_LIST = Object.values(SHOWROOM_PRESETS);
 
 interface HeroShowroomProps {
   whatsappUrl: string;
   quoteDisclaimer: string;
   onExploreAnatomy?: () => void;
+}
+
+function ShowroomFallbackImage() {
+  return (
+    <div className="relative h-full w-full bg-[#0C0E12]">
+      <img
+        src="/images/cat-paredes.jpg"
+        alt="Ambiente arquitectónico remodelado con paredes WPC acanaladas, lámina Mármol UV e iluminación LED"
+        width={960}
+        height={720}
+        className="h-full w-full object-cover opacity-90"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon-950/70 via-transparent to-carbon-950/30" />
+    </div>
+  );
 }
 
 export function HeroShowroom({
@@ -66,22 +100,42 @@ export function HeroShowroom({
   onExploreAnatomy,
 }: HeroShowroomProps) {
   const heroRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
   const percentRef = useRef<HTMLSpanElement>(null);
   const linesRef = useRef<HTMLSpanElement>(null);
-  const [activeZone, setActiveZone] = useState<ZoneId>("all");
+  const [activeZone, setActiveZone] = useState<ShowroomZoneId>("all");
+  const [presetId, setPresetId] = useState<ShowroomPresetId>("nogal");
+  const [ledKelvin, setLedKelvin] = useState<LedKelvin>("3000K");
+  const [canRender3D] = useState(() => hasWebGLSupport());
+  const [isCoarse] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: coarse)").matches,
+  );
+  const [touch3DEnabled, setTouch3DEnabled] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia(GSAP_MEDIA.reduceMotion).matches,
+  );
 
-  const { contextSafe } = useGSAP(
+  useEffect(() => {
+    const mq = window.matchMedia(GSAP_MEDIA.reduceMotion);
+    const onChange = (e: MediaQueryListEvent) => setReduceMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
       mm.add(
         GSAP_MEDIA,
         (context) => {
-          const { isDesktop, reduceMotion } =
+          const { reduceMotion: isReduced } =
             (context.conditions as GsapConditions | undefined) ?? {};
 
-          if (reduceMotion) {
+          if (isReduced) {
             gsap.set(
               [
                 ".hero-badge",
@@ -95,16 +149,14 @@ export function HeroShowroom({
             return;
           }
 
-          // Movimiento sutil continuo de la retícula arquitectónica de fondo
           gsap.to(".hero-grid-bg", {
             x: 48,
             y: 48,
-            duration: 18,
+            duration: 20,
             ease: "none",
             repeat: -1,
           });
 
-          // Titular con SplitText + autoSplit accesible
           const split = SplitText.create(".hero-headline", {
             type: "lines,words",
             mask: "lines",
@@ -115,7 +167,7 @@ export function HeroShowroom({
                 yPercent: 115,
                 autoAlpha: 0,
                 duration: 0.78,
-                stagger: 0.055,
+                stagger: 0.05,
                 ease: "power3.out",
               });
             },
@@ -153,46 +205,12 @@ export function HeroShowroom({
             .from(
               ".hero-stage-card",
               {
-                scale: 0.94,
-                y: 28,
+                scale: 0.95,
+                y: 26,
                 autoAlpha: 0,
-                duration: 0.85,
+                duration: 0.82,
               },
               0.12,
-            )
-            .fromTo(
-              ".cad-stroke",
-              { drawSVG: "0% 0%" },
-              {
-                drawSVG: "0% 100%",
-                duration: 1.25,
-                stagger: 0.12,
-                ease: "power2.inOut",
-              },
-              0.32,
-            )
-            .from(
-              ".cad-label",
-              {
-                scale: 0.8,
-                autoAlpha: 0,
-                transformOrigin: "center center",
-                duration: 0.45,
-                stagger: 0.1,
-                ease: "back.out(1.8)",
-              },
-              0.68,
-            )
-            .from(
-              ".led-beam",
-              {
-                scaleX: 0,
-                autoAlpha: 0,
-                transformOrigin: "left center",
-                duration: 0.7,
-                stagger: 0.14,
-              },
-              0.48,
             )
             .from(
               ".hero-metric",
@@ -202,10 +220,9 @@ export function HeroShowroom({
                 stagger: 0.1,
                 duration: 0.5,
               },
-              0.52,
+              0.5,
             );
 
-          // Contadores numéricos animados
           const counterObj = { pct: 0, lines: 0 };
           gsap.to(counterObj, {
             pct: 100,
@@ -223,49 +240,8 @@ export function HeroShowroom({
             },
           });
 
-          // Animaciones continuas ambientales (respiración LED + flujo CAD + flotación sutil)
-          gsap.to(".led-glow-pulse", {
-            autoAlpha: 0.92,
-            scaleY: 1.12,
-            transformOrigin: "center top",
-            duration: 2.2,
-            ease: "sine.inOut",
-            yoyo: true,
-            repeat: -1,
-          });
-
-          gsap.to(".led-strip-pulse", {
-            autoAlpha: 0.65,
-            duration: 1.9,
-            stagger: 0.35,
-            ease: "sine.inOut",
-            yoyo: true,
-            repeat: -1,
-          });
-
-          gsap.fromTo(
-            ".cad-pulse",
-            { drawSVG: "0% 18%" },
-            {
-              drawSVG: "82% 100%",
-              duration: 2.6,
-              stagger: 0.4,
-              ease: "none",
-              repeat: -1,
-            },
-          );
-
-          gsap.to(".stage-float", {
-            y: -6,
-            duration: 3.4,
-            ease: "sine.inOut",
-            yoyo: true,
-            repeat: -1,
-          });
-
-          // Parallax suave al hacer scroll hacia abajo
           gsap.to(".hero-stage-card", {
-            y: -26,
+            y: -18,
             ease: "none",
             scrollTrigger: {
               trigger: heroRef.current,
@@ -275,55 +251,8 @@ export function HeroShowroom({
             },
           });
 
-          // Parallax 3D ligero con cursor solo en desktop
-          let cleanupPointer: (() => void) | undefined;
-          const stageEl = stageRef.current;
-          if (isDesktop && stageEl) {
-            const roomX = gsap.quickTo(".parallax-room", "x", {
-              duration: 0.5,
-              ease: "power3",
-            });
-            const roomY = gsap.quickTo(".parallax-room", "y", {
-              duration: 0.5,
-              ease: "power3",
-            });
-            const cadX = gsap.quickTo(".parallax-cad", "x", {
-              duration: 0.35,
-              ease: "power3",
-            });
-            const cadY = gsap.quickTo(".parallax-cad", "y", {
-              duration: 0.35,
-              ease: "power3",
-            });
-
-            const onMove = (e: PointerEvent) => {
-              const rect = stageEl.getBoundingClientRect();
-              const nx = (e.clientX - rect.left) / rect.width - 0.5;
-              const ny = (e.clientY - rect.top) / rect.height - 0.5;
-              roomX(nx * -14);
-              roomY(ny * -10);
-              cadX(nx * 16);
-              cadY(ny * 12);
-            };
-
-            const onLeave = () => {
-              roomX(0);
-              roomY(0);
-              cadX(0);
-              cadY(0);
-            };
-
-            stageEl.addEventListener("pointermove", onMove);
-            stageEl.addEventListener("pointerleave", onLeave);
-            cleanupPointer = () => {
-              stageEl.removeEventListener("pointermove", onMove);
-              stageEl.removeEventListener("pointerleave", onLeave);
-            };
-          }
-
           return () => {
             split.revert();
-            cleanupPointer?.();
           };
         },
         heroRef,
@@ -331,38 +260,6 @@ export function HeroShowroom({
     },
     { scope: heroRef },
   );
-
-  const handleSelectZone = contextSafe((zone: ZoneId) => {
-    setActiveZone(zone);
-    const allZones: Array<Exclude<ZoneId, "all">> = [
-      "techos",
-      "paredes",
-      "led",
-      "pisos",
-    ];
-    for (const z of allZones) {
-      const dimmed = zone !== "all" && zone !== z;
-      gsap.to(`.zone-${z}`, {
-        autoAlpha: dimmed ? 0.22 : 1,
-        duration: 0.35,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
-    }
-    if (zone !== "all") {
-      gsap.fromTo(
-        `.zone-${zone}`,
-        { scale: 0.985 },
-        {
-          scale: 1,
-          transformOrigin: "50% 50%",
-          duration: 0.42,
-          ease: "back.out(2)",
-          overwrite: "auto",
-        },
-      );
-    }
-  });
 
   const currentSpec = ZONES.find((z) => z.id === activeZone) ?? ZONES[0]!;
 
@@ -374,7 +271,7 @@ export function HeroShowroom({
       {/* Retícula técnica arquitectónica de fondo animada */}
       <div
         aria-hidden="true"
-        className="hero-grid-bg pointer-events-none absolute -inset-12 opacity-[0.08]"
+        className="hero-grid-bg pointer-events-none absolute -inset-12 opacity-[0.07]"
         style={{
           backgroundImage:
             "linear-gradient(to right, #F8F8F7 1px, transparent 1px), linear-gradient(to bottom, #F8F8F7 1px, transparent 1px)",
@@ -387,7 +284,7 @@ export function HeroShowroom({
         <div className="min-w-0 lg:col-span-6 space-y-5 sm:space-y-6">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="default" className="hero-badge">
-              Al detal y por mayor
+              Catálogo oficial PVC
             </Badge>
             <Badge variant="dark" className="hero-badge">
               Bucaramanga, Santander
@@ -395,15 +292,17 @@ export function HeroShowroom({
           </div>
 
           <h1
-            className="hero-headline font-display text-[2.2rem] sm:text-5xl lg:text-6xl font-bold uppercase leading-[1.03] tracking-tight text-paper-50"
+            className="hero-headline font-display text-[2rem] sm:text-[2.75rem] lg:text-[3.35rem] font-bold leading-[1.06] tracking-tight text-paper-50"
             style={{ fontKerning: "none" }}
           >
             Materiales de remodelación en{" "}
             <span className="text-brand-500">PVC</span> listos para tu obra
           </h1>
 
-          <p className="hero-copy text-sm sm:text-base lg:text-lg text-stone-300 max-w-xl leading-relaxed">
-            Techos machihembrados, paredes WPC acanaladas, láminas tipo mármol UV, pisos SPC clic, iluminación LED y perfilería. Calcula tu metraje con desperdicio y envía tu cotización directo por WhatsApp.
+          <p className="hero-copy text-sm sm:text-base text-stone-300 max-w-xl leading-relaxed">
+            Techos machihembrados, paredes WPC acanaladas, láminas tipo mármol
+            UV, pisos SPC clic, iluminación LED y perfilería. Calcula tu metraje
+            con desperdicio y envía tu cotización directo por WhatsApp.
           </p>
 
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
@@ -442,8 +341,11 @@ export function HeroShowroom({
                   onClick={onExploreAnatomy}
                   className="w-full sm:w-auto border border-graphite-700/80"
                 >
-                  <Layers className="h-4 w-4 text-ochre-500" aria-hidden="true" />
-                  <span>Anatomía de obra</span>
+                  <Layers
+                    className="h-4 w-4 text-ochre-500"
+                    aria-hidden="true"
+                  />
+                  <span>Inspeccionar capas</span>
                   <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </div>
@@ -481,336 +383,113 @@ export function HeroShowroom({
           <p className="hero-copy text-xs text-stone-400">{quoteDisclaimer}</p>
         </div>
 
-        {/* Columna Showroom Interactivo */}
+        {/* Columna Showroom 3D Interactivo (lienzo despejado sin botones tapando el piso) */}
         <div className="min-w-0 lg:col-span-6">
-          <div className="stage-float">
-            <div
-              ref={stageRef}
-              className="hero-stage-card overflow-hidden rounded-xl border border-graphite-700 bg-graphite-900 shadow-2xl"
-              style={{ willChange: "transform" }}
-            >
-              {/* Escena SVG arquitectónica multicapa con cotas DrawSVG */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0E1014]">
-                <svg
-                  viewBox="0 0 1200 750"
-                  className="h-full w-full"
-                  role="img"
-                  aria-label="Corte arquitectónico interactivo de ambiente remodelado con techo PVC, paredes WPC y mármol UV, iluminación LED y piso SPC"
+          <div className="hero-stage-card overflow-hidden rounded-xl border border-graphite-700 bg-graphite-900 shadow-2xl">
+            {/* Escenario WebGL 3D despejado */}
+            <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-[#0C0E12]">
+              {canRender3D ? (
+                <Suspense fallback={<ShowroomFallbackImage />}>
+                  <HeroShowroom3D
+                    activeZone={activeZone}
+                    presetId={presetId}
+                    ledKelvin={ledKelvin}
+                    reduceMotion={reduceMotion}
+                    interactiveTouch={!isCoarse || touch3DEnabled}
+                    onSelectZone={setActiveZone}
+                  />
+                </Suspense>
+              ) : (
+                <ShowroomFallbackImage />
+              )}
+
+              {/* Pista de arrastre en desktop o botón explícito en táctil para no bloquear scroll vertical */}
+              <div className="absolute left-3 top-3 flex items-center gap-2">
+                {isCoarse ? (
+                  <button
+                    type="button"
+                    onClick={() => setTouch3DEnabled((v) => !v)}
+                    aria-pressed={touch3DEnabled}
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-graphite-700/90 bg-carbon-950/90 px-3 text-xs font-mono font-semibold text-paper-50 backdrop-blur-sm cursor-pointer"
+                  >
+                    <Move3d
+                      className="h-3.5 w-3.5 text-brand-500"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {touch3DEnabled ? "Bloquear giro 3D" : "Activar giro 3D"}
+                    </span>
+                  </button>
+                ) : (
+                  <span className="pointer-events-none inline-flex items-center gap-1.5 rounded-full border border-graphite-700/90 bg-carbon-950/80 px-2.5 py-1 text-[11px] font-mono text-stone-200 backdrop-blur-sm">
+                    <Move3d
+                      className="h-3.5 w-3.5 text-brand-500"
+                      aria-hidden="true"
+                    />
+                    <span>Showroom 3D · Arrastra</span>
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Panel de controles ordenado debajo del 3D (acabados + luz LED + zonas) */}
+            <div className="border-t border-graphite-700 bg-carbon-950/95 p-3 sm:p-4 space-y-3">
+              {/* Fila 1: Acabados y temperatura LED */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div
+                  className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-graphite-700 bg-graphite-900/90 p-1"
+                  role="group"
+                  aria-label="Combinación de acabados del showroom 3D"
                 >
-                  <defs>
-                    <linearGradient
-                      id="jc-wood"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="400"
-                      gradientUnits="userSpaceOnUse"
-                    >
-                      <stop stopColor="#A66531" />
-                      <stop offset="1" stopColor="#5C3416" />
-                    </linearGradient>
-                    <linearGradient id="jc-marble" x1="0" y1="0" x2="1" y2="1">
-                      <stop stopColor="#F1F0EC" />
-                      <stop offset="1" stopColor="#C8CDD3" />
-                    </linearGradient>
-                    <linearGradient
-                      id="jc-glow"
-                      x1="600"
-                      y1="80"
-                      x2="600"
-                      y2="430"
-                      gradientUnits="userSpaceOnUse"
-                    >
-                      <stop stopColor="#E86A17" stopOpacity="0.34" />
-                      <stop offset="1" stopColor="#E86A17" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-
-                  <g
-                    className="parallax-room"
-                    style={{ willChange: "transform" }}
-                  >
-                    {/* Paredes laterales */}
-                    <polygon
-                      points="0,0 200,250 200,585 0,750"
-                      fill="#171B22"
-                    />
-                    <polygon
-                      points="1200,0 1000,250 1000,585 1200,750"
-                      fill="#13171D"
-                    />
-
-                    {/* ZONA: TECHOS PVC */}
-                    <g className="zone-techos">
-                      <polygon
-                        points="0,0 1200,0 1000,250 200,250"
-                        fill="#2B1C12"
-                      />
-                      <path
-                        d="M120,0 L260,250 M240,0 L350,250 M360,0 L440,250 M480,0 L530,250 M600,0 L620,250 M720,0 L710,250 M840,0 L800,250 M960,0 L890,250 M1080,0 L980,250"
-                        stroke="#C68A38"
-                        strokeWidth="4.5"
-                        opacity="0.52"
-                      />
-                      <rect
-                        x="200"
-                        y="244"
-                        width="800"
-                        height="10"
-                        fill="#E86A17"
-                        opacity="0.9"
-                      />
-                    </g>
-
-                    {/* ZONA: PAREDES WPC + MÁRMOL UV */}
-                    <g className="zone-paredes">
-                      <rect
-                        x="200"
-                        y="254"
-                        width="800"
-                        height="331"
-                        fill="#1D222A"
-                      />
-                      <rect
-                        x="218"
-                        y="254"
-                        width="438"
-                        height="331"
-                        fill="url(#jc-marble)"
-                      />
-                      <path
-                        d="M236,315 Q360,280 480,375 T650,490"
-                        stroke="#87909B"
-                        strokeWidth="3.5"
-                        fill="none"
-                        opacity="0.65"
-                      />
-                      <path
-                        d="M220,455 Q385,405 540,510 T655,568"
-                        stroke="#C68A38"
-                        strokeWidth="2.5"
-                        fill="none"
-                        opacity="0.55"
-                      />
-                      <rect
-                        x="662"
-                        y="254"
-                        width="320"
-                        height="331"
-                        fill="url(#jc-wood)"
-                      />
-                      <g stroke="#361C0B" strokeWidth="7">
-                        <line x1="690" y1="254" x2="690" y2="585" />
-                        <line x1="720" y1="254" x2="720" y2="585" />
-                        <line x1="750" y1="254" x2="750" y2="585" />
-                        <line x1="780" y1="254" x2="780" y2="585" />
-                        <line x1="810" y1="254" x2="810" y2="585" />
-                        <line x1="840" y1="254" x2="840" y2="585" />
-                        <line x1="870" y1="254" x2="870" y2="585" />
-                        <line x1="900" y1="254" x2="900" y2="585" />
-                        <line x1="930" y1="254" x2="930" y2="585" />
-                        <line x1="960" y1="254" x2="960" y2="585" />
-                      </g>
-                    </g>
-
-                    {/* ZONA: ILUMINACIÓN LED */}
-                    <g className="zone-led">
-                      <rect
-                        className="led-glow-pulse"
-                        x="220"
-                        y="90"
-                        width="760"
-                        height="270"
-                        fill="url(#jc-glow)"
-                        opacity="0.55"
-                      />
-                      <polygon
-                        className="led-beam led-strip-pulse"
-                        points="280,96 920,96 905,113 295,113"
-                        fill="#FFFDF7"
-                      />
-                      <polygon
-                        className="led-beam led-strip-pulse"
-                        points="345,175 855,175 845,188 355,188"
-                        fill="#FFECC4"
-                      />
-                      <rect
-                        className="led-beam led-strip-pulse"
-                        x="656"
-                        y="254"
-                        width="7"
-                        height="331"
-                        fill="#E86A17"
-                      />
-                    </g>
-
-                    {/* ZONA: PISOS SPC */}
-                    <g className="zone-pisos">
-                      <polygon
-                        points="200,585 1000,585 1200,750 0,750"
-                        fill="#353A43"
-                      />
-                      <path
-                        d="M200,585 L0,750 M333,585 L200,750 M466,585 L400,750 M600,585 L600,750 M733,585 L800,750 M866,585 L1000,750 M1000,585 L1200,750"
-                        stroke="#535A66"
-                        strokeWidth="2.5"
-                      />
-                      <path
-                        d="M135,638 L1065,638 M65,696 L1135,696"
-                        stroke="#252931"
-                        strokeWidth="2.5"
-                      />
-                      <rect
-                        x="200"
-                        y="573"
-                        width="800"
-                        height="12"
-                        fill="#0A0A0B"
-                      />
-                    </g>
-                  </g>
-
-                  {/* Capa CAD de cotas técnicas + pulsos de luz */}
-                  <g
-                    className="parallax-cad"
-                    style={{ willChange: "transform" }}
-                  >
-                    <path
-                      className="cad-stroke"
-                      d="M218 286 L656 286"
-                      stroke="#E86A17"
-                      strokeWidth="3.5"
-                      fill="none"
-                    />
-                    <path
-                      className="cad-pulse"
-                      d="M218 286 L656 286"
-                      stroke="#FFD2B0"
-                      strokeWidth="4.5"
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                    <path
-                      className="cad-stroke"
-                      d="M664 286 L982 286"
-                      stroke="#C68A38"
-                      strokeWidth="3.5"
-                      fill="none"
-                    />
-                    <path
-                      className="cad-pulse"
-                      d="M664 286 L982 286"
-                      stroke="#FFE5B8"
-                      strokeWidth="4.5"
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                    <path
-                      className="cad-stroke"
-                      d="M174 254 L174 585"
-                      stroke="#63A4D4"
-                      strokeWidth="3.5"
-                      fill="none"
-                    />
-                    <path
-                      className="cad-stroke"
-                      d="M250 668 L950 668"
-                      stroke="#E86A17"
-                      strokeWidth="3.5"
-                      fill="none"
-                    />
-                    <path
-                      className="cad-pulse"
-                      d="M250 668 L950 668"
-                      stroke="#FFD2B0"
-                      strokeWidth="4.5"
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-
-                    <g className="cad-label">
-                      <rect
-                        x="344"
-                        y="266"
-                        width="190"
-                        height="38"
-                        rx="6"
-                        fill="#0A0A0B"
-                        fillOpacity="0.9"
-                        stroke="#E86A17"
-                        strokeWidth="1.5"
-                      />
-                      <text
-                        x="439"
-                        y="292"
-                        textAnchor="middle"
-                        fontFamily="JetBrains Mono, monospace"
-                        fontSize="19"
-                        fontWeight="700"
-                        fill="#F8F8F7"
+                  {PRESET_LIST.map((p) => {
+                    const selected = p.id === presetId;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => setPresetId(p.id)}
+                        className={cn(
+                          "min-h-11 rounded-md px-3 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+                          selected
+                            ? "bg-brand-500 text-carbon-950 font-bold"
+                            : "text-stone-300 hover:bg-carbon-950/60 hover:text-white",
+                        )}
                       >
-                        UV 1.22×2.44m
-                      </text>
-                    </g>
+                        {p.label}
+                      </button>
+                    );
+                  })}
+                </div>
 
-                    <g className="cad-label">
-                      <rect
-                        x="742"
-                        y="266"
-                        width="162"
-                        height="38"
-                        rx="6"
-                        fill="#0A0A0B"
-                        fillOpacity="0.9"
-                        stroke="#C68A38"
-                        strokeWidth="1.5"
-                      />
-                      <text
-                        x="823"
-                        y="292"
-                        textAnchor="middle"
-                        fontFamily="JetBrains Mono, monospace"
-                        fontSize="19"
-                        fontWeight="700"
-                        fill="#C68A38"
-                      >
-                        WPC 2.90m
-                      </text>
-                    </g>
-
-                    <g className="cad-label">
-                      <rect
-                        x="500"
-                        y="649"
-                        width="200"
-                        height="38"
-                        rx="6"
-                        fill="#0A0A0B"
-                        fillOpacity="0.92"
-                        stroke="#E86A17"
-                        strokeWidth="1.5"
-                      />
-                      <text
-                        x="600"
-                        y="675"
-                        textAnchor="middle"
-                        fontFamily="JetBrains Mono, monospace"
-                        fontSize="19"
-                        fontWeight="700"
-                        fill="#E86A17"
-                      >
-                        SPC CLIC 4MM
-                      </text>
-                    </g>
-                  </g>
-                </svg>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLedKelvin((k) => (k === "3000K" ? "6500K" : "3000K"))
+                  }
+                  aria-label={`Cambiar temperatura de luz LED (actual: ${ledKelvin})`}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-graphite-700 bg-graphite-900 px-3 text-xs font-mono font-bold text-paper-50 transition-colors hover:border-brand-500 cursor-pointer"
+                >
+                  {ledKelvin === "3000K" ? (
+                    <Sun
+                      className="h-3.5 w-3.5 text-ochre-500"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <Snowflake
+                      className="h-3.5 w-3.5 text-[#93C5FD]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>LED {ledKelvin}</span>
+                </button>
               </div>
 
-              {/* Barra interactiva de capas / materiales */}
-              <div className="border-t border-graphite-700 bg-carbon-950/95 p-3 sm:p-4 space-y-2.5">
+              {/* Fila 2: Enfoque de cámara por zona con fade derecho en móvil */}
+              <div className="relative">
                 <div
-                  className="flex flex-nowrap overflow-x-auto no-scrollbar gap-1.5 pb-0.5 sm:flex-wrap"
-                  role="tablist"
+                  className="flex flex-nowrap overflow-x-auto no-scrollbar gap-1.5 pb-0.5 pr-6 sm:pr-0 sm:flex-wrap"
+                  role="group"
                   aria-label="Inspeccionar zonas de materiales en PVC"
                 >
                   {ZONES.map((z) => {
@@ -819,13 +498,12 @@ export function HeroShowroom({
                       <button
                         key={z.id}
                         type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => handleSelectZone(z.id)}
+                        aria-pressed={active}
+                        onClick={() => setActiveZone(z.id)}
                         className={cn(
-                          "min-h-11 shrink-0 rounded-md px-3 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap",
+                          "min-h-11 shrink-0 rounded-md px-3 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
                           active
-                            ? "bg-brand-500 text-carbon-950"
+                            ? "bg-paper-50 text-carbon-950 font-bold"
                             : "bg-graphite-900 text-stone-300 border border-graphite-700 hover:text-white hover:border-stone-500",
                         )}
                       >
@@ -834,19 +512,24 @@ export function HeroShowroom({
                     );
                   })}
                 </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-carbon-950 to-transparent sm:hidden"
+                />
+              </div>
 
-                <div className="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                  <span className="font-mono text-stone-300 leading-snug">
-                    {currentSpec.spec}
-                  </span>
-                  <Link
-                    to={currentSpec.href}
-                    className="inline-flex min-h-11 shrink-0 items-center gap-1 font-semibold text-ochre-500 hover:text-brand-500"
-                  >
-                    <span>Ver línea</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </div>
+              {/* Fila 3: Ficha rápida y enlace a categoría */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-graphite-700/80 pt-2.5 text-xs">
+                <span className="font-mono text-stone-300 leading-snug">
+                  {currentSpec.spec}
+                </span>
+                <Link
+                  to={currentSpec.href}
+                  className="inline-flex min-h-11 shrink-0 items-center gap-1 font-semibold text-ochre-500 hover:text-brand-500"
+                >
+                  <span>Ver línea</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>

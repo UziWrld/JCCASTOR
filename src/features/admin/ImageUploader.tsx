@@ -136,7 +136,7 @@ export function ImageUploader({
           </Label>
           <Input
             id="manual-img-url"
-            placeholder="O pega una URL / ruta (ej. /images/prod-techo-blanco.svg)"
+            placeholder="O pega una URL / ruta (ej. /images/prod-techo-blanco.jpg)"
             value={manualUrl}
             onChange={(e) => setManualUrl(e.target.value)}
           />

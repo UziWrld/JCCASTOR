@@ -19,16 +19,19 @@
   /* Estructurales */
   --color-slate-brand: #2B4C65;
   --color-ochre-500: #C68A38;
+  --color-ochre-300: #F2C98A;
 
   /* Estados */
   --color-success: #1F7A4D;
+  --color-success-ink: #155E3A;
   --color-warning: #B7791F;
+  --color-warning-ink: #7A4E0B;
   --color-danger: #B3261E;
 
   /* Tipografía */
-  --font-display: "Barlow Condensed", "Oswald", "Arial Narrow", sans-serif;
-  --font-sans: "Inter Variable", "Inter", "Source Sans 3", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 
   /* Radio y sombras */
   --radius-sm: 4px;
@@ -88,6 +91,14 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 5.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    html {
+      scroll-padding-bottom: 1.5rem;
+    }
   }
 
   @media (pointer: fine) {
@@ -130,7 +141,12 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
@@ -144,11 +160,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-pulse,
+  .animate-bounce,
+  .animate-spin {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
+    animation-iteration-count: 1 !important;
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    transition-property: color, background-color, border-color, opacity !important;
+    transition-duration: 120ms !important;
   }
 }

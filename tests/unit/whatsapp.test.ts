@@ -66,7 +66,6 @@ describe("buildWhatsAppMessage y URL", () => {
   it("construye el mensaje exacto dentro de horario con desperdicio y precio", () => {
     const msg = buildWhatsAppMessage({
       folio: "JC-20261219-AB23",
-      modality: "mayor",
       customer: {
         name: "Carlos Gómez",
         city: "Bucaramanga",
@@ -95,7 +94,7 @@ describe("buildWhatsAppMessage y URL", () => {
 
     expect(msg).toContain("*COTIZACIÓN PVC JC CASTOR*");
     expect(msg).toContain("Folio: JC-20261219-AB23");
-    expect(msg).toContain("Modalidad: Por mayor");
+    expect(msg).not.toContain("Modalidad:");
     expect(msg).toContain("Tipo de cliente: Maestro de obra");
     expect(msg).toContain("SKU: TECH-BL-25X600");
     expect(msg).toContain("(≈ 10 m² + 10% desperdicio)");

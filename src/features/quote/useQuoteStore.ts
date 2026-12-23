@@ -53,10 +53,10 @@ export const useQuoteStore = create<QuoteState>()(
       isOpen: false,
       openedAt: null,
 
-      setModality: (m) =>
+      setModality: () =>
         set((state) => ({
-          modality: m,
-          lines: state.lines.map((l) => recomputeLinePrice(l, m)),
+          modality: "detal",
+          lines: state.lines.map((l) => recomputeLinePrice(l, "detal")),
         })),
 
       addLine: (incoming) =>
@@ -141,15 +141,24 @@ export const useQuoteStore = create<QuoteState>()(
     }),
     {
       name: "jc-quote-v1",
-      version: 1,
+      version: 2,
+      migrate: (persisted) => {
+        const state = (persisted as Partial<QuoteState>) ?? {};
+        return {
+          ...state,
+          modality: "detal",
+          lines: (state.lines ?? []).map((l) => recomputeLinePrice(l, "detal")),
+        };
+      },
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
-        modality: state.modality,
+        modality: "detal" as const,
         lines: state.lines,
         customer: {
           name: state.customer.name,
           city: state.customer.city,
           type: state.customer.type ?? "hogar",
+          notes: state.customer.notes,
         },
       }),
     },

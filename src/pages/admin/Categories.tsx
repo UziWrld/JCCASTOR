@@ -71,7 +71,7 @@ export default function AdminCategories() {
         name: name.trim(),
         slug: slug.trim() || slugify(name),
         description: description.trim() || null,
-        imageUrl: editing?.imageUrl ?? "/images/cat-techos.svg",
+        imageUrl: editing?.imageUrl ?? "/images/cat-techos.jpg",
         sortOrder,
         isActive: editing ? editing.isActive : true,
       });

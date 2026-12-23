@@ -30,7 +30,7 @@ export function Contact() {
             Contacto y ubicación
           </h1>
           <p className="text-base text-stone-600">
-            Cotizaciones al detal y por mayor en Bucaramanga, Santander.
+            Cotizaciones y asesoría en Bucaramanga, Santander.
           </p>
         </div>
 
@@ -50,12 +50,10 @@ export function Contact() {
               <li className="flex items-start gap-3">
                 <Phone className="h-5 w-5 text-brand-ink shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <strong className="block">Teléfono / WhatsApp</strong>
+                  <strong className="block">Teléfono / Llamada directa</strong>
                   <a
-                    href={waUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-brand-ink font-semibold hover:underline"
+                    href={`tel:+${settings.whatsappNumber}`}
+                    className="inline-flex min-h-11 items-center text-brand-ink font-semibold hover:underline"
                   >
                     {settings.whatsappDisplay}
                   </a>
@@ -93,7 +91,7 @@ export function Contact() {
                 Escríbenos por WhatsApp
               </h2>
               <p className="text-sm text-stone-300 leading-relaxed">
-                Cuéntanos qué material necesitas (techo, pared, piso, iluminación o perfilería), las medidas aproximadas o si requieres precio por mayor para obra.
+                Cuéntanos qué material necesitas (techo, pared, piso, iluminación o perfilería) y las medidas aproximadas para confirmar disponibilidad y despacho.
               </p>
             </div>
             <div className="space-y-3">

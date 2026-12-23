@@ -3,9 +3,9 @@ import type { SiteSettings } from "@/types/domain";
 export const BUSINESS_DEFAULTS = {
   businessName: "PVC JC CASTOR",
   category:
-    "Empresa de construcción / Comercializadora de materiales de remodelación en PVC (al detal y por mayor)",
+    "Empresa de construcción / Comercializadora de materiales de remodelación en PVC",
   description:
-    "Comercializadora de materiales de remodelación en PVC: techos, paredes, pisos, iluminación y accesorios, al detal y por mayor.",
+    "Comercializadora de materiales de remodelación en PVC: techos, paredes, pisos, iluminación y accesorios en Bucaramanga.",
   whatsappNumber: "573104192066",
   whatsappDisplay: "310 4192066",
   whatsappBaseUrl: "https://wa.me/573104192066",

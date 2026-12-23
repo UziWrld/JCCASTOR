@@ -39,7 +39,7 @@ export function FiltersContent({
             variant="link"
             size="sm"
             onClick={onReset}
-            className="px-0 h-auto"
+            className="min-h-11 px-1"
           >
             Limpiar todo
           </Button>
@@ -56,7 +56,7 @@ export function FiltersContent({
             type="button"
             onClick={() => onCategoryChange(undefined)}
             className={cn(
-              "flex min-h-10 items-center rounded-md px-2.5 text-left text-sm transition-colors cursor-pointer",
+              "flex min-h-11 items-center rounded-md px-2.5 text-left text-sm transition-colors cursor-pointer",
               !filters.categorySlug
                 ? "bg-carbon-950 font-semibold text-paper-50"
                 : "text-carbon-950 hover:bg-stone-100",
@@ -72,7 +72,7 @@ export function FiltersContent({
                 type="button"
                 onClick={() => onCategoryChange(cat.slug)}
                 className={cn(
-                  "flex min-h-10 items-center rounded-md px-2.5 text-left text-sm transition-colors cursor-pointer",
+                  "flex min-h-11 items-center rounded-md px-2.5 text-left text-sm transition-colors cursor-pointer",
                   active
                     ? "bg-carbon-950 font-semibold text-paper-50"
                     : "text-carbon-950 hover:bg-stone-100",
@@ -107,7 +107,7 @@ export function FiltersContent({
                     <li key={item}>
                       <label
                         htmlFor={id}
-                        className="flex min-h-8 items-center gap-2.5 text-sm text-carbon-950 cursor-pointer select-none"
+                        className="flex min-h-11 items-center gap-2.5 text-sm text-carbon-950 cursor-pointer select-none"
                       >
                         <Checkbox
                           id={id}

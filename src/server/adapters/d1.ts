@@ -263,17 +263,25 @@ export class D1CatalogRepository implements CatalogRepository {
 
     const whereSql = where.length > 0 ? `WHERE ${where.join(" AND ")}` : "";
 
-    const priceCol =
-      filters.modality === "mayor" ? "price_from_wholesale" : "price_from_retail";
+    const priceExpr =
+      filters.modality === "mayor"
+        ? "COALESCE(price_from_wholesale, price_from_retail)"
+        : "price_from_retail";
 
-    let orderSql = "ORDER BY p.is_featured DESC, p.name ASC";
-    if (filters.sort === "name") orderSql = "ORDER BY p.name ASC";
-    if (filters.sort === "newest") orderSql = "ORDER BY p.created_at DESC";
+    const trimmedQ = filters.q?.trim().toLowerCase() ?? "";
+    const exactSkuOrder =
+      trimmedQ.length > 0
+        ? "CASE WHEN EXISTS (SELECT 1 FROM product_variants ve WHERE ve.product_id = p.id AND ve.is_active = 1 AND LOWER(ve.sku) = ?) THEN 0 ELSE 1 END ASC, "
+        : "";
+
+    let orderSql = `ORDER BY ${exactSkuOrder}p.is_featured DESC, p.name ASC`;
+    if (filters.sort === "name") orderSql = `ORDER BY ${exactSkuOrder}p.name ASC`;
+    if (filters.sort === "newest") orderSql = `ORDER BY ${exactSkuOrder}p.created_at DESC`;
     if (filters.sort === "price_asc") {
-      orderSql = `ORDER BY (${priceCol} IS NULL) ASC, ${priceCol} ASC, p.name ASC`;
+      orderSql = `ORDER BY ${exactSkuOrder}(${priceExpr} IS NULL) ASC, ${priceExpr} ASC, p.name ASC`;
     }
     if (filters.sort === "price_desc") {
-      orderSql = `ORDER BY (${priceCol} IS NULL) ASC, ${priceCol} DESC, p.name ASC`;
+      orderSql = `ORDER BY ${exactSkuOrder}(${priceExpr} IS NULL) ASC, ${priceExpr} DESC, p.name ASC`;
     }
 
     const baseSelect = `
@@ -311,9 +319,10 @@ export class D1CatalogRepository implements CatalogRepository {
       LIMIT ? OFFSET ?
     `;
 
+    const orderBind = trimmedQ.length > 0 ? [trimmedQ] : [];
     const res = await this.db
       .prepare(listSql)
-      .bind(...params, pageSize, offset)
+      .bind(...params, ...orderBind, pageSize, offset)
       .all<D1ProductRow>();
 
     return {

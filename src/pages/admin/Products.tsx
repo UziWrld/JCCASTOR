@@ -84,7 +84,7 @@ export default function AdminProducts() {
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <img
-                          src={p.coverImageUrl ?? "/images/prod-techo-blanco.svg"}
+                          src={p.coverImageUrl ?? "/images/prod-techo-blanco.jpg"}
                           alt={p.name}
                           className="h-10 w-12 rounded object-cover border border-stone-200"
                         />

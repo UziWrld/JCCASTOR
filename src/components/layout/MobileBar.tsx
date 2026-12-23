@@ -1,3 +1,4 @@
+import { useMatch } from "react-router";
 import { ClipboardList, MessageCircle } from "lucide-react";
 import { DEFAULT_SITE_SETTINGS } from "@/config/business";
 import { useSiteSettings } from "@/features/catalog/queries";
@@ -5,10 +6,14 @@ import { useQuoteStore } from "@/features/quote/useQuoteStore";
 import { buildQuickContactUrl } from "@/lib/quote/whatsapp";
 
 export function MobileBar() {
+  const isProductDetail = useMatch("/producto/:slug");
   const { data: settings = DEFAULT_SITE_SETTINGS } = useSiteSettings();
   const lineCount = useQuoteStore((s) => s.lines.length);
   const setOpen = useQuoteStore((s) => s.setOpen);
   const waUrl = buildQuickContactUrl(settings.whatsappNumber);
+
+  // En detalle de producto se muestra la barra contextual con subtotal y CTA directo
+  if (isProductDetail) return null;
 
   return (
     <div

@@ -23,7 +23,7 @@ export function Terms() {
           </h2>
           <p>{settings.quoteDisclaimer}</p>
           <p>
-            Los valores publicados en este catálogo se expresan en pesos colombianos (COP) sin decimales y tienen carácter informativo. El precio final de venta se confirma directamente por WhatsApp según disponibilidad, lote, acabado, modalidad (al detal o por mayor) y ubicación de entrega.
+            Los valores publicados en este catálogo se expresan en pesos colombianos (COP) sin decimales y tienen carácter informativo. El precio final de venta se confirma directamente por WhatsApp según disponibilidad, lote, acabado y ubicación de entrega.
           </p>
         </section>
 

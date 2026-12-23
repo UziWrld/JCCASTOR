@@ -36,7 +36,7 @@ export async function rewriteCatalogHtml(
       description =
         product.seoDescription ??
         product.shortDesc ??
-        "Precios referenciales al detal y por mayor. Cotiza por WhatsApp.";
+        "Precios referenciales en COP. Cotiza por WhatsApp.";
       if (product.coverImageUrl) {
         ogImage = product.coverImageUrl.startsWith("http")
           ? product.coverImageUrl
@@ -49,7 +49,7 @@ export async function rewriteCatalogHtml(
       if (!cat) return res;
       title = `${cat.name} | PVC JC CASTOR`;
       description =
-        cat.description ?? `Catálogo de ${cat.name} al detal y por mayor.`;
+        cat.description ?? `Catálogo de ${cat.name} con precios referenciales.`;
     }
   } catch {
     return res;

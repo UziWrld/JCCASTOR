@@ -4,6 +4,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBar } from "@/components/layout/MobileBar";
 import { QuoteDrawer } from "@/components/quote/QuoteDrawer";
+import { RouteErrorBoundary } from "@/components/layout/RouteErrorBoundary";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Home } from "@/pages/Home";
 import { Catalog } from "@/pages/Catalog";
@@ -47,6 +49,7 @@ function RootLayout() {
       <Footer />
       <MobileBar />
       <QuoteDrawer />
+      <SmoothScroll />
       <ScrollRestoration />
     </div>
   );
@@ -55,6 +58,7 @@ function RootLayout() {
 export const router = createBrowserRouter([
   {
     element: <RootLayout />,
+    errorElement: <RouteErrorBoundary />,
     children: [
       { path: "/", element: <Home /> },
       { path: "/catalogo", element: <Catalog /> },

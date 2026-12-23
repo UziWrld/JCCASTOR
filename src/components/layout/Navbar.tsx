@@ -100,16 +100,25 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-brand-500 rounded-md"
+          className="flex items-center gap-2.5 shrink-0 focus-visible:outline-2 focus-visible:outline-brand-500 rounded-md group"
           aria-label="PVC JC CASTOR — Inicio"
         >
           <img
-            src="/brand/logo.svg"
-            alt="PVC JC CASTOR"
-            width={168}
-            height={42}
-            className="h-10 w-auto"
+            src="/brand/jc-mark.png"
+            alt=""
+            aria-hidden="true"
+            width={468}
+            height={286}
+            className="h-9 sm:h-10 w-auto transition-transform duration-200 group-hover:scale-105"
           />
+          <span className="flex flex-col leading-none">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ochre-500">
+              PVC
+            </span>
+            <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-brand-500">
+              JC CASTOR
+            </span>
+          </span>
         </Link>
 
         <nav
