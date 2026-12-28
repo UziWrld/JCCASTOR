@@ -27,6 +27,34 @@ import {
 import { useCatalogFilters } from "@/features/catalog/useCatalogFilters";
 import type { ProductSort } from "@/types/domain";
 import { useNavigate } from "react-router";
+import { cn } from "@/lib/utils";
+
+const CATEGORY_SUBLINES: Record<
+  string,
+  Array<{ label: string; q?: string }>
+> = {
+  "techos-pvc": [
+    { label: "Todo Techos" },
+    { label: "Láminas PVC (10)", q: "Ref. TE-" },
+    { label: "Perfilería 5,95 m", q: "Perfilería" },
+    { label: "Estructura 2,44 m", q: "Estructura" },
+  ],
+  pisos: [
+    { label: "Todo Pisos" },
+    { label: "Piso SPC Clic (11)", q: "Piso SPC" },
+    { label: "Zócalos PVC (9)", q: "Zócalo" },
+    { label: "Perfiles Transición (6)", q: "Transición" },
+  ],
+  paredes: [
+    { label: "Todo Paredes" },
+    { label: "Láminas UV (20)", q: "Lámina UV" },
+    { label: "Murales UV (7)", q: "Mural UV" },
+    { label: "Lamas WPC (23)", q: "Lama WPC" },
+    { label: "Rollos 60×3 m (21)", q: "Rollo" },
+    { label: "Panel PS y Listones (4)", q: "Panel PS" },
+    { label: "WPC Exterior", q: "WPC Exterior" },
+  ],
+};
 
 export function Catalog() {
   const navigate = useNavigate();
@@ -122,6 +150,35 @@ export function Catalog() {
             </p>
           </div>
         </div>
+
+        {/* Sub-líneas rápidas por categoría */}
+        {filters.categorySlug && CATEGORY_SUBLINES[filters.categorySlug] && (
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label="Filtrar por sublínea"
+          >
+            {CATEGORY_SUBLINES[filters.categorySlug]!.map((sub) => {
+              const active = (filters.q ?? undefined) === sub.q;
+              return (
+                <button
+                  key={sub.label}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => updateParams({ q: sub.q, page: undefined })}
+                  className={cn(
+                    "inline-flex min-h-11 items-center rounded-full border px-4 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
+                    active
+                      ? "border-carbon-950 bg-carbon-950 text-paper-50"
+                      : "border-stone-300 bg-white text-carbon-950 hover:border-brand-500 hover:bg-stone-50",
+                  )}
+                >
+                  {sub.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Barra de búsqueda y orden */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
