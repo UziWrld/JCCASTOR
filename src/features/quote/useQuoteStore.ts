@@ -64,6 +64,7 @@ export const useQuoteStore = create<QuoteState>()(
           const existingIndex = state.lines.findIndex(
             (l) =>
               l.variantId === incoming.variantId &&
+              l.variantLabel === incoming.variantLabel &&
               l.saleUnit === incoming.saleUnit &&
               !incoming.areaM2 &&
               !l.areaM2,

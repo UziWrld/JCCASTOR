@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Gallery } from "@/components/catalog/Gallery";
+import { DesignPicker } from "@/components/catalog/DesignPicker";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { SpecsTable } from "@/components/catalog/SpecsTable";
 import { VariantPicker } from "@/components/catalog/VariantPicker";
@@ -27,6 +28,7 @@ import {
   useSiteSettings,
 } from "@/features/catalog/queries";
 import { useQuoteStore } from "@/features/quote/useQuoteStore";
+import { splitProductImages } from "@/lib/catalog/designs";
 import { formatCOP, UNIT_LABELS } from "@/lib/format";
 import { gsap, GSAP_MEDIA, useGSAP } from "@/lib/gsap";
 import { buildProductInquiryUrl } from "@/lib/quote/whatsapp";
@@ -56,6 +58,10 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(
     null,
   );
+  const [selectedDesignId, setSelectedDesignId] = useState<string | null>(null);
+  const [galleryViewMode, setGalleryViewMode] = useState<
+    "catalog" | "installed" | undefined
+  >(undefined);
   const [qty, setQty] = useState(1);
   const [qtyDraft, setQtyDraft] = useState<string | null>(null);
   const [calcMeta, setCalcMeta] = useState<{
@@ -69,7 +75,7 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
   const complementaryQuery = useProducts({
     categorySlug: complementaryCategory,
     page: 1,
-    pageSize: 4,
+    pageSize: 5,
     sort: "relevance",
   });
 
@@ -133,18 +139,33 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
       : undefined) ??
     product.variants[0] ??
     null;
+
+  const { catalogDesigns } = splitProductImages(product.images);
+  const activeDesign =
+    (selectedDesignId
+      ? catalogDesigns.find((d) => d.id === selectedDesignId)
+      : undefined) ??
+    catalogDesigns[0] ??
+    null;
+
   const unitPrice = activeVariant?.priceRetail ?? null;
   const subtotal = unitPrice != null ? unitPrice * qty : null;
 
   const variantLabel = activeVariant
-    ? [activeVariant.finish, activeVariant.color, activeVariant.format]
+    ? [
+        activeVariant.finish,
+        activeDesign
+          ? `${activeDesign.label} (${activeDesign.name})`
+          : activeVariant.color,
+        activeVariant.format,
+      ]
         .filter(Boolean)
         .join(" · ") || activeVariant.sku
     : "";
 
   const inquiryUrl = buildProductInquiryUrl(
     settings.whatsappNumber,
-    product.name,
+    activeDesign ? `${product.name} — ${activeDesign.label} (${activeDesign.name})` : product.name,
     activeVariant?.sku,
   );
 
@@ -170,7 +191,7 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
       priceWholesale: activeVariant.priceWholesale,
       wholesaleMinQty: activeVariant.wholesaleMinQty,
       coverageM2PerUnit: activeVariant.coverageM2PerUnit,
-      imageUrl: product.coverImageUrl,
+      imageUrl: activeDesign?.url ?? product.coverImageUrl,
     });
     toast.success("Agregado a tu cotización");
     setQuoteOpen(true);
@@ -217,9 +238,9 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
             <Gallery
               images={product.images}
               productName={product.name}
-              categorySlug={product.category.slug}
-              productSlug={product.slug}
-              activeVariant={activeVariant}
+              selectedDesign={activeDesign}
+              viewMode={galleryViewMode}
+              onViewModeChange={setGalleryViewMode}
             />
           </div>
 
@@ -268,6 +289,20 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
                 {settings.quoteDisclaimer}
               </p>
             </div>
+
+            {/* Selector visual de diseños (solo cuando un producto agrupa múltiples referencias) */}
+            {catalogDesigns.length > 1 && (
+              <div className="js-detail-block">
+                <DesignPicker
+                  designs={catalogDesigns}
+                  selectedId={activeDesign?.id ?? null}
+                  onSelect={(design) => {
+                    setSelectedDesignId(design.id);
+                    setGalleryViewMode("catalog");
+                  }}
+                />
+              </div>
+            )}
 
             {/* Selector de variante */}
             <div className="js-detail-block">
@@ -437,10 +472,14 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-brand-ink">
-                  Instalación completa
+                  {complementaryCategory === product.category.slug
+                    ? "Más opciones de esta categoría"
+                    : "Instalación completa"}
                 </p>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-carbon-950">
-                  Complementa tu obra
+                  {complementaryCategory === product.category.slug
+                    ? "Otros diseños y complementos"
+                    : "Complementa tu obra"}
                 </h2>
               </div>
               <Link

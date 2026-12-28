@@ -10,19 +10,118 @@ INSERT OR IGNORE INTO categories (id, slug, name, description, image_url, sort_o
   ('10000000-0000-4000-8000-000000000004', 'iluminacion', 'Iluminación', 'Paneles LED de incrustar redondos y cuadrados en 12W, 18W, 24W y línea Pastel.', '/images/cat-iluminacion.jpg', 4, 1),
   ('10000000-0000-4000-8000-000000000005', 'accesorios-perfiles', 'Accesorios y perfiles', 'Perfilería UV y WPC, cenefas, cinta dorada, tornillería, anclajes, puntillas y pegante SJ.', '/images/cat-accesorios.jpg', 5, 1);
 
--- 16 Familias de productos (cubren los 43 ítems oficiales de la lista de precios)
+-- Familias y referencias oficiales (Techos en PVC: 1 página por referencia TE-01..TE-10)
 INSERT OR IGNORE INTO products (id, category_id, slug, name, short_desc, long_desc, specs, features, is_featured, is_active) VALUES
-  -- TECHOS EN PVC
+  -- TECHOS EN PVC (10 diseños reales + Perfilería + Estructura)
   (
-    '20000000-0000-4000-8000-000000000001',
+    '21000000-0000-4000-8000-000000000001',
     '10000000-0000-4000-8000-000000000001',
-    'lamina-cielo-raso-pvc',
-    'Lámina Cielo Raso PVC',
-    'Lámina machihembrada en PVC para cielorrasos residenciales y comerciales (código LA).',
-    'Panel liviano de PVC de doble pared resistente a la humedad, lavable y de rápida instalación sobre estructura metálica omega/vigueta. No requiere pintura ni mantenimiento.',
-    '{"Código":"LA","Material":"PVC rígido","Aplicación":"Cielorraso interior","Largo referencial":"5,95 m","Área aproximada":"1,49 m² / lámina","Mantenimiento":"Lavable con paño húmedo"}',
-    '["100% resistente a la humedad","Instalación rápida sin escombros","Compatible con cornisa, unión y perfil F de 5,95 m","Disponible al detal y por mayor"]',
+    'techo-pvc-te-01',
+    'Techo PVC Ref. TE-01 · Madera Caoba Rojizo',
+    'Lámina machihembrada para cielo raso en PVC acabado madera caoba rojizo (cód. LA · Ref. TE-01).',
+    'Panel liviano de PVC de doble pared con veta madera caoba cálida, resistente a la humedad, lavable y de rápida instalación sobre estructura metálica omega/vigueta. No requiere pintura ni barniz.',
+    '{"Código lista":"LA","Referencia catálogo":"TE-01","Acabado":"Madera Caoba rojizo","Material":"PVC rígido","Largo referencial":"5,95 m","Área aproximada":"1,49 m² / lámina"}',
+    '["100% resistente a la humedad e insectos","Acabado madera caoba sin necesidad de barniz","Compatible con cornisa, unión y perfil F de 5,95 m","Instalación rápida y limpia sin escombros"]',
     1, 1
+  ),
+  (
+    '21000000-0000-4000-8000-000000000002',
+    '10000000-0000-4000-8000-000000000001',
+    'techo-pvc-te-02',
+    'Techo PVC Ref. TE-02 · Madera Roble Natural',
+    'Lámina machihembrada para cielo raso en PVC acabado madera roble natural (cód. LA · Ref. TE-02).',
+    'Panel de cielo raso en PVC con veta natural tipo roble claro, ideal para salas, comedores y alcobas cálidas. Lavable, liviano y de montaje rápido sobre estructura galvanizada.',
+    '{"Código lista":"LA","Referencia catálogo":"TE-02","Acabado":"Madera Roble natural","Material":"PVC rígido","Largo referencial":"5,95 m","Área aproximada":"1,49 m² / lámina"}',
+    '["100% resistente a la humedad e insectos","Veta madera roble luminosa y natural","Compatible con cornisa, unión y perfil F de 5,95 m","Libre de mantenimiento y pintura"]',
+    0, 1
+  ),
+  (
+    '21000000-0000-4000-8000-000000000003',
+    '10000000-0000-4000-8000-000000000001',
+    'techo-pvc-te-03',
+    'Techo PVC Ref. TE-03 · Blanco Ondas Cromado',
+    'Lámina para cielo raso en PVC blanco con diseño ondas y ranura cromada (cód. LA · Ref. TE-03).',
+    'Panel decorativo en PVC con textura de ondas suaves y finas líneas espejo cromadas que reflejan la luz LED y aportan amplitud en salas, pasillos y locales comerciales.',
+    '{"Código lista":"LA","Referencia catálogo":"TE-03","Acabado":"Blanco ondas relieve cromado","Material":"PVC rígido","Largo referencial":"5,95 m","Área aproximada":"1,49 m² / lámina"}',
+    '["Diseño decorativo con líneas espejo cromadas","100% resistente a humedad y fácil de limpiar","Compatible con paneles LED de incrustar","Instalación seca sobre estructura omega/vigueta"]',
+    0, 1
+  ),
+  (
+    '21000000-0000-4000-8000-000000000004',
+    '10000000-0000-4000-8000-000000000001',
+    'techo-pvc-te-04',
+    'Techo PVC Ref. TE-04 · Blanco Brillante Liso',
+    'Lámina machihembrada para cielo raso en PVC blanco brillante liso (cód. LA · Ref. TE-04).',
+    'El clásico cielo raso blanco de alto brillo para máxima luminosidad en cocinas, baños, apartamentos y oficinas. Superficie lisa lavable que no se amarillea ni absorbe humedad.',
+    '{"Código lista":"LA","Referencia catálogo":"TE-04","Acabado":"Blanco brillante liso","Material":"PVC rígido","Largo referencial":"5,95 m","Área aproximada":"1,49 m² / lámina"}',
+    '["Máxima luminosidad para cocinas, baños y salas","Superficie lisa de limpieza rápida con paño húmedo","100% impermeable y libre de hongos","Compatible con cornisa, unión y perfil F de 5,95 m"]',
+    1, 1
+  ),
+  (
+    '21000000-0000-4000-8000-000000000005',
+    '10000000-0000-4000-8000-000000000001',
+    'techo-pvc-te-05',
+    'Techo PVC Ref. TE-05 · Gris Veta Acuarela',
+    'Lámina para cielo raso en PVC gris suave con veta madera Acuarela (cód. LA · Ref. TE-05).',
+    'Panel de PVC en tono gris claro con veta orgánica suave (diseño Acuarela), ideal para espacios modernos y minimalistas que buscan textura sutil sin oscurecer el ambiente.',
+    '{"Código lista":"LA","Referencia catálogo":"TE-05","Acabado":"Gris veta Acuarela","Material":"PVC rígido","Largo referencial":"5,95 m","Área aproximada":"1,49 m² / lámina"}',
+    '["Tono gris moderno fácil de combinar","Superficie resistente a la humedad y lavable","Instalación rápida sobre estructura metálica 2,44 m","Sin pintura ni mantenimiento periódico"]',
+    0, 1
+  ),
+  (
+    '21000000-0000-4000-8000-000000000006',
+    '10000000-0000-4000-8000-000000000001',
+    'techo-pvc-te-06',
+    'Techo PVC Ref. TE-06 · Gris Ranura Oscura',
+    'Lámina para cielo raso en PVC gris madera con ranuras oscuras en 3 franjas (cód. LA · Ref. TE-06).',
+    'Panel arquitectónico en PVC gris veteado dividido por sutiles ranuras longitudinales oscuras que generan efecto de duela contemporánea en salas, estudios y pasillos.',
+    '{"Código lista":"LA","Referencia catálogo":"TE-06","Acabado":"Gris madera con ranura oscura","Material":"PVC rígido","Largo referencial":"5,95 m","Área aproximada":"1,49 m² / lámina"}',
+    '["Efecto visual de listones lineales modernos","100% impermeable y liviano","Fácil integración con paneles LED de incrustar","Compatible con perfilería PVC de 5,95 m"]',
+    0, 1
+  ),
+  (
+    '21000000-0000-4000-8000-000000000007',
+    '10000000-0000-4000-8000-000000000001',
+    'techo-pvc-te-07',
+    'Techo PVC Ref. TE-07 · Blanco Perla Veta Gris',
+    'Lámina para cielo raso en PVC blanco perla con vetas grises finas (cód. LA · Ref. TE-07).',
+    'Panel brillante en tono blanco perla atravesado por delicadas vetas grises diagonales, perfecto para dar un toque elegante y luminoso a alcobas, comedores y recepciones.',
+    '{"Código lista":"LA","Referencia catálogo":"TE-07","Acabado":"Blanco perla veta gris","Material":"PVC rígido","Largo referencial":"5,95 m","Área aproximada":"1,49 m² / lámina"}',
+    '["Fondo blanco luminoso con detalle sutil marmolizado","Lavable y resistente a humedad interior","Instalación limpia sin obra húmeda","Compatible con cornisa, unión y perfil F"]',
+    0, 1
+  ),
+  (
+    '21000000-0000-4000-8000-000000000008',
+    '10000000-0000-4000-8000-000000000001',
+    'techo-pvc-te-08',
+    'Techo PVC Ref. TE-08 · Mármol Blanco Nube',
+    'Lámina para cielo raso en PVC diseño mármol blanco con vetas nube (cód. LA · Ref. TE-08).',
+    'Panel decorativo en PVC con patrón marmolizado blanco y gris nube continuo, ideal para cocinas integrales, baños modernos y áreas sociales con estética elegante.',
+    '{"Código lista":"LA","Referencia catálogo":"TE-08","Acabado":"Mármol blanco nube","Material":"PVC rígido","Largo referencial":"5,95 m","Área aproximada":"1,49 m² / lámina"}',
+    '["Acabado marmolizado de alto impacto visual","Impermeable, ideal para baños y cocinas","No requiere pintura ni selladores","Instalación rápida sobre estructura omega/vigueta"]',
+    0, 1
+  ),
+  (
+    '21000000-0000-4000-8000-000000000009',
+    '10000000-0000-4000-8000-000000000001',
+    'techo-pvc-te-09',
+    'Techo PVC Ref. TE-09 · Blanco Veta Lavada',
+    'Lámina para cielo raso en PVC blanco con veta madera lavada suave (cód. LA · Ref. TE-09).',
+    'Panel blanco satinado con sutil veta madera lavada que conserva toda la claridad del blanco añadiendo una textura acogedora para viviendas y consultorios.',
+    '{"Código lista":"LA","Referencia catálogo":"TE-09","Acabado":"Blanco veta madera lavada","Material":"PVC rígido","Largo referencial":"5,95 m","Área aproximada":"1,49 m² / lámina"}',
+    '["Combina luminosidad blanca con calidez sutil","100% resistente a la humedad y fácil de limpiar","Montaje seco rápido sin escombros","Compatible con perfilería PVC de 5,95 m"]',
+    0, 1
+  ),
+  (
+    '21000000-0000-4000-8000-000000000010',
+    '10000000-0000-4000-8000-000000000001',
+    'techo-pvc-te-10',
+    'Techo PVC Ref. TE-10 · Madera Nogal Clásico',
+    'Lámina machihembrada para cielo raso en PVC acabado madera nogal clásico (cód. LA · Ref. TE-10).',
+    'Panel de PVC en tono nogal castaño cálido con veta madera realista, ideal para salas, terrazas cubiertas, quioscos y ambientes acogedores sin riesgo de comején ni humedad.',
+    '{"Código lista":"LA","Referencia catálogo":"TE-10","Acabado":"Madera Nogal clásico","Material":"PVC rígido","Largo referencial":"5,95 m","Área aproximada":"1,49 m² / lámina"}',
+    '["Estética de madera nogal libre de polilla y humedad","Lavable y sin necesidad de lacas ni barniz","Ideal para salas y terrazas cubiertas","Compatible con cornisa, unión y perfil F de 5,95 m"]',
+    0, 1
   ),
   (
     '20000000-0000-4000-8000-000000000002',
@@ -198,12 +297,32 @@ INSERT OR IGNORE INTO products (id, category_id, slug, name, short_desc, long_de
     1, 1
   );
 
--- Imágenes de productos (renders arquitectónicos optimizados)
+-- Imágenes de productos (referencias instaladas a medida + diseños reales del catálogo PDF)
 INSERT OR IGNORE INTO product_images (id, product_id, url, alt, sort_order, is_cover) VALUES
-  ('30000000-0000-4000-8000-000000000001', '20000000-0000-4000-8000-000000000001', '/images/prod-techo-blanco.jpg', 'Lámina Cielo Raso PVC blanco', 0, 1),
-  ('30000000-0000-4000-8000-000000000017', '20000000-0000-4000-8000-000000000001', '/images/prod-techo-nogal.jpg', 'Lámina Cielo Raso PVC acabado madera', 1, 0),
-  ('30000000-0000-4000-8000-000000000002', '20000000-0000-4000-8000-000000000002', '/images/prod-perfiles.jpg', 'Perfilería PVC para Techos 5,95 m', 0, 1),
-  ('30000000-0000-4000-8000-000000000003', '20000000-0000-4000-8000-000000000003', '/images/cat-accesorios.jpg', 'Estructura Metálica 2,44 m Omega Vigueta Ángulo', 0, 1),
+  -- Techos en PVC: cada referencia con su imagen instalada generada + su foto real de catálogo
+  ('31100000-0000-4000-8000-000000000001', '21000000-0000-4000-8000-000000000001', '/images/referencias/techos/te-01-instalado.jpg', 'Techo PVC Ref. TE-01 Madera Caoba instalado', 0, 1),
+  ('31000000-0000-4000-8000-000000000001', '21000000-0000-4000-8000-000000000001', '/images/catalogo/techos/te-01.jpg', 'Ref. TE-01 · Madera Caoba rojizo', 1, 0),
+  ('31100000-0000-4000-8000-000000000002', '21000000-0000-4000-8000-000000000002', '/images/referencias/techos/te-02-instalado.jpg', 'Techo PVC Ref. TE-02 Madera Roble Natural instalado', 0, 1),
+  ('31000000-0000-4000-8000-000000000002', '21000000-0000-4000-8000-000000000002', '/images/catalogo/techos/te-02.jpg', 'Ref. TE-02 · Madera Roble natural', 1, 0),
+  ('31100000-0000-4000-8000-000000000003', '21000000-0000-4000-8000-000000000003', '/images/referencias/techos/te-03-instalado.jpg', 'Techo PVC Ref. TE-03 Blanco Ondas Cromado instalado', 0, 1),
+  ('31000000-0000-4000-8000-000000000003', '21000000-0000-4000-8000-000000000003', '/images/catalogo/techos/te-03.jpg', 'Ref. TE-03 · Blanco ondas relieve cromado', 1, 0),
+  ('31100000-0000-4000-8000-000000000004', '21000000-0000-4000-8000-000000000004', '/images/referencias/techos/te-04-instalado.jpg', 'Techo PVC Ref. TE-04 Blanco Brillante Liso instalado', 0, 1),
+  ('31000000-0000-4000-8000-000000000004', '21000000-0000-4000-8000-000000000004', '/images/catalogo/techos/te-04.jpg', 'Ref. TE-04 · Blanco brillante liso', 1, 0),
+  ('31100000-0000-4000-8000-000000000005', '21000000-0000-4000-8000-000000000005', '/images/referencias/techos/te-05-instalado.jpg', 'Techo PVC Ref. TE-05 Gris Veta Acuarela instalado', 0, 1),
+  ('31000000-0000-4000-8000-000000000005', '21000000-0000-4000-8000-000000000005', '/images/catalogo/techos/te-05.jpg', 'Ref. TE-05 · Gris veta Acuarela', 1, 0),
+  ('31100000-0000-4000-8000-000000000006', '21000000-0000-4000-8000-000000000006', '/images/referencias/techos/te-06-instalado.jpg', 'Techo PVC Ref. TE-06 Gris Ranura Oscura instalado', 0, 1),
+  ('31000000-0000-4000-8000-000000000006', '21000000-0000-4000-8000-000000000006', '/images/catalogo/techos/te-06.jpg', 'Ref. TE-06 · Gris madera ranura oscura', 1, 0),
+  ('31100000-0000-4000-8000-000000000007', '21000000-0000-4000-8000-000000000007', '/images/referencias/techos/te-07-instalado.jpg', 'Techo PVC Ref. TE-07 Blanco Perla Veta Gris instalado', 0, 1),
+  ('31000000-0000-4000-8000-000000000007', '21000000-0000-4000-8000-000000000007', '/images/catalogo/techos/te-07.jpg', 'Ref. TE-07 · Blanco perla veta gris', 1, 0),
+  ('31100000-0000-4000-8000-000000000008', '21000000-0000-4000-8000-000000000008', '/images/referencias/techos/te-08-instalado.jpg', 'Techo PVC Ref. TE-08 Mármol Blanco Nube instalado', 0, 1),
+  ('31000000-0000-4000-8000-000000000008', '21000000-0000-4000-8000-000000000008', '/images/catalogo/techos/te-08.jpg', 'Ref. TE-08 · Mármol blanco nube', 1, 0),
+  ('31100000-0000-4000-8000-000000000009', '21000000-0000-4000-8000-000000000009', '/images/referencias/techos/te-09-instalado.jpg', 'Techo PVC Ref. TE-09 Blanco Veta Lavada instalado', 0, 1),
+  ('31000000-0000-4000-8000-000000000009', '21000000-0000-4000-8000-000000000009', '/images/catalogo/techos/te-09.jpg', 'Ref. TE-09 · Blanco veta lavada', 1, 0),
+  ('31100000-0000-4000-8000-000000000010', '21000000-0000-4000-8000-000000000010', '/images/referencias/techos/te-10-instalado.jpg', 'Techo PVC Ref. TE-10 Madera Nogal Clásico instalado', 0, 1),
+  ('31000000-0000-4000-8000-000000000010', '21000000-0000-4000-8000-000000000010', '/images/catalogo/techos/te-10.jpg', 'Ref. TE-10 · Madera Nogal clásico', 1, 0),
+  ('30000000-0000-4000-8000-000000000002', '20000000-0000-4000-8000-000000000002', '/images/referencias/perfileria-techo-instalada.jpg', 'Perfilería PVC instalada en cielo raso (Cornisa, Unión y Perfil F)', 0, 1),
+  ('30000000-0000-4000-8000-000000000019', '20000000-0000-4000-8000-000000000002', '/images/prod-perfiles.jpg', 'Detalle de perfilería PVC 5,95 m para techos', 1, 0),
+  ('30000000-0000-4000-8000-000000000003', '20000000-0000-4000-8000-000000000003', '/images/referencias/estructura-metalica-instalada.jpg', 'Estructura metálica galvanizada instalada (Omega, Vigueta y Ángulo)', 0, 1),
   ('30000000-0000-4000-8000-000000000004', '20000000-0000-4000-8000-000000000004', '/images/prod-pared-wpc.jpg', 'Paneles WPC Interior acanalados', 0, 1),
   ('30000000-0000-4000-8000-000000000005', '20000000-0000-4000-8000-000000000005', '/images/prod-techo-nogal.jpg', 'WPC Exterior 21 x 2,90 m', 0, 1),
   ('30000000-0000-4000-8000-000000000006', '20000000-0000-4000-8000-000000000006', '/images/prod-marmol-uv.jpg', 'Lámina UV Marmolizada 1,22 x 2,44 m', 0, 1),
@@ -221,8 +340,17 @@ INSERT OR IGNORE INTO product_images (id, product_id, url, alt, sort_order, is_c
 
 -- 43 Variantes / SKUs oficiales de Lista_de_precios_JC_Castor.docx
 INSERT OR IGNORE INTO product_variants (id, product_id, sku, finish, color, color_hex, format, length_mm, width_mm, thickness_mm, sale_unit, coverage_m2_per_unit, units_per_box, price_retail, price_wholesale, wholesale_min_qty, stock_status, is_active, sort_order) VALUES
-  -- 1. Lámina Cielo Raso PVC (1)
-  ('40000000-0000-4000-8000-000000000001', '20000000-0000-4000-8000-000000000001', 'LA', 'PVC Estándar', 'Consultar diseños', '#F4F4F2', 'Lámina cielo raso (5,95 m)', 5950, 250, 8, 'unit', 1.488, 10, 29000, NULL, NULL, 'available', 1, 1),
+  -- 1. Techos en PVC (10 referencias individuales LA-TE01 a LA-TE10)
+  ('41000000-0000-4000-8000-000000000001', '21000000-0000-4000-8000-000000000001', 'LA-TE01', 'Madera', 'Caoba', '#7A3214', 'Lámina cielo raso (5,95 m)', 5950, 250, 8, 'unit', 1.488, 10, 29000, NULL, NULL, 'available', 1, 1),
+  ('41000000-0000-4000-8000-000000000002', '21000000-0000-4000-8000-000000000002', 'LA-TE02', 'Madera', 'Roble', '#A97744', 'Lámina cielo raso (5,95 m)', 5950, 250, 8, 'unit', 1.488, 10, 29000, NULL, NULL, 'available', 1, 1),
+  ('41000000-0000-4000-8000-000000000003', '21000000-0000-4000-8000-000000000003', 'LA-TE03', 'Relieve cromado', 'Blanco', '#E9EAE7', 'Lámina cielo raso (5,95 m)', 5950, 250, 8, 'unit', 1.488, 10, 29000, NULL, NULL, 'available', 1, 1),
+  ('41000000-0000-4000-8000-000000000004', '21000000-0000-4000-8000-000000000004', 'LA-TE04', 'Brillante', 'Blanco', '#F6F6F4', 'Lámina cielo raso (5,95 m)', 5950, 250, 8, 'unit', 1.488, 10, 29000, NULL, NULL, 'available', 1, 1),
+  ('41000000-0000-4000-8000-000000000005', '21000000-0000-4000-8000-000000000005', 'LA-TE05', 'Madera', 'Gris', '#AEAEAB', 'Lámina cielo raso (5,95 m)', 5950, 250, 8, 'unit', 1.488, 10, 29000, NULL, NULL, 'available', 1, 1),
+  ('41000000-0000-4000-8000-000000000006', '21000000-0000-4000-8000-000000000006', 'LA-TE06', 'Ranura decorativa', 'Gris', '#9E9F9E', 'Lámina cielo raso (5,95 m)', 5950, 250, 8, 'unit', 1.488, 10, 29000, NULL, NULL, 'available', 1, 1),
+  ('41000000-0000-4000-8000-000000000007', '21000000-0000-4000-8000-000000000007', 'LA-TE07', 'Brillante', 'Blanco', '#EDEDEA', 'Lámina cielo raso (5,95 m)', 5950, 250, 8, 'unit', 1.488, 10, 29000, NULL, NULL, 'available', 1, 1),
+  ('41000000-0000-4000-8000-000000000008', '21000000-0000-4000-8000-000000000008', 'LA-TE08', 'Marmolizado', 'Blanco', '#E8E8E6', 'Lámina cielo raso (5,95 m)', 5950, 250, 8, 'unit', 1.488, 10, 29000, NULL, NULL, 'available', 1, 1),
+  ('41000000-0000-4000-8000-000000000009', '21000000-0000-4000-8000-000000000009', 'LA-TE09', 'Madera', 'Blanco', '#EFEFED', 'Lámina cielo raso (5,95 m)', 5950, 250, 8, 'unit', 1.488, 10, 29000, NULL, NULL, 'available', 1, 1),
+  ('41000000-0000-4000-8000-000000000010', '21000000-0000-4000-8000-000000000010', 'LA-TE10', 'Madera', 'Nogal', '#8C4B1E', 'Lámina cielo raso (5,95 m)', 5950, 250, 8, 'unit', 1.488, 10, 29000, NULL, NULL, 'available', 1, 1),
 
   -- 2. Perfilería PVC Techos 5,95 m (3)
   ('40000000-0000-4000-8000-000000000002', '20000000-0000-4000-8000-000000000002', 'CO', 'Cornisa', 'Blanco / Madera', '#F4F4F2', 'Cornisa 5,95 m', 5950, 40, NULL, 'unit', NULL, NULL, 14000, NULL, NULL, 'available', 1, 1),
