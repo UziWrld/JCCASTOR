@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import { Link, NavLink } from "react-router";
-import { Menu, ClipboardList, X } from "lucide-react";
+import { Menu, ClipboardList, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CatalogSearchModal } from "@/components/catalog/CatalogSearchModal";
 import { StoreStatusBadge } from "@/components/layout/StoreStatusBadge";
 import { useQuoteStore } from "@/features/quote/useQuoteStore";
 import { gsap, GSAP_MEDIA, useGSAP, type GsapConditions } from "@/lib/gsap";
@@ -18,6 +19,7 @@ export function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
   const prevCountRef = useRef<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const lineCount = useQuoteStore((s) => s.lines.length);
   const setQuoteOpen = useQuoteStore((s) => s.setOpen);
 
@@ -145,7 +147,20 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <StoreStatusBadge dark className="hidden lg:inline-flex" />
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Buscar producto o código SKU (Ctrl+K)"
+            className="inline-flex h-11 items-center gap-2 border border-graphite-700 bg-graphite-900 px-3 text-xs text-stone-300 transition-colors hover:border-stone-500 hover:text-white cursor-pointer"
+          >
+            <Search className="h-4 w-4 shrink-0 text-ochre-300" aria-hidden="true" />
+            <span className="hidden lg:inline">Buscar SKU o diseño…</span>
+            <kbd className="hidden xl:inline-flex items-center border border-graphite-700 bg-carbon-950 px-1.5 py-0.5 font-mono text-[10px] text-stone-400">
+              Ctrl K
+            </kbd>
+          </button>
+
+          <StoreStatusBadge dark className="hidden xl:inline-flex" />
 
           <Button
             type="button"
@@ -221,6 +236,8 @@ export function Navbar() {
           style={{ willChange: "transform" }}
         />
       </div>
+
+      <CatalogSearchModal open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   );
 }

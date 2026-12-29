@@ -15,6 +15,7 @@ import { ProductGrid } from "@/components/catalog/ProductGrid";
 import { HeroShowroom } from "@/components/home/HeroShowroom";
 import { MaterialMarquee } from "@/components/home/MaterialMarquee";
 import { AnatomyShowcase } from "@/components/home/AnatomyShowcase";
+import { HomeFaq } from "@/components/home/HomeFaq";
 import { Seo } from "@/components/seo/Seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BUSINESS_DEFAULTS, DEFAULT_SITE_SETTINGS } from "@/config/business";
@@ -300,6 +301,9 @@ export function Home() {
           })}
         </div>
       </section>
+
+      {/* Preguntas frecuentes */}
+      <HomeFaq />
 
       {/* Ubicación y horario (contraste WCAG AA sobre slate-brand) */}
       <section className="js-visit-section bg-slate-brand text-white">

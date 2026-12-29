@@ -19,10 +19,14 @@ export function useCategories() {
   });
 }
 
-export function useProducts(filters: ProductFilters) {
+export function useProducts(
+  filters: ProductFilters,
+  options?: { enabled?: boolean },
+) {
   return useQuery({
     queryKey: queryKeys.products(filters),
     queryFn: () => api.getProducts(filters),
+    enabled: options?.enabled ?? true,
     staleTime: 60_000,
     placeholderData: (prev) => prev,
   });

@@ -93,6 +93,7 @@ export const Product = z.object({
   seoTitle: z.string().nullable().optional(),
   seoDescription: z.string().nullable().optional(),
   coverImageUrl: SafeUrl.nullable(),
+  secondaryImageUrl: SafeUrl.nullable().optional(),
   priceFromRetail: z.number().int().nullable(),
   priceFromWholesale: z.number().int().nullable(),
 });

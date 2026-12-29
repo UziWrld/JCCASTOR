@@ -44,6 +44,7 @@ type D1ProductRow = {
   seo_title: string | null;
   seo_description: string | null;
   cover_image_url?: string | null;
+  secondary_image_url?: string | null;
   price_from_retail?: number | null;
   price_from_wholesale?: number | null;
 };
@@ -151,6 +152,7 @@ function mapProduct(row: D1ProductRow): Product {
     seoTitle: row.seo_title,
     seoDescription: row.seo_description,
     coverImageUrl: row.cover_image_url ?? null,
+    secondaryImageUrl: row.secondary_image_url ?? null,
     priceFromRetail: row.price_from_retail ?? null,
     priceFromWholesale: row.price_from_wholesale ?? null,
   };
@@ -306,6 +308,12 @@ export class D1CatalogRepository implements CatalogRepository {
           ORDER BY pi.is_cover DESC, pi.sort_order ASC
           LIMIT 1
         ) AS cover_image_url,
+        (
+          SELECT pi2.url FROM product_images pi2
+          WHERE pi2.product_id = p.id
+          ORDER BY pi2.is_cover DESC, pi2.sort_order ASC
+          LIMIT 1 OFFSET 1
+        ) AS secondary_image_url,
         (
           SELECT MIN(vr.price_retail) FROM product_variants vr
           WHERE vr.product_id = p.id AND vr.is_active = 1 AND vr.price_retail IS NOT NULL

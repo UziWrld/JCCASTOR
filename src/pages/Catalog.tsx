@@ -134,7 +134,7 @@ export function Catalog() {
         }
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+      <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8 space-y-6">
         {/* Encabezado */}
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between border-b border-stone-300 pb-6">
           <div className="space-y-1">
@@ -167,10 +167,10 @@ export function Catalog() {
                   aria-pressed={active}
                   onClick={() => updateParams({ q: sub.q, page: undefined })}
                   className={cn(
-                    "inline-flex min-h-11 items-center rounded-full border px-4 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
+                    "inline-flex min-h-11 items-center border px-4 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
                     active
                       ? "border-carbon-950 bg-carbon-950 text-paper-50"
-                      : "border-stone-300 bg-white text-carbon-950 hover:border-brand-500 hover:bg-stone-50",
+                      : "border-stone-300 bg-white text-carbon-950 hover:border-carbon-950 hover:bg-paper-50",
                   )}
                 >
                   {sub.label}
@@ -281,8 +281,8 @@ export function Catalog() {
         )}
 
         {/* Layout lateral + rejilla */}
-        <div className="grid gap-8 lg:grid-cols-[240px_1fr] items-start">
-          <aside className="hidden lg:block sticky top-20 rounded-lg border border-stone-300 bg-white p-4">
+        <div className="grid gap-8 lg:grid-cols-[248px_1fr] items-start">
+          <aside className="hidden lg:block sticky top-20 border border-stone-300 bg-white p-5">
             <FiltersContent
               categories={categories}
               facets={facets}
