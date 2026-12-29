@@ -16,7 +16,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { FiltersContent } from "@/components/catalog/Filters";
+import { DesktopFacetBar, FiltersContent } from "@/components/catalog/Filters";
 import { ProductGrid } from "@/components/catalog/ProductGrid";
 import { Seo } from "@/components/seo/Seo";
 import {
@@ -81,9 +81,30 @@ export function Catalog() {
     if (routeCategorySlug) {
       navigate(slug ? `/categoria/${slug}` : "/catalogo");
     } else {
-      updateParams({ cat: slug, page: undefined });
+      updateParams({
+        cat: slug,
+        q: undefined,
+        finish: undefined,
+        color: undefined,
+        format: undefined,
+        page: undefined,
+      });
     }
     setMobileFiltersOpen(false);
+  };
+
+  const handleClearGroup = (key: "finish" | "color" | "format") => {
+    updateParams({ [key]: undefined, page: undefined });
+  };
+
+  const handleClearFacetFilters = () => {
+    updateParams({
+      q: undefined,
+      finish: undefined,
+      color: undefined,
+      format: undefined,
+      page: undefined,
+    });
   };
 
   const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -119,26 +140,31 @@ export function Catalog() {
     });
   }
 
+  const activeFacetCount =
+    (filters.finish?.length ?? 0) +
+    (filters.color?.length ?? 0) +
+    (filters.format?.length ?? 0);
+
   return (
     <>
       <Seo
-        title={activeCategory ? activeCategory.name : "Catálogo de materiales en PVC"}
+        title={
+          activeCategory ? activeCategory.name : "Catálogo de materiales en PVC"
+        }
         description={
           activeCategory?.description ??
           "Explora techos en PVC, pisos SPC, paredes WPC, láminas tipo mármol UV, iluminación LED y perfiles con precios referenciales."
         }
         path={
-          routeCategorySlug
-            ? `/categoria/${routeCategorySlug}`
-            : "/catalogo"
+          routeCategorySlug ? `/categoria/${routeCategorySlug}` : "/catalogo"
         }
       />
 
-      <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8 space-y-6">
-        {/* Encabezado */}
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between border-b border-stone-300 pb-6">
+      <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8 space-y-5">
+        {/* Encabezado compacto */}
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between border-b border-stone-300 pb-5">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-widest text-brand-ink">
+            <p className="font-mono text-xs font-bold uppercase tracking-widest text-brand-ink">
               Catálogo JC Castor
             </p>
             <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase text-carbon-950">
@@ -146,15 +172,66 @@ export function Catalog() {
             </h1>
             <p className="text-sm text-stone-600 max-w-2xl">
               {activeCategory?.description ??
-                "Precios referenciales; se confirman al cotizar por WhatsApp."}
+                "Precios referenciales COP; se confirman al cotizar por WhatsApp."}
             </p>
+          </div>
+
+          <div
+            className="flex items-center gap-3 font-mono text-xs text-stone-600 shrink-0"
+            aria-live="polite"
+          >
+            <span>
+              <strong className="text-carbon-950 tabular-nums">{total}</strong>{" "}
+              {total === 1 ? "referencia" : "referencias"}
+            </span>
           </div>
         </div>
 
-        {/* Sub-líneas rápidas por categoría */}
+        {/* Pestañas de categoría horizontales */}
+        {categories.length > 0 && (
+          <nav
+            aria-label="Categorías del catálogo"
+            className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1"
+          >
+            <button
+              type="button"
+              aria-current={!filters.categorySlug ? "page" : undefined}
+              onClick={() => handleCategoryChange(undefined)}
+              className={cn(
+                "inline-flex min-h-11 shrink-0 items-center border px-4 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
+                !filters.categorySlug
+                  ? "border-carbon-950 bg-carbon-950 text-paper-50"
+                  : "border-stone-300 bg-white text-carbon-950 hover:border-carbon-950 hover:bg-paper-50",
+              )}
+            >
+              Todos
+            </button>
+            {categories.map((cat) => {
+              const active = filters.categorySlug === cat.slug;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => handleCategoryChange(cat.slug)}
+                  className={cn(
+                    "inline-flex min-h-11 shrink-0 items-center border px-4 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
+                    active
+                      ? "border-carbon-950 bg-carbon-950 text-paper-50"
+                      : "border-stone-300 bg-white text-carbon-950 hover:border-carbon-950 hover:bg-paper-50",
+                  )}
+                >
+                  {cat.name}
+                </button>
+              );
+            })}
+          </nav>
+        )}
+
+        {/* Sub-líneas contextuales (cuando hay categoría seleccionada) */}
         {filters.categorySlug && CATEGORY_SUBLINES[filters.categorySlug] && (
           <div
-            className="flex flex-wrap items-center gap-2"
+            className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1"
             role="group"
             aria-label="Filtrar por sublínea"
           >
@@ -167,10 +244,10 @@ export function Catalog() {
                   aria-pressed={active}
                   onClick={() => updateParams({ q: sub.q, page: undefined })}
                   className={cn(
-                    "inline-flex min-h-11 items-center border px-4 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
+                    "inline-flex min-h-11 shrink-0 items-center border px-3.5 text-xs font-semibold transition-colors cursor-pointer",
                     active
-                      ? "border-carbon-950 bg-carbon-950 text-paper-50"
-                      : "border-stone-300 bg-white text-carbon-950 hover:border-carbon-950 hover:bg-paper-50",
+                      ? "border-brand-500 bg-brand-500 text-carbon-950"
+                      : "border-stone-300 bg-paper-50 text-carbon-950 hover:border-carbon-950 hover:bg-white",
                   )}
                 >
                   {sub.label}
@@ -180,44 +257,27 @@ export function Catalog() {
           </div>
         )}
 
-        {/* Barra de búsqueda y orden */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <form
-            onSubmit={handleSearchSubmit}
-            className="flex flex-1 max-w-md gap-2"
-            role="search"
-          >
-            <div className="relative flex-1">
-              <label htmlFor="catalog-search" className="sr-only">
-                Buscar producto, código SKU o acabado
-              </label>
-              <Search
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-500"
-                aria-hidden="true"
-              />
-              <Input
-                id="catalog-search"
-                key={filters.q ?? ""}
-                name="q"
-                type="search"
-                placeholder="Buscar producto, SKU (ej. LA, P02, SP01)…"
-                defaultValue={filters.q ?? ""}
-                className="pl-9"
-              />
-            </div>
-            <Button type="submit" variant="secondary">
-              Buscar
-            </Button>
-          </form>
+        {/* Barra compacta única de filtros, búsqueda y orden */}
+        <div className="flex flex-col gap-3 border-y border-stone-300 bg-white/80 py-3 lg:flex-row lg:items-center lg:justify-between">
+          {/* Izquierda: Popovers de facetas en desktop + botón Drawer en móvil */}
+          <div className="flex flex-wrap items-center gap-2">
+            <DesktopFacetBar
+              facets={facets}
+              filters={filters}
+              onToggleFacet={toggleFacet}
+              onClearGroup={handleClearGroup}
+            />
 
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <Sheet open={mobileFiltersOpen} onOpenChange={setMobileFiltersOpen}>
+            <Sheet
+              open={mobileFiltersOpen}
+              onOpenChange={setMobileFiltersOpen}
+            >
               <SheetTrigger asChild>
-                <Button variant="outline" className="lg:hidden flex-1 sm:flex-none">
+                <Button variant="outline" className="lg:hidden">
                   <Filter className="h-4 w-4" aria-hidden="true" />
                   <span>
                     Filtros
-                    {activeChips.length > 0 ? ` (${activeChips.length})` : ""}
+                    {activeFacetCount > 0 ? ` (${activeFacetCount})` : ""}
                   </span>
                 </Button>
               </SheetTrigger>
@@ -232,6 +292,7 @@ export function Catalog() {
                     filters={filters}
                     onCategoryChange={handleCategoryChange}
                     onToggleFacet={toggleFacet}
+                    onClearGroup={handleClearGroup}
                     onReset={() => {
                       resetFilters();
                       setMobileFiltersOpen(false);
@@ -240,15 +301,55 @@ export function Catalog() {
                 </div>
               </SheetContent>
             </Sheet>
+          </div>
 
-            <div className="flex-1 sm:flex-none sm:w-48">
+          {/* Derecha: Filtro rápido de esta vista + Orden */}
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <form
+              onSubmit={handleSearchSubmit}
+              className="relative flex-1 sm:w-64"
+              role="search"
+            >
+              <label htmlFor="catalog-search" className="sr-only">
+                Filtrar esta vista por producto, SKU o acabado
+              </label>
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-500"
+                aria-hidden="true"
+              />
+              <Input
+                id="catalog-search"
+                key={filters.q ?? ""}
+                name="q"
+                type="text"
+                enterKeyHint="search"
+                placeholder="Filtrar SKU o tono…"
+                defaultValue={filters.q ?? ""}
+                className="pl-9 pr-9 rounded-none bg-white"
+              />
+              {filters.q && (
+                <button
+                  type="button"
+                  onClick={() => updateParams({ q: undefined, page: undefined })}
+                  aria-label="Limpiar búsqueda de esta vista"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center text-stone-500 hover:text-carbon-950 cursor-pointer"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+            </form>
+
+            <div className="w-full sm:w-48">
               <Select
                 value={filters.sort ?? "relevance"}
                 onValueChange={(v) =>
                   updateParams({ sort: v as ProductSort, page: undefined })
                 }
               >
-                <SelectTrigger aria-label="Ordenar productos">
+                <SelectTrigger
+                  aria-label="Ordenar productos"
+                  className="rounded-none bg-white"
+                >
                   <SelectValue placeholder="Ordenar por" />
                 </SelectTrigger>
                 <SelectContent>
@@ -263,7 +364,7 @@ export function Catalog() {
           </div>
         </div>
 
-        {/* Chips activos */}
+        {/* Chips activos compactos */}
         {activeChips.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             {activeChips.map((chip) => (
@@ -271,81 +372,67 @@ export function Catalog() {
                 key={chip.label}
                 type="button"
                 onClick={chip.onRemove}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 text-xs font-medium text-carbon-950 hover:bg-stone-100 cursor-pointer"
+                className="inline-flex min-h-11 items-center gap-1.5 border border-stone-300 bg-white px-3 text-xs font-semibold text-carbon-950 hover:border-carbon-950 hover:bg-paper-50 cursor-pointer"
               >
                 <span>{chip.label}</span>
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                <X className="h-3.5 w-3.5 text-stone-500" aria-hidden="true" />
               </button>
             ))}
+            <button
+              type="button"
+              onClick={handleClearFacetFilters}
+              className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-brand-ink hover:underline cursor-pointer"
+            >
+              Limpiar todo
+            </button>
           </div>
         )}
 
-        {/* Layout lateral + rejilla */}
-        <div className="grid gap-8 lg:grid-cols-[248px_1fr] items-start">
-          <aside className="hidden lg:block sticky top-20 border border-stone-300 bg-white p-5">
-            <FiltersContent
-              categories={categories}
-              facets={facets}
-              filters={filters}
-              onCategoryChange={handleCategoryChange}
-              onToggleFacet={toggleFacet}
-              onReset={resetFilters}
-            />
-          </aside>
+        {/* Rejilla de catálogo a ancho completo (hasta 4 columnas en escritorio) */}
+        <div className="space-y-6">
+          <ProductGrid
+            products={productsQuery.data?.items ?? []}
+            isLoading={productsQuery.isLoading}
+            isError={productsQuery.isError}
+            prioritizeFirst
+            onRetry={() => void productsQuery.refetch()}
+            onClearFilters={handleClearFacetFilters}
+          />
 
-          <div className="space-y-4">
-            <div className="flex items-center justify-between text-xs text-stone-600" aria-live="polite">
-              <span>
-                <strong className="text-carbon-950 tabular-nums">{total}</strong>{" "}
-                {total === 1 ? "producto encontrado" : "productos encontrados"}
-              </span>
-              <span>Precios referenciales COP</span>
-            </div>
-
-            <ProductGrid
-              products={productsQuery.data?.items ?? []}
-              isLoading={productsQuery.isLoading}
-              isError={productsQuery.isError}
-              prioritizeFirst
-              onRetry={() => void productsQuery.refetch()}
-              onClearFilters={resetFilters}
-            />
-
-            {total > (filters.pageSize ?? 24) && (
-              <nav
-                aria-label="Paginación del catálogo"
-                className="flex items-center justify-center gap-3 pt-4"
+          {total > (filters.pageSize ?? 24) && (
+            <nav
+              aria-label="Paginación del catálogo"
+              className="flex items-center justify-center gap-3 pt-4"
+            >
+              <Button
+                type="button"
+                variant="outline"
+                disabled={(filters.page ?? 1) <= 1}
+                onClick={() =>
+                  updateParams({ page: Math.max(1, (filters.page ?? 1) - 1) })
+                }
               >
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={(filters.page ?? 1) <= 1}
-                  onClick={() =>
-                    updateParams({ page: Math.max(1, (filters.page ?? 1) - 1) })
-                  }
-                >
-                  Anterior
-                </Button>
-                <span className="text-xs font-mono text-stone-700 tabular-nums">
-                  Página {filters.page ?? 1} de{" "}
-                  {Math.ceil(total / (filters.pageSize ?? 24))}
-                </span>
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={
-                    (filters.page ?? 1) >=
-                    Math.ceil(total / (filters.pageSize ?? 24))
-                  }
-                  onClick={() =>
-                    updateParams({ page: (filters.page ?? 1) + 1 })
-                  }
-                >
-                  Siguiente
-                </Button>
-              </nav>
-            )}
-          </div>
+                Anterior
+              </Button>
+              <span className="text-xs font-mono text-stone-700 tabular-nums">
+                Página {filters.page ?? 1} de{" "}
+                {Math.ceil(total / (filters.pageSize ?? 24))}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={
+                  (filters.page ?? 1) >=
+                  Math.ceil(total / (filters.pageSize ?? 24))
+                }
+                onClick={() =>
+                  updateParams({ page: (filters.page ?? 1) + 1 })
+                }
+              >
+                Siguiente
+              </Button>
+            </nav>
+          )}
         </div>
       </div>
     </>

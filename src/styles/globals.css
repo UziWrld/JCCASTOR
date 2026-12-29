@@ -173,6 +173,59 @@
   display: none;
 }
 
+.filter-scroll {
+  --scrollbar-thumb: #6E6E6A;
+  --scrollbar-track: #F3F3F1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .filter-scroll {
+    scrollbar-width: auto;
+  }
+
+  .filter-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .filter-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+
+  .filter-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+.filter-accordion details > summary {
+  list-style: none;
+}
+
+.filter-accordion details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.filter-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.filter-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .filter-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 220ms;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
