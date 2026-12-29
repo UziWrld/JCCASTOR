@@ -72,10 +72,10 @@ function buildQuickMetrics(
   }
 
   const extra =
-    product.specs["Referencia catálogo"]
-      ? { label: "Referencia", value: `Ref. ${product.specs["Referencia catálogo"]}` }
-      : product.specs["Sistema"]
-        ? { label: "Sistema", value: product.specs["Sistema"] }
+    product.specs["Sistema"]
+      ? { label: "Sistema", value: product.specs["Sistema"] }
+      : product.specs["Instalación"]
+        ? { label: "Instalación", value: product.specs["Instalación"] }
         : product.specs["Uso"]
           ? { label: "Uso", value: product.specs["Uso"] }
           : variant?.finish
@@ -331,8 +331,8 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
               </div>
 
               {activeVariant && (
-                <span className="border border-stone-300 bg-paper-50 px-2.5 py-1 font-mono text-xs text-slate-brand">
-                  SKU: {activeVariant.sku}
+                <span className="font-mono text-xs text-stone-500">
+                  Ref. {activeVariant.sku}
                 </span>
               )}
             </div>
@@ -545,7 +545,7 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
                 <p className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-brand-ink">
-                  Sistema compatible
+                  Combina con tu proyecto
                 </p>
                 <h2
                   id="related-heading"

@@ -14,7 +14,9 @@ export function SpecsTable({
   longDesc = null,
   activeVariant = null,
 }: SpecsTableProps) {
-  const mergedSpecs: Array<[string, string]> = Object.entries(specs);
+  const mergedSpecs: Array<[string, string]> = Object.entries(specs).filter(
+    ([key]) => !/^(c[oó]digos?|referencia)/i.test(key.trim()),
+  );
 
   // Enriquece la ficha técnica con medidas exactas de la variante seleccionada si no están ya presentes
   if (activeVariant) {
@@ -58,23 +60,16 @@ export function SpecsTable({
       aria-labelledby="specs-heading"
       className="min-w-0 border border-stone-300 bg-white p-5 sm:p-8"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-stone-300 pb-5">
-        <div>
-          <p className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-brand">
-            Ficha de Ingeniería
-          </p>
-          <h2
-            id="specs-heading"
-            className="font-display text-2xl sm:text-3xl font-bold text-carbon-950"
-          >
-            Especificaciones técnicas
-          </h2>
-        </div>
-        {activeVariant && (
-          <span className="font-mono text-xs text-stone-600">
-            SKU · {activeVariant.sku}
-          </span>
-        )}
+      <div className="border-b border-stone-300 pb-5">
+        <p className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-brand">
+          Detalles del material
+        </p>
+        <h2
+          id="specs-heading"
+          className="font-display text-2xl sm:text-3xl font-bold text-carbon-950"
+        >
+          Características y medidas
+        </h2>
       </div>
 
       {longDesc && (

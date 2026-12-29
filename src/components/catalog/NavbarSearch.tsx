@@ -7,12 +7,12 @@ import { cn } from "@/lib/utils";
 
 const QUICK_TERMS = [
   "Mármol",
+  "Roble",
   "Nogal",
   "Blanco",
-  "UV-01",
-  "SP-01",
-  "TE-04",
-  "LED",
+  "Piso SPC",
+  "Lama WPC",
+  "Panel LED",
   "Pegante SJ",
 ];
 
@@ -137,7 +137,7 @@ export function NavbarSearch({ className }: NavbarSearchProps) {
           aria-expanded={open}
           aria-autocomplete="list"
           aria-controls={panelId}
-          aria-label="Buscar producto, referencia o código SKU"
+          aria-label="Buscar diseño, material o tono"
           value={query}
           onFocus={() => setOpen(true)}
           onChange={(e) => {
@@ -145,7 +145,7 @@ export function NavbarSearch({ className }: NavbarSearchProps) {
             setOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Buscar SKU o diseño…"
+          placeholder="Buscar diseño o material…"
           className="w-full min-w-0 bg-transparent text-xs sm:text-sm text-paper-50 placeholder:text-stone-400 focus:outline-none"
         />
         {searchQuery.isFetching && shouldSearch ? (
@@ -248,7 +248,7 @@ export function NavbarSearch({ className }: NavbarSearchProps) {
                                   : "Consultar"}
                               </span>
                               <span className="block font-mono text-[10px] text-brand-ink">
-                                Ver ficha →
+                                Ver producto →
                               </span>
                             </div>
                           </button>
@@ -263,7 +263,7 @@ export function NavbarSearch({ className }: NavbarSearchProps) {
                     Sin coincidencias para “{debouncedQuery}”
                   </p>
                   <p className="text-xs text-stone-600">
-                    Prueba con un SKU (UV-01, SP01, TE-04) o acabado (mármol, nogal, LED).
+                    Prueba con un acabado (mármol, roble, nogal), categoría (piso SPC, techo, LED) o código.
                   </p>
                 </div>
               ) : null

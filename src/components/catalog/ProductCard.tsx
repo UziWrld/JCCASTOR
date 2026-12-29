@@ -25,10 +25,6 @@ export function ProductCard({
     product.specs["Presentación"] ??
     product.specs["Potencias"] ??
     null;
-  const refTag =
-    product.specs["Referencia catálogo"]
-      ? `Ref. ${product.specs["Referencia catálogo"]}`
-      : product.specs["Código"] ?? product.specs["Códigos"] ?? null;
 
   return (
     <article
@@ -78,13 +74,7 @@ export function ProductCard({
       </Link>
 
       <div className="flex flex-1 flex-col p-3.5 sm:p-5">
-        {refTag && (
-          <span className="font-mono text-[11px] font-medium text-stone-600">
-            {refTag}
-          </span>
-        )}
-
-        <h3 className="mt-1 font-display text-base sm:text-lg font-bold leading-snug text-carbon-950 line-clamp-2">
+        <h3 className="font-display text-base sm:text-lg font-bold leading-snug text-carbon-950 line-clamp-2">
           <Link
             to={`/producto/${product.slug}`}
             className="hover:text-brand-ink transition-colors"
@@ -94,12 +84,12 @@ export function ProductCard({
         </h3>
 
         {specSummary ? (
-          <p className="mt-1 font-mono text-[11px] text-stone-600 truncate">
+          <p className="mt-1.5 font-mono text-[11px] text-stone-600 truncate">
             {specSummary}
           </p>
         ) : (
           product.shortDesc && (
-            <p className="mt-1 text-xs text-stone-600 line-clamp-2">
+            <p className="mt-1.5 text-xs text-stone-600 line-clamp-2">
               {product.shortDesc}
             </p>
           )
@@ -124,8 +114,8 @@ export function ProductCard({
               className="inline-flex min-h-11 items-center gap-1 px-1 text-xs sm:text-sm font-semibold text-brand-ink transition-colors hover:text-carbon-950 whitespace-nowrap"
             >
               <span>
-                Ver ficha
-                <span className="sr-only"> de {product.name}</span>
+                Ver producto
+                <span className="sr-only">: {product.name}</span>
               </span>
               <ArrowRight
                 className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"

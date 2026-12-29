@@ -73,8 +73,8 @@ export function VariantPicker({
                     {labelParts.join(" · ") || v.sku}
                   </div>
                   <div className="text-xs text-stone-600 font-mono break-words">
-                    SKU: {v.sku} · {UNIT_LABELS[v.saleUnit]}
-                    {v.coverageM2PerUnit ? ` (${v.coverageM2PerUnit} m²)` : ""}
+                    {UNIT_LABELS[v.saleUnit]}
+                    {v.coverageM2PerUnit ? ` · rinde ${v.coverageM2PerUnit} m²` : ""}
                   </div>
                 </div>
               </div>

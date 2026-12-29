@@ -35,7 +35,7 @@ const CATEGORY_SUBLINES: Record<
 > = {
   "techos-pvc": [
     { label: "Todo Techos" },
-    { label: "Láminas PVC (10)", q: "Ref. TE-" },
+    { label: "Láminas PVC (10)", q: "TE-" },
     { label: "Perfilería 5,95 m", q: "Perfilería" },
     { label: "Estructura 2,44 m", q: "Estructura" },
   ],
@@ -182,7 +182,7 @@ export function Catalog() {
           >
             <span>
               <strong className="text-carbon-950 tabular-nums">{total}</strong>{" "}
-              {total === 1 ? "referencia" : "referencias"}
+              {total === 1 ? "producto" : "productos"}
             </span>
           </div>
         </div>
@@ -323,7 +323,7 @@ export function Catalog() {
                 name="q"
                 type="text"
                 enterKeyHint="search"
-                placeholder="Filtrar SKU o tono…"
+                placeholder="Buscar diseño o tono…"
                 defaultValue={filters.q ?? ""}
                 className="pl-9 pr-9 rounded-none bg-white"
               />
