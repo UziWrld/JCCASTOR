@@ -9,27 +9,27 @@
 > ```
 > El script detecta automáticamente qué archivos ya existen en disco, activa la pestaña **"Foto catálogo | Así se ve instalado"** en esos productos y actualiza esta lista.
 
-## Resumen general: **46 / 111 listas** (65 pendientes)
+## Resumen general: **50 / 111 listas** (61 pendientes)
 
 ### Próxima tanda recomendada para retomar (cuando se renueve la cuota de imágenes)
-- [ ] **UV-11** (`UV-11`) — Lámina UV · Mármol Blanco Carrara Fino  
-  - Base real: `public/images/catalogo/laminas-uv/uv-11.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-11-instalado.jpg`
-- [ ] **UV-12** (`UV-12`) — Lámina UV · Mármol Blanco Veta Gris Marcada  
-  - Base real: `public/images/catalogo/laminas-uv/uv-12.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-12-instalado.jpg`
-- [ ] **UV-13** (`UV-13`) — Lámina UV · Mármol Gris Perla Veta Oro  
-  - Base real: `public/images/catalogo/laminas-uv/uv-13.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-13-instalado.jpg`
-- [ ] **UV-14** (`UV-14`) — Lámina UV · Mármol Calacatta Gris y Oro  
-  - Base real: `public/images/catalogo/laminas-uv/uv-14.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-14-instalado.jpg`
 - [ ] **UV-15** (`UV-15`) — Lámina UV · Blanco Brillante Puro UV  
   - Base real: `public/images/catalogo/laminas-uv/uv-15.jpg`  
   - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-15-instalado.jpg`
 - [ ] **UV-16** (`UV-16`) — Lámina UV · Mármol Blanco Veta Gris Suave  
   - Base real: `public/images/catalogo/laminas-uv/uv-16.jpg`  
   - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-16-instalado.jpg`
+- [ ] **UV-17** (`UV-17`) — Lámina UV · Espejo Dorado UV  
+  - Base real: `public/images/catalogo/laminas-uv/uv-17.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-17-instalado.jpg`
+- [ ] **UV-18** (`UV-18`) — Lámina UV · Espejo Plata UV  
+  - Base real: `public/images/catalogo/laminas-uv/uv-18.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-18-instalado.jpg`
+- [ ] **UV-19** (`UV-19`) — Lámina UV · Espejo Rosa Cobre UV  
+  - Base real: `public/images/catalogo/laminas-uv/uv-19.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-19-instalado.jpg`
+- [ ] **UV-20** (`UV-20`) — Lámina UV · Espejo Negro Ahumado UV  
+  - Base real: `public/images/catalogo/laminas-uv/uv-20.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-20-instalado.jpg`
 
 ---
 
@@ -89,7 +89,7 @@
 | ✅ Listo | `PT-05` | `PT-05` | Perfil Transición · Gris Arena Suave | `public/images/catalogo/perfiles-transicion/pt-05.jpg` | `public/images/referencias/pisos/pt-05-instalado.jpg` |
 | ✅ Listo | `PT-06` | `PT-06` | Perfil Transición · Roble Natural Claro | `public/images/catalogo/perfiles-transicion/pt-06.jpg` | `public/images/referencias/pisos/pt-06-instalado.jpg` |
 
-## 3A. Paredes — Láminas UV Mármol y Espejo (UV-01 a UV-20) — 10/20 listas
+## 3A. Paredes — Láminas UV Mármol y Espejo (UV-01 a UV-20) — 14/20 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
@@ -103,10 +103,10 @@
 | ✅ Listo | `UV-08` | `UV-08` | Lámina UV · Mármol Blanco Oro Intenso | `public/images/catalogo/laminas-uv/uv-08.jpg` | `public/images/referencias/paredes/uv-08-instalado.jpg` |
 | ✅ Listo | `UV-09` | `UV-09` | Lámina UV · Mármol Blanco Vetas Verticales | `public/images/catalogo/laminas-uv/uv-09.jpg` | `public/images/referencias/paredes/uv-09-instalado.jpg` |
 | ✅ Listo | `UV-10` | `UV-10` | Lámina UV · Mármol Rosa Pastel con Oro | `public/images/catalogo/laminas-uv/uv-10.jpg` | `public/images/referencias/paredes/uv-10-instalado.jpg` |
-| ⏳ Pendiente | `UV-11` | `UV-11` | Lámina UV · Mármol Blanco Carrara Fino | `public/images/catalogo/laminas-uv/uv-11.jpg` | `public/images/referencias/paredes/uv-11-instalado.jpg` |
-| ⏳ Pendiente | `UV-12` | `UV-12` | Lámina UV · Mármol Blanco Veta Gris Marcada | `public/images/catalogo/laminas-uv/uv-12.jpg` | `public/images/referencias/paredes/uv-12-instalado.jpg` |
-| ⏳ Pendiente | `UV-13` | `UV-13` | Lámina UV · Mármol Gris Perla Veta Oro | `public/images/catalogo/laminas-uv/uv-13.jpg` | `public/images/referencias/paredes/uv-13-instalado.jpg` |
-| ⏳ Pendiente | `UV-14` | `UV-14` | Lámina UV · Mármol Calacatta Gris y Oro | `public/images/catalogo/laminas-uv/uv-14.jpg` | `public/images/referencias/paredes/uv-14-instalado.jpg` |
+| ✅ Listo | `UV-11` | `UV-11` | Lámina UV · Mármol Blanco Carrara Fino | `public/images/catalogo/laminas-uv/uv-11.jpg` | `public/images/referencias/paredes/uv-11-instalado.jpg` |
+| ✅ Listo | `UV-12` | `UV-12` | Lámina UV · Mármol Blanco Veta Gris Marcada | `public/images/catalogo/laminas-uv/uv-12.jpg` | `public/images/referencias/paredes/uv-12-instalado.jpg` |
+| ✅ Listo | `UV-13` | `UV-13` | Lámina UV · Mármol Gris Perla Veta Oro | `public/images/catalogo/laminas-uv/uv-13.jpg` | `public/images/referencias/paredes/uv-13-instalado.jpg` |
+| ✅ Listo | `UV-14` | `UV-14` | Lámina UV · Mármol Calacatta Gris y Oro | `public/images/catalogo/laminas-uv/uv-14.jpg` | `public/images/referencias/paredes/uv-14-instalado.jpg` |
 | ⏳ Pendiente | `UV-15` | `UV-15` | Lámina UV · Blanco Brillante Puro UV | `public/images/catalogo/laminas-uv/uv-15.jpg` | `public/images/referencias/paredes/uv-15-instalado.jpg` |
 | ⏳ Pendiente | `UV-16` | `UV-16` | Lámina UV · Mármol Blanco Veta Gris Suave | `public/images/catalogo/laminas-uv/uv-16.jpg` | `public/images/referencias/paredes/uv-16-instalado.jpg` |
 | ⏳ Pendiente | `UV-17` | `UV-17` | Lámina UV · Espejo Dorado UV | `public/images/catalogo/laminas-uv/uv-17.jpg` | `public/images/referencias/paredes/uv-17-instalado.jpg` |

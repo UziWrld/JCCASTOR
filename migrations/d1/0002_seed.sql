@@ -134,7 +134,7 @@ INSERT OR IGNORE INTO products (id, category_id, slug, name, short_desc, long_de
   ('20000000-0000-4000-8000-000000000015', '10000000-0000-4000-8000-000000000005', 'tornilleria-anclajes-fijacion', 'Tornillería, Anclajes y Puntillas', 'Tornillo lenteja, estructura, autoperforante, anclajes interior/exterior y puntillas.', 'Fijaciones completas para el montaje seguro de estructura metálica, láminas PVC y paneles WPC. Disponible por unidad, bolsa o caja (consultar precio de caja/bolsa por WhatsApp).', '{"Aplicación":"Fijación de techos PVC y muros WPC","Presentaciones":"Unidad · Bolsa · Caja"}', '["Todo lo necesario para instalar en un solo pedido","Anclajes específicos para WPC interior y exterior","Tornillería galvanizada de alta fijación"]', 0, 1),
   ('20000000-0000-4000-8000-000000000016', '10000000-0000-4000-8000-000000000005', 'pegante-sj', 'Pegante SJ de Montaje', 'Adhesivo de alta adherencia para instalar láminas UV, paneles WPC, PS y remates sin perforar.', 'Pegante de montaje recomendado por PVC JC CASTOR para fijar láminas UV marmolizadas, paneles PS, WPC y guarda escobas de forma firme y limpia.', '{"Aplicación":"Láminas UV, WPC, PS, guarda escobas y perfiles","Tipo":"Adhesivo de montaje"}', '["Fuerte agarre inicial sobre muros nivelados","Ideal para obra seca sin perforaciones","Indispensable para láminas UV y panel PS"]', 1, 1);
 
--- 167 Imágenes de productos
+-- 171 Imágenes de productos
 INSERT OR IGNORE INTO product_images (id, product_id, url, alt, sort_order, is_cover) VALUES
   ('31100000-0000-4000-8000-000000000001', '21000000-0000-4000-8000-000000000001', '/images/referencias/techos/te-01-instalado.jpg', 'Techo PVC · Madera Caoba Rojizo instalado en ambiente', 0, 1),
   ('31000000-0000-4000-8000-000000000001', '21000000-0000-4000-8000-000000000001', '/images/catalogo/techos/te-01.jpg', 'Muestra real · Madera Caoba Rojizo', 1, 0),
@@ -231,10 +231,14 @@ INSERT OR IGNORE INTO product_images (id, product_id, url, alt, sort_order, is_c
   ('35000000-0000-4000-8000-000000000009', '25000000-0000-4000-8000-000000000009', '/images/catalogo/laminas-uv/uv-09.jpg', 'Muestra real · Mármol Blanco Vetas Verticales', 1, 0),
   ('35100000-0000-4000-8000-000000000010', '25000000-0000-4000-8000-000000000010', '/images/referencias/paredes/uv-10-instalado.jpg', 'Lámina UV · Mármol Rosa Pastel con Oro instalado en ambiente', 0, 1),
   ('35000000-0000-4000-8000-000000000010', '25000000-0000-4000-8000-000000000010', '/images/catalogo/laminas-uv/uv-10.jpg', 'Muestra real · Mármol Rosa Pastel con Oro', 1, 0),
-  ('35000000-0000-4000-8000-000000000011', '25000000-0000-4000-8000-000000000011', '/images/catalogo/laminas-uv/uv-11.jpg', 'Muestra real · Mármol Blanco Carrara Fino', 0, 1),
-  ('35000000-0000-4000-8000-000000000012', '25000000-0000-4000-8000-000000000012', '/images/catalogo/laminas-uv/uv-12.jpg', 'Muestra real · Mármol Blanco Veta Gris Marcada', 0, 1),
-  ('35000000-0000-4000-8000-000000000013', '25000000-0000-4000-8000-000000000013', '/images/catalogo/laminas-uv/uv-13.jpg', 'Muestra real · Mármol Gris Perla Veta Oro', 0, 1),
-  ('35000000-0000-4000-8000-000000000014', '25000000-0000-4000-8000-000000000014', '/images/catalogo/laminas-uv/uv-14.jpg', 'Muestra real · Mármol Calacatta Gris y Oro', 0, 1),
+  ('35100000-0000-4000-8000-000000000011', '25000000-0000-4000-8000-000000000011', '/images/referencias/paredes/uv-11-instalado.jpg', 'Lámina UV · Mármol Blanco Carrara Fino instalado en ambiente', 0, 1),
+  ('35000000-0000-4000-8000-000000000011', '25000000-0000-4000-8000-000000000011', '/images/catalogo/laminas-uv/uv-11.jpg', 'Muestra real · Mármol Blanco Carrara Fino', 1, 0),
+  ('35100000-0000-4000-8000-000000000012', '25000000-0000-4000-8000-000000000012', '/images/referencias/paredes/uv-12-instalado.jpg', 'Lámina UV · Mármol Blanco Veta Gris Marcada instalado en ambiente', 0, 1),
+  ('35000000-0000-4000-8000-000000000012', '25000000-0000-4000-8000-000000000012', '/images/catalogo/laminas-uv/uv-12.jpg', 'Muestra real · Mármol Blanco Veta Gris Marcada', 1, 0),
+  ('35100000-0000-4000-8000-000000000013', '25000000-0000-4000-8000-000000000013', '/images/referencias/paredes/uv-13-instalado.jpg', 'Lámina UV · Mármol Gris Perla Veta Oro instalado en ambiente', 0, 1),
+  ('35000000-0000-4000-8000-000000000013', '25000000-0000-4000-8000-000000000013', '/images/catalogo/laminas-uv/uv-13.jpg', 'Muestra real · Mármol Gris Perla Veta Oro', 1, 0),
+  ('35100000-0000-4000-8000-000000000014', '25000000-0000-4000-8000-000000000014', '/images/referencias/paredes/uv-14-instalado.jpg', 'Lámina UV · Mármol Calacatta Gris y Oro instalado en ambiente', 0, 1),
+  ('35000000-0000-4000-8000-000000000014', '25000000-0000-4000-8000-000000000014', '/images/catalogo/laminas-uv/uv-14.jpg', 'Muestra real · Mármol Calacatta Gris y Oro', 1, 0),
   ('35000000-0000-4000-8000-000000000015', '25000000-0000-4000-8000-000000000015', '/images/catalogo/laminas-uv/uv-15.jpg', 'Muestra real · Blanco Brillante Puro UV', 0, 1),
   ('35000000-0000-4000-8000-000000000016', '25000000-0000-4000-8000-000000000016', '/images/catalogo/laminas-uv/uv-16.jpg', 'Muestra real · Mármol Blanco Veta Gris Suave', 0, 1),
   ('35000000-0000-4000-8000-000000000017', '25000000-0000-4000-8000-000000000017', '/images/catalogo/laminas-uv/uv-17.jpg', 'Muestra real · Espejo Dorado UV', 0, 1),
