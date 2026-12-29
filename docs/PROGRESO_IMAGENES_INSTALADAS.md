@@ -9,27 +9,27 @@
 > ```
 > El script detecta automáticamente qué archivos ya existen en disco, activa la pestaña **"Foto catálogo | Así se ve instalado"** en esos productos y actualiza esta lista.
 
-## Resumen general: **12 / 111 listas** (99 pendientes)
+## Resumen general: **24 / 111 listas** (87 pendientes)
 
 ### Próxima tanda recomendada para retomar (cuando se renueve la cuota de imágenes)
-- [ ] **SP-02** (`SP01-SP02`) — Piso SPC Ref. SP-02 · Blanco Nórdico Lavado  
-  - Base real: `public/images/catalogo/pisos-spc/sp-02.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/sp-02-instalado.jpg`
-- [ ] **SP-03** (`SP01-SP03`) — Piso SPC Ref. SP-03 · Gris Ceniza Claro  
-  - Base real: `public/images/catalogo/pisos-spc/sp-03.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/sp-03-instalado.jpg`
-- [ ] **SP-05** (`SP01-SP05`) — Piso SPC Ref. SP-05 · Roble Arena Greige  
-  - Base real: `public/images/catalogo/pisos-spc/sp-05.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/sp-05-instalado.jpg`
-- [ ] **SP-06** (`SP01-SP06`) — Piso SPC Ref. SP-06 · Roble Natural Claro  
-  - Base real: `public/images/catalogo/pisos-spc/sp-06.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/sp-06-instalado.jpg`
-- [ ] **SP-07** (`SP01-SP07`) — Piso SPC Ref. SP-07 · Roble Trigo Suave  
-  - Base real: `public/images/catalogo/pisos-spc/sp-07.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/sp-07-instalado.jpg`
-- [ ] **SP-08** (`SP01-SP08`) — Piso SPC Ref. SP-08 · Cerezo Caoba Rojizo  
-  - Base real: `public/images/catalogo/pisos-spc/sp-08.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/sp-08-instalado.jpg`
+- [ ] **ZC-01** (`SP02-ZC01`) — Zócalo PVC Ref. ZC-01 · Blanco Veta Lavada  
+  - Base real: `public/images/catalogo/zocalos/zc-01.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/zc-01-instalado.jpg`
+- [ ] **ZC-02** (`SP02-ZC02`) — Zócalo PVC Ref. ZC-02 · Roble Arena Grisáceo  
+  - Base real: `public/images/catalogo/zocalos/zc-02.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/zc-02-instalado.jpg`
+- [ ] **ZC-03** (`SP02-ZC03`) — Zócalo PVC Ref. ZC-03 · Nogal Café Medio  
+  - Base real: `public/images/catalogo/zocalos/zc-03.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/zc-03-instalado.jpg`
+- [ ] **ZC-06** (`SP02-ZC06`) — Zócalo PVC Ref. ZC-06 · Roble Miel Dorado  
+  - Base real: `public/images/catalogo/zocalos/zc-06.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/zc-06-instalado.jpg`
+- [ ] **ZC-07** (`SP02-ZC07`) — Zócalo PVC Ref. ZC-07 · Roble Caramelo Claro  
+  - Base real: `public/images/catalogo/zocalos/zc-07.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/zc-07-instalado.jpg`
+- [ ] **ZC-08** (`SP02-ZC08`) — Zócalo PVC Ref. ZC-08 · Roble Natural Claro  
+  - Base real: `public/images/catalogo/zocalos/zc-08.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/zc-08-instalado.jpg`
 
 ---
 
@@ -48,35 +48,35 @@
 | ✅ Listo | `TE-09` | `LA-TE09` | Techo PVC Ref. TE-09 · Blanco Veta Lavada | `public/images/catalogo/techos/te-09.jpg` | `public/images/referencias/techos/te-09-instalado.jpg` |
 | ✅ Listo | `TE-10` | `LA-TE10` | Techo PVC Ref. TE-10 · Madera Nogal Clásico | `public/images/catalogo/techos/te-10.jpg` | `public/images/referencias/techos/te-10-instalado.jpg` |
 
-## 2A. Pisos — Piso SPC Clic (SP-01 a SP-11) — 2/11 listas
+## 2A. Pisos — Piso SPC Clic (SP-01 a SP-11) — 11/11 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
 | ✅ Listo | `SP-01` | `SP01-SP01` | Piso SPC Ref. SP-01 · Roble Miel Dorado | `public/images/catalogo/pisos-spc/sp-01.jpg` | `public/images/referencias/pisos/sp-01-instalado.jpg` |
-| ⏳ Pendiente | `SP-02` | `SP01-SP02` | Piso SPC Ref. SP-02 · Blanco Nórdico Lavado | `public/images/catalogo/pisos-spc/sp-02.jpg` | `public/images/referencias/pisos/sp-02-instalado.jpg` |
-| ⏳ Pendiente | `SP-03` | `SP01-SP03` | Piso SPC Ref. SP-03 · Gris Ceniza Claro | `public/images/catalogo/pisos-spc/sp-03.jpg` | `public/images/referencias/pisos/sp-03-instalado.jpg` |
+| ✅ Listo | `SP-02` | `SP01-SP02` | Piso SPC Ref. SP-02 · Blanco Nórdico Lavado | `public/images/catalogo/pisos-spc/sp-02.jpg` | `public/images/referencias/pisos/sp-02-instalado.jpg` |
+| ✅ Listo | `SP-03` | `SP01-SP03` | Piso SPC Ref. SP-03 · Gris Ceniza Claro | `public/images/catalogo/pisos-spc/sp-03.jpg` | `public/images/referencias/pisos/sp-03-instalado.jpg` |
 | ✅ Listo | `SP-04` | `SP01-SP04` | Piso SPC Ref. SP-04 · Roble Caramelo Cálido | `public/images/catalogo/pisos-spc/sp-04.jpg` | `public/images/referencias/pisos/sp-04-instalado.jpg` |
-| ⏳ Pendiente | `SP-05` | `SP01-SP05` | Piso SPC Ref. SP-05 · Roble Arena Greige | `public/images/catalogo/pisos-spc/sp-05.jpg` | `public/images/referencias/pisos/sp-05-instalado.jpg` |
-| ⏳ Pendiente | `SP-06` | `SP01-SP06` | Piso SPC Ref. SP-06 · Roble Natural Claro | `public/images/catalogo/pisos-spc/sp-06.jpg` | `public/images/referencias/pisos/sp-06-instalado.jpg` |
-| ⏳ Pendiente | `SP-07` | `SP01-SP07` | Piso SPC Ref. SP-07 · Roble Trigo Suave | `public/images/catalogo/pisos-spc/sp-07.jpg` | `public/images/referencias/pisos/sp-07-instalado.jpg` |
-| ⏳ Pendiente | `SP-08` | `SP01-SP08` | Piso SPC Ref. SP-08 · Cerezo Caoba Rojizo | `public/images/catalogo/pisos-spc/sp-08.jpg` | `public/images/referencias/pisos/sp-08-instalado.jpg` |
-| ⏳ Pendiente | `SP-09` | `SP01-SP09` | Piso SPC Ref. SP-09 · Nogal Café Oscuro | `public/images/catalogo/pisos-spc/sp-09.jpg` | `public/images/referencias/pisos/sp-09-instalado.jpg` |
-| ⏳ Pendiente | `SP-10` | `SP01-SP10` | Piso SPC Ref. SP-10 · Nogal Ahumado Grisáceo | `public/images/catalogo/pisos-spc/sp-10.jpg` | `public/images/referencias/pisos/sp-10-instalado.jpg` |
-| ⏳ Pendiente | `SP-11` | `SP01-SP11` | Piso SPC Ref. SP-11 · Gris Roble Humo | `public/images/catalogo/pisos-spc/sp-11.jpg` | `public/images/referencias/pisos/sp-11-instalado.jpg` |
+| ✅ Listo | `SP-05` | `SP01-SP05` | Piso SPC Ref. SP-05 · Roble Arena Greige | `public/images/catalogo/pisos-spc/sp-05.jpg` | `public/images/referencias/pisos/sp-05-instalado.jpg` |
+| ✅ Listo | `SP-06` | `SP01-SP06` | Piso SPC Ref. SP-06 · Roble Natural Claro | `public/images/catalogo/pisos-spc/sp-06.jpg` | `public/images/referencias/pisos/sp-06-instalado.jpg` |
+| ✅ Listo | `SP-07` | `SP01-SP07` | Piso SPC Ref. SP-07 · Roble Trigo Suave | `public/images/catalogo/pisos-spc/sp-07.jpg` | `public/images/referencias/pisos/sp-07-instalado.jpg` |
+| ✅ Listo | `SP-08` | `SP01-SP08` | Piso SPC Ref. SP-08 · Cerezo Caoba Rojizo | `public/images/catalogo/pisos-spc/sp-08.jpg` | `public/images/referencias/pisos/sp-08-instalado.jpg` |
+| ✅ Listo | `SP-09` | `SP01-SP09` | Piso SPC Ref. SP-09 · Nogal Café Oscuro | `public/images/catalogo/pisos-spc/sp-09.jpg` | `public/images/referencias/pisos/sp-09-instalado.jpg` |
+| ✅ Listo | `SP-10` | `SP01-SP10` | Piso SPC Ref. SP-10 · Nogal Ahumado Grisáceo | `public/images/catalogo/pisos-spc/sp-10.jpg` | `public/images/referencias/pisos/sp-10-instalado.jpg` |
+| ✅ Listo | `SP-11` | `SP01-SP11` | Piso SPC Ref. SP-11 · Gris Roble Humo | `public/images/catalogo/pisos-spc/sp-11.jpg` | `public/images/referencias/pisos/sp-11-instalado.jpg` |
 
-## 2B. Pisos — Zócalos / Guardaescobas PVC (ZC-01 a ZC-09) — 0/9 listas
+## 2B. Pisos — Zócalos / Guardaescobas PVC (ZC-01 a ZC-09) — 3/9 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
 | ⏳ Pendiente | `ZC-01` | `SP02-ZC01` | Zócalo PVC Ref. ZC-01 · Blanco Veta Lavada | `public/images/catalogo/zocalos/zc-01.jpg` | `public/images/referencias/pisos/zc-01-instalado.jpg` |
 | ⏳ Pendiente | `ZC-02` | `SP02-ZC02` | Zócalo PVC Ref. ZC-02 · Roble Arena Grisáceo | `public/images/catalogo/zocalos/zc-02.jpg` | `public/images/referencias/pisos/zc-02-instalado.jpg` |
 | ⏳ Pendiente | `ZC-03` | `SP02-ZC03` | Zócalo PVC Ref. ZC-03 · Nogal Café Medio | `public/images/catalogo/zocalos/zc-03.jpg` | `public/images/referencias/pisos/zc-03-instalado.jpg` |
-| ⏳ Pendiente | `ZC-04` | `SP02-ZC04` | Zócalo PVC Ref. ZC-04 · Madera Caramelo Tostado | `public/images/catalogo/zocalos/zc-04.jpg` | `public/images/referencias/pisos/zc-04-instalado.jpg` |
-| ⏳ Pendiente | `ZC-05` | `SP02-ZC05` | Zócalo PVC Ref. ZC-05 · Gris Plata Madera | `public/images/catalogo/zocalos/zc-05.jpg` | `public/images/referencias/pisos/zc-05-instalado.jpg` |
+| ✅ Listo | `ZC-04` | `SP02-ZC04` | Zócalo PVC Ref. ZC-04 · Madera Caramelo Tostado | `public/images/catalogo/zocalos/zc-04.jpg` | `public/images/referencias/pisos/zc-04-instalado.jpg` |
+| ✅ Listo | `ZC-05` | `SP02-ZC05` | Zócalo PVC Ref. ZC-05 · Gris Plata Madera | `public/images/catalogo/zocalos/zc-05.jpg` | `public/images/referencias/pisos/zc-05-instalado.jpg` |
 | ⏳ Pendiente | `ZC-06` | `SP02-ZC06` | Zócalo PVC Ref. ZC-06 · Roble Miel Dorado | `public/images/catalogo/zocalos/zc-06.jpg` | `public/images/referencias/pisos/zc-06-instalado.jpg` |
 | ⏳ Pendiente | `ZC-07` | `SP02-ZC07` | Zócalo PVC Ref. ZC-07 · Roble Caramelo Claro | `public/images/catalogo/zocalos/zc-07.jpg` | `public/images/referencias/pisos/zc-07-instalado.jpg` |
 | ⏳ Pendiente | `ZC-08` | `SP02-ZC08` | Zócalo PVC Ref. ZC-08 · Roble Natural Claro | `public/images/catalogo/zocalos/zc-08.jpg` | `public/images/referencias/pisos/zc-08-instalado.jpg` |
-| ⏳ Pendiente | `ZC-09` | `SP02-ZC09` | Zócalo PVC Ref. ZC-09 · Cerezo Caoba Rojizo | `public/images/catalogo/zocalos/zc-09.jpg` | `public/images/referencias/pisos/zc-09-instalado.jpg` |
+| ✅ Listo | `ZC-09` | `SP02-ZC09` | Zócalo PVC Ref. ZC-09 · Cerezo Caoba Rojizo | `public/images/catalogo/zocalos/zc-09.jpg` | `public/images/referencias/pisos/zc-09-instalado.jpg` |
 
 ## 2C. Pisos — Perfiles de Transición (PT-01 a PT-06) — 0/6 listas
 
