@@ -87,6 +87,7 @@ function ShowroomFallbackImage() {
         alt="Ambiente arquitectónico remodelado con paredes WPC acanaladas, lámina Mármol UV e iluminación LED"
         width={960}
         height={720}
+        fetchPriority="high"
         className="h-full w-full object-cover opacity-90"
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon-950/70 via-transparent to-carbon-950/30" />

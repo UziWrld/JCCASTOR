@@ -59,11 +59,16 @@ export function CustomerForm({ form, onForget }: CustomerFormProps) {
           <Input
             id="cust-name"
             autoComplete="name"
+            required
+            aria-invalid={errors.name ? "true" : "false"}
+            aria-describedby={errors.name ? "cust-name-error" : undefined}
             placeholder="Ej. Carlos Gómez"
             {...register("name")}
           />
           {errors.name && (
-            <p className="text-xs text-danger">{errors.name.message}</p>
+            <p id="cust-name-error" role="alert" className="text-xs text-danger">
+              Error: {errors.name.message}
+            </p>
           )}
         </div>
 
@@ -72,11 +77,16 @@ export function CustomerForm({ form, onForget }: CustomerFormProps) {
           <Input
             id="cust-city"
             autoComplete="address-level2"
+            required
+            aria-invalid={errors.city ? "true" : "false"}
+            aria-describedby={errors.city ? "cust-city-error" : undefined}
             placeholder="Ej. Bucaramanga, Cabecera"
             {...register("city")}
           />
           {errors.city && (
-            <p className="text-xs text-danger">{errors.city.message}</p>
+            <p id="cust-city-error" role="alert" className="text-xs text-danger">
+              Error: {errors.city.message}
+            </p>
           )}
         </div>
       </div>
@@ -113,12 +123,16 @@ export function CustomerForm({ form, onForget }: CustomerFormProps) {
         <Label htmlFor="cust-notes">Notas adicionales (opcional)</Label>
         <Textarea
           id="cust-notes"
+          aria-invalid={errors.notes ? "true" : "false"}
+          aria-describedby={errors.notes ? "cust-notes-error" : undefined}
           placeholder="Medidas, fecha tentativa de obra, consulta sobre envío o instalación…"
           rows={3}
           {...register("notes")}
         />
         {errors.notes && (
-          <p className="text-xs text-danger">{errors.notes.message}</p>
+          <p id="cust-notes-error" role="alert" className="text-xs text-danger">
+            Error: {errors.notes.message}
+          </p>
         )}
       </div>
     </div>

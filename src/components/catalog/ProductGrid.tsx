@@ -10,6 +10,7 @@ interface ProductGridProps {
   products: Product[];
   isLoading: boolean;
   isError: boolean;
+  prioritizeFirst?: boolean;
   onRetry?: () => void;
   onClearFilters?: () => void;
 }
@@ -18,6 +19,7 @@ export function ProductGrid({
   products,
   isLoading,
   isError,
+  prioritizeFirst = false,
   onRetry,
   onClearFilters,
 }: ProductGridProps) {
@@ -119,8 +121,13 @@ export function ProductGrid({
       ref={gridRef}
       className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4"
     >
-      {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
+      {products.map((product, index) => (
+        <ProductCard
+          key={product.id}
+          product={product}
+          priority={prioritizeFirst && index < 2}
+          deferred={index >= 8}
+        />
       ))}
     </div>
   );

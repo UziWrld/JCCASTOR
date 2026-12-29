@@ -306,6 +306,7 @@ export function Catalog() {
               products={productsQuery.data?.items ?? []}
               isLoading={productsQuery.isLoading}
               isError={productsQuery.isError}
+              prioritizeFirst
               onRetry={() => void productsQuery.refetch()}
               onClearFilters={resetFilters}
             />

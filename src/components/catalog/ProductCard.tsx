@@ -2,18 +2,28 @@ import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { formatCOP } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import type { Product } from "@/types/domain";
 
 interface ProductCardProps {
   product: Product;
+  priority?: boolean;
+  deferred?: boolean;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({
+  product,
+  priority = false,
+  deferred = false,
+}: ProductCardProps) {
   const price = product.priceFromRetail;
 
   return (
     <article
-      className="js-product-card group flex flex-col overflow-hidden rounded-lg border border-stone-300 bg-white shadow-card transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-brand-500/70 hover:shadow-md"
+      className={cn(
+        "js-product-card group flex flex-col overflow-hidden rounded-lg border border-stone-300 bg-white shadow-card transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-brand-500/70 hover:shadow-md",
+        deferred && "deferred-card",
+      )}
     >
       <Link
         to={`/producto/${product.slug}`}
@@ -24,8 +34,9 @@ export function ProductCard({ product }: ProductCardProps) {
           alt={product.name}
           width={800}
           height={600}
-          loading="lazy"
-          decoding="async"
+          loading={priority ? undefined : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+          decoding={priority ? "sync" : "async"}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
         />
         {product.isFeatured && (

@@ -148,6 +148,20 @@
   p {
     text-wrap: pretty;
   }
+
+  :is(input, textarea, select):user-invalid {
+    border-color: var(--color-danger);
+  }
+}
+
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 520px;
+}
+
+.deferred-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 360px;
 }
 
 .no-scrollbar {

@@ -176,6 +176,8 @@ export function Gallery({
           alt={activePhoto.alt}
           width={960}
           height={720}
+          fetchPriority="high"
+          decoding="sync"
           className={cn(
             "js-gallery-main h-full w-full",
             activePhoto.isCatalogSample ? "object-contain p-1.5" : "object-cover",

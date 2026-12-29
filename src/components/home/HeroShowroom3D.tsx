@@ -523,6 +523,9 @@ export default function HeroShowroom3D({
 }: HeroShowroom3DProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
+  const [tabVisible, setTabVisible] = useState(
+    () => typeof document === "undefined" || document.visibilityState === "visible",
+  );
 
   useEffect(() => {
     const el = wrapperRef.current;
@@ -538,7 +541,16 @@ export default function HeroShowroom3D({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const onVisibility = () => {
+      setTabVisible(document.visibilityState === "visible");
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
   const preset = SHOWROOM_PRESETS[presetId];
+  const shouldAnimate = inView && tabVisible;
 
   return (
     <div
@@ -555,7 +567,7 @@ export default function HeroShowroom3D({
       <Canvas
         shadows="percentage"
         dpr={[1, 1.5]}
-        frameloop={reduceMotion ? "demand" : inView ? "always" : "never"}
+        frameloop={reduceMotion ? "demand" : shouldAnimate ? "always" : "never"}
         camera={{ position: [3.6, 2.05, 4.35], fov: 36, near: 0.1, far: 40 }}
         gl={{
           antialias: true,
