@@ -221,11 +221,16 @@ html[data-resolved-theme="dark"] .bg-brand-500 .bg-carbon-950 {
   color: #F8F8F7;
 }
 
-/* Dark Mode Wipe via View Transitions API */
+/* Dark Mode Wipe arquitectónico via View Transitions API */
+html.theme-wiping::view-transition-group(root) {
+  background-color: #0A0A0B;
+}
+
 html.theme-wiping::view-transition-old(root),
 html.theme-wiping::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+  transform-origin: center center;
 }
 
 html.theme-wiping::view-transition-old(root) {

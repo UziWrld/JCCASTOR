@@ -174,11 +174,11 @@ export function Navbar() {
           <Button
             type="button"
             onClick={() => setQuoteOpen(true)}
-            className="px-2 sm:px-4 gap-1.5 sm:gap-2"
+            className="hidden md:inline-flex px-4 gap-2"
             aria-label={`Abrir cotizador (${lineCount} productos)`}
           >
             <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="hidden sm:inline">Cotizar</span>
+            <span>Cotizar</span>
             <span
               aria-live="polite"
               className="js-quote-badge inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-carbon-950 px-1.5 text-xs font-bold text-paper-50 tabular-nums"

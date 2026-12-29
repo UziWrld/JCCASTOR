@@ -18,9 +18,11 @@ interface ThemeToggleProps {
 }
 
 /**
- * Botón de cambio claro/oscuro con efecto circular "Dark Mode Wipe"
- * usando la View Transitions API (`document.startViewTransition`) y Web Animations API.
- * Respeta `prefers-reduced-motion` y degrada limpiamente en navegadores sin View Transitions.
+ * Botón de cambio claro/oscuro con efecto arquitectónico "Diagonal Curtain Wipe"
+ * vía View Transitions API (`document.startViewTransition`) + profundidad sutil en GPU:
+ * - Claro → Oscuro: cortina diagonal rígida desde arriba-derecha hacia abajo-izquierda.
+ * - Oscuro → Claro: cortina diagonal inversa desde abajo-izquierda hacia arriba-derecha.
+ * - Respeta `prefers-reduced-motion` y degrada limpiamente sin View Transitions.
  */
 export function ThemeToggle({ className }: ThemeToggleProps) {
   const [resolved, setResolved] = useState<ResolvedTheme>(() =>
@@ -48,7 +50,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     };
   }, []);
 
-  const handleToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleToggle = () => {
     const { nextStored, nextResolved } = computeNextStoredTheme();
     const prefersReduce = window.matchMedia(GSAP_MEDIA.reduceMotion).matches;
 
@@ -72,50 +74,63 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       return;
     }
 
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x =
-      e.clientX > 0 || e.clientY > 0
-        ? e.clientX
-        : rect.left + rect.width / 2;
-    const y =
-      e.clientX > 0 || e.clientY > 0
-        ? e.clientY
-        : rect.top + rect.height / 2;
-    const maxRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y),
-    );
-
     const root = document.documentElement;
+    const goingDark = nextResolved === "dark";
     root.classList.add("theme-wiping");
 
     const transition = doc.startViewTransition(() => {
       commitTheme();
     });
 
+    const duration = 680;
+    const easing = "cubic-bezier(0.76, 0, 0.24, 1)";
+
     transition.ready
       .then(() => {
+        // Cortina diagonal arquitectónica con inclinación constante del 18%
+        const newClipKeyframes = goingDark
+          ? [
+              "polygon(100% 0%, 100% 0%, 118% 100%, 118% 100%)",
+              "polygon(-18% 0%, 100% 0%, 118% 100%, 0% 100%)",
+            ]
+          : [
+              "polygon(-18% 0%, -18% 0%, 0% 100%, 0% 100%)",
+              "polygon(-18% 0%, 100% 0%, 118% 100%, 0% 100%)",
+            ];
+
         root.animate(
           {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${maxRadius}px at ${x}px ${y}px)`,
-            ],
+            clipPath: newClipKeyframes,
+            transform: ["scale(1.015)", "scale(1)"],
           },
           {
-            duration: 520,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            duration,
+            easing,
             pseudoElement: "::view-transition-new(root)",
+          },
+        );
+
+        // La vista saliente retrocede suavemente con profundidad
+        root.animate(
+          {
+            transform: ["scale(1)", "scale(0.982)"],
+            filter: goingDark
+              ? ["brightness(1)", "brightness(0.84)"]
+              : ["brightness(1)", "brightness(1.08)"],
+          },
+          {
+            duration,
+            easing,
+            pseudoElement: "::view-transition-old(root)",
           },
         );
       })
       .catch(() => {
-        // Si la transición fue cancelada (p. ej. doble clic rápido), ignorar sin error
+        // Ignora transiciones interrumpidas por doble clic rápido
       });
 
     transition.finished.finally(() => {
       root.classList.remove("theme-wiping");
-      // Sincroniza estado por si se cambió muy rápido
       setResolved(nextResolved);
     });
   };
@@ -129,15 +144,28 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
       title={isDark ? "Modo claro" : "Modo oscuro"}
       className={cn(
-        "inline-flex h-11 w-11 shrink-0 items-center justify-center border border-graphite-700 bg-graphite-900 text-ochre-300 transition-colors hover:border-brand-500 hover:text-paper-50 cursor-pointer",
+        "relative inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border border-graphite-700 bg-graphite-900 text-ochre-300 transition-[border-color,color,transform] duration-200 hover:border-brand-500 hover:text-paper-50 active:scale-95 cursor-pointer",
         className,
       )}
     >
-      {isDark ? (
-        <Sun className="h-4 w-4 text-brand-500" aria-hidden="true" />
-      ) : (
-        <Moon className="h-4 w-4" aria-hidden="true" />
-      )}
+      <Sun
+        aria-hidden="true"
+        className={cn(
+          "absolute h-4 w-4 text-brand-500 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none",
+          isDark
+            ? "rotate-0 scale-100 opacity-100"
+            : "-rotate-90 scale-50 opacity-0",
+        )}
+      />
+      <Moon
+        aria-hidden="true"
+        className={cn(
+          "absolute h-4 w-4 text-ochre-300 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none",
+          isDark
+            ? "rotate-90 scale-50 opacity-0"
+            : "rotate-0 scale-100 opacity-100",
+        )}
+      />
     </button>
   );
 }
