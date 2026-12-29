@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Calculator } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NumberOdometer } from "@/components/ui/NumberOdometer";
 import { unitsForArea } from "@/lib/quote/calc";
 import { formatCOP, UNIT_LABELS } from "@/lib/format";
 import type { SaleUnit } from "@/types/domain";
@@ -250,12 +251,15 @@ export function WasteCalculator({
             <strong>{Math.round(parsedArea * 100) / 100} m²</strong> +{" "}
             {wasteNum}% ={" "}
             <strong className="text-brand-ink">
-              {calc.units} {UNIT_LABELS[saleUnit]}
+              <NumberOdometer value={String(calc.units)} />{" "}
+              {UNIT_LABELS[saleUnit]}
             </strong>
             {estimatedSubtotal != null && (
               <>
                 {" · "}Subtotal ref.{" "}
-                <strong>{formatCOP(estimatedSubtotal)}</strong>
+                <strong>
+                  <NumberOdometer value={formatCOP(estimatedSubtotal)} />
+                </strong>
               </>
             )}
           </p>

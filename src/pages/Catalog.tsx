@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Filter, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { NumberOdometer } from "@/components/ui/NumberOdometer";
 import {
   Select,
   SelectContent,
@@ -181,7 +182,9 @@ export function Catalog() {
             aria-live="polite"
           >
             <span>
-              <strong className="text-carbon-950 tabular-nums">{total}</strong>{" "}
+              <strong className="text-carbon-950">
+                <NumberOdometer value={String(total)} />
+              </strong>{" "}
               {total === 1 ? "producto" : "productos"}
             </span>
           </div>

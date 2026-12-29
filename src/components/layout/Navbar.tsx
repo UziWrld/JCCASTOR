@@ -4,6 +4,7 @@ import { Menu, ClipboardList, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NavbarSearch } from "@/components/catalog/NavbarSearch";
 import { StoreStatusBadge } from "@/components/layout/StoreStatusBadge";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { useQuoteStore } from "@/features/quote/useQuoteStore";
 import { gsap, GSAP_MEDIA, useGSAP, type GsapConditions } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
@@ -97,12 +98,12 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 bg-carbon-950/95 backdrop-blur text-paper-50 border-b border-graphite-700"
+      className="dark-surface sticky top-0 z-40 bg-carbon-950/95 backdrop-blur text-paper-50 border-b border-graphite-700"
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="flex items-center gap-2.5 shrink-0 focus-visible:outline-2 focus-visible:outline-brand-500 rounded-md group"
+          className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 focus-visible:outline-2 focus-visible:outline-brand-500 rounded-md group"
           aria-label="PVC JC CASTOR — Inicio"
         >
           <img
@@ -111,13 +112,13 @@ export function Navbar() {
             aria-hidden="true"
             width={468}
             height={286}
-            className="h-9 sm:h-10 w-auto transition-transform duration-200 group-hover:scale-105"
+            className="h-8 sm:h-10 w-auto transition-transform duration-200 group-hover:scale-105"
           />
           <span className="flex flex-col leading-none">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ochre-500">
+            <span className="font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-ochre-500">
               PVC
             </span>
-            <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-brand-500">
+            <span className="font-display text-base sm:text-xl font-bold tracking-tight text-brand-500 whitespace-nowrap">
               JC CASTOR
             </span>
           </span>
@@ -146,7 +147,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1 sm:gap-2.5">
           <NavbarSearch className="hidden md:block w-52 lg:w-64 xl:w-72" />
 
           <button
@@ -166,12 +167,14 @@ export function Navbar() {
             )}
           </button>
 
+          <ThemeToggle />
+
           <StoreStatusBadge dark className="hidden xl:inline-flex" />
 
           <Button
             type="button"
             onClick={() => setQuoteOpen(true)}
-            className="px-3 sm:px-4"
+            className="px-2 sm:px-4 gap-1.5 sm:gap-2"
             aria-label={`Abrir cotizador (${lineCount} productos)`}
           >
             <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />

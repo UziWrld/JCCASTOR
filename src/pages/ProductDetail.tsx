@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { NumberOdometer } from "@/components/ui/NumberOdometer";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Gallery } from "@/components/catalog/Gallery";
 import { ProductCard } from "@/components/catalog/ProductCard";
@@ -345,9 +346,10 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
               <div className="flex items-baseline gap-2 flex-wrap">
                 {unitPrice != null ? (
                   <>
-                    <span className="font-mono text-3xl sm:text-4xl font-bold text-carbon-950 tabular-nums">
-                      {formatCOP(unitPrice)}
-                    </span>
+                    <NumberOdometer
+                      value={formatCOP(unitPrice)}
+                      className="font-mono text-3xl sm:text-4xl font-bold text-carbon-950"
+                    />
                     <span className="font-mono text-sm text-stone-600">
                       /{" "}
                       {activeVariant
@@ -491,9 +493,10 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
                   <span className="mb-1 block text-xs text-stone-600">
                     Subtotal referencial
                   </span>
-                  <span className="font-mono text-2xl font-bold text-carbon-950 tabular-nums">
-                    {formatCOP(subtotal)}
-                  </span>
+                  <NumberOdometer
+                    value={formatCOP(subtotal)}
+                    className="font-mono text-2xl font-bold text-carbon-950"
+                  />
                 </div>
               )}
             </div>
@@ -575,7 +578,7 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
 
       {/* Barra sticky contextual en móvil */}
       <div
-        className="fixed bottom-0 inset-x-0 z-30 md:hidden bg-carbon-950/95 backdrop-blur border-t border-graphite-700 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+        className="dark-surface fixed bottom-0 inset-x-0 z-30 md:hidden bg-carbon-950/95 backdrop-blur border-t border-graphite-700 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
         role="region"
         aria-label="Cotizar producto actual"
       >
@@ -585,11 +588,13 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
               {qty} {activeVariant ? UNIT_LABELS[activeVariant.saleUnit] : "und"}
             </span>
             <span className="block font-mono text-base font-bold text-paper-50 tabular-nums truncate">
-              {subtotal != null
-                ? formatCOP(subtotal)
-                : unitPrice != null
-                  ? formatCOP(unitPrice)
-                  : "A consultar"}
+              {subtotal != null ? (
+                <NumberOdometer value={formatCOP(subtotal)} />
+              ) : unitPrice != null ? (
+                <NumberOdometer value={formatCOP(unitPrice)} />
+              ) : (
+                "A consultar"
+              )}
             </span>
           </div>
           <Button

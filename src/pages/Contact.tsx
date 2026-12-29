@@ -160,7 +160,7 @@ export function Contact() {
           </div>
 
           {/* WhatsApp directo + accesos rápidos por tema */}
-          <div className="lg:col-span-6 bg-carbon-950 text-paper-50 border border-graphite-700 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div className="dark-surface lg:col-span-6 bg-carbon-950 text-paper-50 border border-graphite-700 p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div>
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-ochre-300">

@@ -1,5 +1,6 @@
 import { Clock, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { NumberOdometer } from "@/components/ui/NumberOdometer";
 import { BUSINESS_DEFAULTS } from "@/config/business";
 import { formatCOP } from "@/lib/format";
 import { getStoreStatus } from "@/lib/quote/whatsapp";
@@ -36,11 +37,13 @@ export function QuoteSummary({
         </span>
         <div className="text-right">
           <span className="font-mono text-2xl font-bold text-carbon-950 tabular-nums block leading-tight">
-            {!hasUnpriced && estimatedTotal != null
-              ? formatCOP(estimatedTotal)
-              : pricedSubtotal != null
-                ? formatCOP(pricedSubtotal)
-                : "A confirmar"}
+            {!hasUnpriced && estimatedTotal != null ? (
+              <NumberOdometer value={formatCOP(estimatedTotal)} />
+            ) : pricedSubtotal != null ? (
+              <NumberOdometer value={formatCOP(pricedSubtotal)} />
+            ) : (
+              "A confirmar"
+            )}
           </span>
           {hasUnpriced && pricedSubtotal != null && unpricedCount > 0 && (
             <span className="text-[11px] font-medium text-brand-ink">

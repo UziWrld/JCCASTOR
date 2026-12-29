@@ -4,6 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="text-scale" content="scale" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var s = localStorage.getItem("jc-color-scheme");
+        var m = document.querySelector('meta[name="color-scheme"]');
+        if (s === "dark" || s === "light") {
+          if (m) m.content = s;
+          document.documentElement.dataset.theme = s;
+          document.documentElement.dataset.resolvedTheme = s;
+        } else {
+          var sys = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+          document.documentElement.dataset.resolvedTheme = sys;
+        }
+      } catch (e) {}
+    </script>
     <meta name="theme-color" content="#0A0A0B" />
     <link rel="icon" type="image/png" href="/brand/jc-icon.png" />
     <link rel="apple-touch-icon" href="/brand/jc-icon.png" />

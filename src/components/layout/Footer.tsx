@@ -10,7 +10,7 @@ export function Footer() {
   const waUrl = buildQuickContactUrl(settings.whatsappNumber);
 
   return (
-    <footer className="bg-carbon-950 text-paper-50 border-t border-graphite-700 pb-24 md:pb-0">
+    <footer className="dark-surface bg-carbon-950 text-paper-50 border-t border-graphite-700 pb-24 md:pb-0">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-2 space-y-4">

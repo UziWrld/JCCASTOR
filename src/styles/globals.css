@@ -47,6 +47,7 @@
 }
 
 :root {
+  color-scheme: light dark;
   --background: var(--color-paper-50);
   --foreground: var(--color-carbon-950);
   --card: #FFFFFF;
@@ -67,6 +68,172 @@
   --input: var(--color-stone-300);
   --ring: var(--color-brand-500);
   --radius: 8px;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Modo oscuro arquitectónico WCAG 2.2 AA (protegiendo secciones .dark-surface y botones #E86A17) */
+html[data-resolved-theme="dark"] {
+  --color-brand-ink: #FF9A4D;
+  --color-slate-brand: #82B5D9;
+  --color-success-ink: #4ADE80;
+  --color-warning-ink: #FBBF24;
+  --background: #0E1014;
+  --foreground: #F4F4F1;
+  --card: #15181F;
+  --card-foreground: #F4F4F1;
+  --popover: #15181F;
+  --popover-foreground: #F4F4F1;
+  --secondary: #1D212B;
+  --secondary-foreground: #F4F4F1;
+  --muted: #1D212B;
+  --muted-foreground: #A7AEBA;
+  --border: #2A303B;
+  --input: #2A303B;
+}
+
+html[data-resolved-theme="dark"] .dark-surface {
+  --color-slate-brand: #2B4C65;
+  --color-brand-ink: #FF9A4D;
+}
+
+html[data-resolved-theme="dark"] body,
+html[data-resolved-theme="dark"] main,
+html[data-resolved-theme="dark"] [role="dialog"] {
+  background-color: #0E1014;
+  color: #F4F4F1;
+}
+
+/* Remapeo seguro de superficies claras en modo oscuro sin afectar .dark-surface */
+html[data-resolved-theme="dark"] :is(body, main, [role="dialog"], [data-radix-popper-content-wrapper], [id*="search-panel"]) :is(.bg-paper-50):not(.dark-surface):not(.dark-surface *),
+html[data-resolved-theme="dark"] .bg-paper-50:not(.dark-surface):not(.dark-surface *) {
+  background-color: #0E1014;
+}
+
+html[data-resolved-theme="dark"] .bg-white:not(.dark-surface):not(.dark-surface *),
+html[data-resolved-theme="dark"] .bg-white\/80:not(.dark-surface):not(.dark-surface *),
+html[data-resolved-theme="dark"] .bg-white\/95:not(.dark-surface):not(.dark-surface *) {
+  background-color: #15181F;
+}
+
+html[data-resolved-theme="dark"] .bg-stone-100:not(.dark-surface):not(.dark-surface *),
+html[data-resolved-theme="dark"] .bg-stone-100\/70:not(.dark-surface):not(.dark-surface *),
+html[data-resolved-theme="dark"] .bg-stone-100\/80:not(.dark-surface):not(.dark-surface *) {
+  background-color: #1B1F28;
+}
+
+html[data-resolved-theme="dark"] .border-stone-300:not(.dark-surface):not(.dark-surface *) {
+  border-color: #2B313D;
+}
+
+html[data-resolved-theme="dark"] .border-stone-200:not(.dark-surface):not(.dark-surface *) {
+  border-color: #222731;
+}
+
+html[data-resolved-theme="dark"] .divide-stone-300 > :not(:last-child),
+html[data-resolved-theme="dark"] .divide-stone-200 > :not(:last-child),
+html[data-resolved-theme="dark"] .divide-stone-100 > :not(:last-child) {
+  border-color: #262C36;
+}
+
+html[data-resolved-theme="dark"] .text-carbon-950:not(.bg-brand-500):not(.bg-brand-500 *):not(.dark-surface .bg-paper-50):not(.dark-surface .bg-paper-50 *) {
+  color: #F4F4F1;
+}
+
+html[data-resolved-theme="dark"] .text-stone-700:not(.dark-surface *) {
+  color: #D2D6DE;
+}
+
+html[data-resolved-theme="dark"] .text-stone-600:not(.dark-surface *) {
+  color: #A7AEBA;
+}
+
+html[data-resolved-theme="dark"] .text-stone-500:not(.dark-surface *) {
+  color: #8F97A6;
+}
+
+/* Botones/pestañas activas negras en modo claro pasan a marfil alto contraste en modo oscuro */
+html[data-resolved-theme="dark"] .bg-carbon-950.text-paper-50:not(.dark-surface):not(.dark-surface *) {
+  background-color: #F4F4F1;
+  color: #0A0A0B;
+  border-color: #F4F4F1;
+}
+
+html[data-resolved-theme="dark"] .border-carbon-950:not(.dark-surface):not(.dark-surface *) {
+  border-color: #E5E7EB;
+}
+
+html[data-resolved-theme="dark"] .hover\:border-carbon-950:hover:not(.dark-surface):not(.dark-surface *) {
+  border-color: #F4F4F1;
+}
+
+html[data-resolved-theme="dark"] .hover\:bg-paper-50:hover:not(.dark-surface):not(.dark-surface *),
+html[data-resolved-theme="dark"] .hover\:bg-stone-100:hover:not(.dark-surface):not(.dark-surface *) {
+  background-color: #1F2430;
+}
+
+html[data-resolved-theme="dark"] .hover\:text-carbon-950:hover:not(.dark-surface):not(.dark-surface *) {
+  color: #FFFFFF;
+}
+
+/* Asegura legibilidad del panel desplegable del buscador en navbar (.dark-surface) en modo oscuro */
+html[data-resolved-theme="dark"] .dark-surface [data-lenis-prevent].bg-white {
+  background-color: #15181F;
+  border-color: #2B313D;
+  color: #F4F4F1;
+}
+
+html[data-resolved-theme="dark"] .dark-surface [data-lenis-prevent].bg-white .bg-white {
+  background-color: #15181F;
+}
+
+html[data-resolved-theme="dark"] .dark-surface [data-lenis-prevent].bg-white .bg-paper-50 {
+  background-color: #1B1F28;
+}
+
+html[data-resolved-theme="dark"] .dark-surface [data-lenis-prevent].bg-white .text-carbon-950 {
+  color: #F4F4F1;
+}
+
+html[data-resolved-theme="dark"] .dark-surface [data-lenis-prevent].bg-white .text-stone-600 {
+  color: #A7AEBA;
+}
+
+html[data-resolved-theme="dark"] .dark-surface [data-lenis-prevent].bg-white .border-stone-300,
+html[data-resolved-theme="dark"] .dark-surface [data-lenis-prevent].bg-white .border-stone-200 {
+  border-color: #2B313D;
+}
+
+/* Preserva siempre texto #0A0A0B sobre botones naranja #E86A17 (WCAG 2.2 AA), respetando insignias negras internas */
+html[data-resolved-theme="dark"] .bg-brand-500,
+html[data-resolved-theme="dark"] .bg-brand-500 > :not(.bg-carbon-950) {
+  color: #0A0A0B;
+}
+
+html[data-resolved-theme="dark"] .bg-brand-500 .bg-carbon-950 {
+  background-color: #0A0A0B;
+  color: #F8F8F7;
+}
+
+/* Dark Mode Wipe via View Transitions API */
+html.theme-wiping::view-transition-old(root),
+html.theme-wiping::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-wiping::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-wiping::view-transition-new(root) {
+  z-index: 9999;
 }
 
 .dark-surface {
@@ -177,8 +344,8 @@
 }
 
 .filter-scroll {
-  --scrollbar-thumb: #6E6E6A;
-  --scrollbar-track: #F3F3F1;
+  --scrollbar-thumb: light-dark(#6E6E6A, #8C94A3);
+  --scrollbar-track: light-dark(#F3F3F1, #1A1E26);
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
@@ -230,6 +397,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
   html {
     scroll-behavior: auto !important;
   }

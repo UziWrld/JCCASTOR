@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { Calculator, Minus, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { NumberOdometer } from "@/components/ui/NumberOdometer";
 import { WasteCalculator } from "@/components/quote/WasteCalculator";
 import { formatCOP, UNIT_LABELS } from "@/lib/format";
 import type { QuoteLine } from "@/types/domain";
@@ -131,7 +132,11 @@ export function QuoteLineItem({
               : "A consultar"}
           </div>
           <div className="text-sm font-bold text-carbon-950 tabular-nums">
-            {subtotal != null ? formatCOP(subtotal) : "A confirmar"}
+            {subtotal != null ? (
+              <NumberOdometer value={formatCOP(subtotal)} />
+            ) : (
+              "A confirmar"
+            )}
           </div>
         </div>
       </div>

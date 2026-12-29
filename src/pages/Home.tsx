@@ -320,7 +320,7 @@ export function Home() {
       <HomeFaq />
 
       {/* Ubicación y horario (contraste WCAG AA sobre slate-brand) */}
-      <section className="js-visit-section bg-slate-brand text-white">
+      <section className="dark-surface js-visit-section bg-slate-brand text-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 grid gap-8 md:grid-cols-2 items-center">
           <div className="js-visit-panel space-y-4">
             <p className="text-xs font-bold uppercase tracking-widest text-ochre-300">
