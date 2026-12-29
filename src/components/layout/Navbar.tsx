@@ -3,7 +3,6 @@ import { Link, NavLink } from "react-router";
 import { Menu, ClipboardList, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NavbarSearch } from "@/components/catalog/NavbarSearch";
-import { StoreStatusBadge } from "@/components/layout/StoreStatusBadge";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { useQuoteStore } from "@/features/quote/useQuoteStore";
 import { gsap, GSAP_MEDIA, useGSAP, type GsapConditions } from "@/lib/gsap";
@@ -169,8 +168,6 @@ export function Navbar() {
 
           <ThemeToggle />
 
-          <StoreStatusBadge dark className="hidden xl:inline-flex" />
-
           <Button
             type="button"
             onClick={() => setQuoteOpen(true)}
@@ -214,9 +211,6 @@ export function Navbar() {
           aria-label="Menú móvil"
           className="md:hidden border-t border-graphite-700 bg-graphite-900 px-4 py-3 space-y-1"
         >
-          <div className="pb-2 js-mobile-menu-item">
-            <StoreStatusBadge dark />
-          </div>
           {NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}

@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import {
   ArrowRight,
+  Calculator,
+  ChevronDown,
   ClipboardList,
   MessageCircle,
   Minus,
@@ -41,11 +43,11 @@ const COMPLEMENTARY_CATEGORY: Record<string, string> = {
   "accesorios-perfiles": "paredes",
 };
 
-function buildQuickMetrics(
+function buildCompactHighlights(
   product: ProductWithVariants,
   variant: Variant | null,
-): Array<{ label: string; value: string }> {
-  const metrics: Array<{ label: string; value: string }> = [];
+): string[] {
+  const pills: string[] = [];
 
   const formato =
     product.specs["Formato"] ??
@@ -53,38 +55,21 @@ function buildQuickMetrics(
     product.specs["Largo referencial"] ??
     product.specs["Largo"] ??
     variant?.format;
-  if (formato) metrics.push({ label: "Formato", value: formato });
+  if (formato) pills.push(formato);
 
   if (variant?.thicknessMm != null) {
-    metrics.push({ label: "Espesor", value: `${variant.thicknessMm} mm` });
-  } else if (product.specs["Material"]) {
-    metrics.push({ label: "Material", value: product.specs["Material"] });
+    pills.push(`${variant.thicknessMm} mm`);
   }
 
   if (variant?.coverageM2PerUnit != null) {
-    metrics.push({
-      label: "Rendimiento",
-      value: `${variant.coverageM2PerUnit} m² / ${UNIT_LABELS[variant.saleUnit]}`,
-    });
+    pills.push(
+      `Rinde ${variant.coverageM2PerUnit} m² / ${UNIT_LABELS[variant.saleUnit]}`,
+    );
   } else if (product.specs["Potencias"]) {
-    metrics.push({ label: "Potencias", value: product.specs["Potencias"] });
-  } else if (product.specs["Aplicación"]) {
-    metrics.push({ label: "Aplicación", value: product.specs["Aplicación"] });
+    pills.push(product.specs["Potencias"]);
   }
 
-  const extra =
-    product.specs["Sistema"]
-      ? { label: "Sistema", value: product.specs["Sistema"] }
-      : product.specs["Instalación"]
-        ? { label: "Instalación", value: product.specs["Instalación"] }
-        : product.specs["Uso"]
-          ? { label: "Uso", value: product.specs["Uso"] }
-          : variant?.finish
-            ? { label: "Acabado", value: variant.finish }
-            : null;
-  if (extra) metrics.push(extra);
-
-  return metrics.slice(0, 4);
+  return pills.slice(0, 3);
 }
 
 export function ProductDetail() {
@@ -183,7 +168,7 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
 
   const unitPrice = activeVariant?.priceRetail ?? null;
   const subtotal = unitPrice != null ? unitPrice * qty : null;
-  const quickMetrics = buildQuickMetrics(product, activeVariant);
+  const compactHighlights = buildCompactHighlights(product, activeVariant);
 
   const variantLabel = activeVariant
     ? [activeVariant.finish, activeVariant.color, activeVariant.format]
@@ -329,67 +314,61 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
               )}
             </div>
 
-            {/* Título y descripción breve */}
-            <div className="border-b border-stone-300 pb-6 space-y-2.5">
+            {/* Título, resumen compacto y precio */}
+            <div className="border-b border-stone-300 pb-5 space-y-3">
               <h1 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-carbon-950">
                 {product.name}
               </h1>
+
+              {compactHighlights.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {compactHighlights.map((pill) => (
+                    <span
+                      key={pill}
+                      className="border border-stone-300 bg-paper-50 px-2.5 py-1 font-mono text-[11px] font-medium text-stone-700"
+                    >
+                      {pill}
+                    </span>
+                  ))}
+                </div>
+              )}
+
               {product.shortDesc && (
                 <p className="text-sm text-stone-600 leading-relaxed">
                   {product.shortDesc}
                 </p>
               )}
-            </div>
 
-            {/* Precio estándar referencial */}
-            <div className="border-b border-stone-300 pb-6">
-              <div className="flex items-baseline gap-2 flex-wrap">
-                {unitPrice != null ? (
-                  <>
-                    <NumberOdometer
-                      value={formatCOP(unitPrice)}
-                      className="font-mono text-3xl sm:text-4xl font-bold text-carbon-950"
-                    />
-                    <span className="font-mono text-sm text-stone-600">
-                      /{" "}
-                      {activeVariant
-                        ? UNIT_LABELS[activeVariant.saleUnit]
-                        : "und"}
+              <div className="pt-1">
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  {unitPrice != null ? (
+                    <>
+                      <NumberOdometer
+                        value={formatCOP(unitPrice)}
+                        className="font-mono text-3xl sm:text-4xl font-bold text-carbon-950"
+                      />
+                      <span className="font-mono text-sm text-stone-600">
+                        /{" "}
+                        {activeVariant
+                          ? UNIT_LABELS[activeVariant.saleUnit]
+                          : "und"}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="font-display text-2xl font-bold text-brand-ink">
+                      Precio a consultar
                     </span>
-                  </>
-                ) : (
-                  <span className="font-display text-2xl font-bold text-brand-ink">
-                    Precio a consultar
-                  </span>
-                )}
+                  )}
+                </div>
+                <p className="mt-1 text-xs text-stone-600">
+                  {settings.quoteDisclaimer}
+                </p>
               </div>
-              <p className="mt-1.5 text-xs text-stone-600">
-                {settings.quoteDisclaimer}
-              </p>
             </div>
-
-            {/* Métricas rápidas 2×2 */}
-            {quickMetrics.length > 0 && (
-              <div className="grid grid-cols-2 gap-2.5 border-b border-stone-300 pb-6">
-                {quickMetrics.map((m) => (
-                  <div
-                    key={m.label}
-                    className="border border-stone-300 bg-paper-50 p-3"
-                  >
-                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-stone-600">
-                      {m.label}
-                    </span>
-                    <span className="mt-0.5 block font-mono text-xs sm:text-sm font-semibold text-carbon-950 tabular-nums break-words">
-                      {m.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
 
             {/* Selector de variante (solo cuando el producto tiene múltiples opciones/SKUs) */}
             {product.variants.length > 1 && (
-              <div className="border-b border-stone-300 pb-6">
+              <div className="border-b border-stone-300 pb-5">
                 <VariantPicker
                   variants={product.variants}
                   selectedId={activeVariant?.id ?? ""}
@@ -401,32 +380,11 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
               </div>
             )}
 
-            {/* Calculadora de material */}
-            {activeVariant?.coverageM2PerUnit != null && (
-              <WasteCalculator
-                coveragePerUnit={activeVariant.coverageM2PerUnit}
-                saleUnit={activeVariant.saleUnit}
-                defaultWastePercent={settings.defaultWastePercent}
-                unitPrice={unitPrice}
-                onApply={(res) => {
-                  setQty(res.units);
-                  setQtyDraft(null);
-                  setCalcMeta({
-                    areaM2: res.areaM2,
-                    wastePercent: res.wastePercent,
-                  });
-                  toast.success(
-                    `Cantidad ajustada a ${res.units} ${UNIT_LABELS[activeVariant.saleUnit]}`,
-                  );
-                }}
-              />
-            )}
-
-            {/* Cantidad + Subtotal referencial */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+            {/* Cantidad + Subtotal referencial (directo sin scroll extra) */}
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="mb-1.5 block text-xs text-stone-600">
-                  Cantidad
+                <span className="mb-1.5 block text-xs font-medium text-stone-600">
+                  Cantidad a pedir
                 </span>
                 <div className="inline-flex items-center border border-stone-300 bg-white focus-within:ring-2 focus-within:ring-brand-500">
                   <button
@@ -502,7 +460,7 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
             </div>
 
             {/* CTAs apilados de ancho completo (WCAG AA: #0A0A0B sobre #E86A17) */}
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2.5">
               <button
                 type="button"
                 disabled={!activeVariant}
@@ -527,6 +485,47 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
                 </span>
               </a>
             </div>
+
+            {/* Calculadora opcional colapsable bajo demanda */}
+            {activeVariant?.coverageM2PerUnit != null && (
+              <div className="filter-accordion border-t border-stone-300 pt-4">
+                <details className="group border border-stone-300 bg-paper-50">
+                  <summary className="flex min-h-12 cursor-pointer select-none items-center justify-between gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-carbon-950 transition-colors hover:bg-white">
+                    <span className="inline-flex items-center gap-2">
+                      <Calculator
+                        className="h-4 w-4 shrink-0 text-brand-ink"
+                        aria-hidden="true"
+                      />
+                      <span>¿No sabes cuánto pedir? Calcula por m²</span>
+                    </span>
+                    <ChevronDown
+                      className="h-4 w-4 shrink-0 text-stone-600 transition-transform duration-150 group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <div className="border-t border-stone-300">
+                    <WasteCalculator
+                      className="border-0"
+                      coveragePerUnit={activeVariant.coverageM2PerUnit}
+                      saleUnit={activeVariant.saleUnit}
+                      defaultWastePercent={settings.defaultWastePercent}
+                      unitPrice={unitPrice}
+                      onApply={(res) => {
+                        setQty(res.units);
+                        setQtyDraft(null);
+                        setCalcMeta({
+                          areaM2: res.areaM2,
+                          wastePercent: res.wastePercent,
+                        });
+                        toast.success(
+                          `Cantidad ajustada a ${res.units} ${UNIT_LABELS[activeVariant.saleUnit]}`,
+                        );
+                      }}
+                    />
+                  </div>
+                </details>
+              </div>
+            )}
           </aside>
 
           {/* Detalles del material (en móvil va debajo del precio y cotizador; en escritorio bajo la galería) */}

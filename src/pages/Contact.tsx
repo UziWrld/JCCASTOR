@@ -9,7 +9,6 @@ import {
 import { toast } from "sonner";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
 import { Button } from "@/components/ui/button";
-import { StoreStatusBadge } from "@/components/layout/StoreStatusBadge";
 import { Seo } from "@/components/seo/Seo";
 import { BUSINESS_DEFAULTS, DEFAULT_SITE_SETTINGS } from "@/config/business";
 import { useSiteSettings } from "@/features/catalog/queries";
@@ -64,12 +63,9 @@ export function Contact() {
       />
       <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-8 space-y-8">
         <div className="space-y-2 border-b border-stone-300 pb-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="font-mono text-xs font-bold uppercase tracking-widest text-brand-ink">
-              Atención comercial
-            </p>
-            <StoreStatusBadge dark={false} />
-          </div>
+          <p className="font-mono text-xs font-bold uppercase tracking-widest text-brand-ink">
+            Atención comercial
+          </p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase text-carbon-950">
             Contacto y ubicación
           </h1>

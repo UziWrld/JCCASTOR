@@ -21,6 +21,7 @@ interface WasteCalculatorProps {
     units: number;
   }) => void;
   compact?: boolean;
+  className?: string;
 }
 
 const WASTE_PRESETS = [
@@ -38,6 +39,7 @@ export function WasteCalculator({
   unitPrice = null,
   onApply,
   compact = false,
+  className,
 }: WasteCalculatorProps) {
   const [mode, setMode] = useState<"area" | "dims">("area");
   const [area, setArea] = useState(
@@ -80,11 +82,12 @@ export function WasteCalculator({
   return (
     <section
       aria-label="Calculadora de material"
-      className={
+      className={cn(
         compact
           ? "border border-stone-300 bg-paper-50 p-3 space-y-2.5"
-          : "border border-stone-300 bg-paper-50 p-4 sm:p-5 space-y-4"
-      }
+          : "border border-stone-300 bg-paper-50 p-4 sm:p-5 space-y-4",
+        className,
+      )}
     >
       <div className="flex items-center justify-between gap-2">
         <div>
