@@ -9,27 +9,27 @@
 > ```
 > El script detecta automáticamente qué archivos ya existen en disco, activa la pestaña **"Foto catálogo | Así se ve instalado"** en esos productos y actualiza esta lista.
 
-## Resumen general: **34 / 111 listas** (77 pendientes)
+## Resumen general: **46 / 111 listas** (65 pendientes)
 
 ### Próxima tanda recomendada para retomar (cuando se renueve la cuota de imágenes)
-- [ ] **PT-05** (`SP03-PT05`) — Perfil Transición Ref. PT-05 · Gris Arena Suave  
-  - Base real: `public/images/catalogo/perfiles-transicion/pt-05.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/pt-05-instalado.jpg`
-- [ ] **PT-06** (`SP03-PT06`) — Perfil Transición Ref. PT-06 · Roble Natural Claro  
-  - Base real: `public/images/catalogo/perfiles-transicion/pt-06.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/pt-06-instalado.jpg`
-- [ ] **UV-01** (`P02-UV01`) — Lámina UV Ref. UV-01 · Mármol Blanco Veta Dorada Suave  
-  - Base real: `public/images/catalogo/laminas-uv/uv-01.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-01-instalado.jpg`
-- [ ] **UV-02** (`P02-UV02`) — Lámina UV Ref. UV-02 · Mármol Blanco Turquesa y Oro  
-  - Base real: `public/images/catalogo/laminas-uv/uv-02.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-02-instalado.jpg`
-- [ ] **UV-03** (`P02-UV03`) — Lámina UV Ref. UV-03 · Mármol Blanco Veta Gris Clásico  
-  - Base real: `public/images/catalogo/laminas-uv/uv-03.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-03-instalado.jpg`
-- [ ] **UV-04** (`P02-UV04`) — Lámina UV Ref. UV-04 · Mármol Blanco Calacatta Café  
-  - Base real: `public/images/catalogo/laminas-uv/uv-04.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-04-instalado.jpg`
+- [ ] **UV-11** (`P02-UV11`) — Lámina UV Ref. UV-11 · Mármol Blanco Carrara Fino  
+  - Base real: `public/images/catalogo/laminas-uv/uv-11.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-11-instalado.jpg`
+- [ ] **UV-12** (`P02-UV12`) — Lámina UV Ref. UV-12 · Mármol Blanco Veta Gris Marcada  
+  - Base real: `public/images/catalogo/laminas-uv/uv-12.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-12-instalado.jpg`
+- [ ] **UV-13** (`P02-UV13`) — Lámina UV Ref. UV-13 · Mármol Gris Perla Veta Oro  
+  - Base real: `public/images/catalogo/laminas-uv/uv-13.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-13-instalado.jpg`
+- [ ] **UV-14** (`P02-UV14`) — Lámina UV Ref. UV-14 · Mármol Calacatta Gris y Oro  
+  - Base real: `public/images/catalogo/laminas-uv/uv-14.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-14-instalado.jpg`
+- [ ] **UV-15** (`P02-UV15`) — Lámina UV Ref. UV-15 · Blanco Brillante Puro UV  
+  - Base real: `public/images/catalogo/laminas-uv/uv-15.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-15-instalado.jpg`
+- [ ] **UV-16** (`P02-UV16`) — Lámina UV Ref. UV-16 · Mármol Blanco Veta Gris Suave  
+  - Base real: `public/images/catalogo/laminas-uv/uv-16.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-16-instalado.jpg`
 
 ---
 
@@ -78,7 +78,7 @@
 | ✅ Listo | `ZC-08` | `SP02-ZC08` | Zócalo PVC Ref. ZC-08 · Roble Natural Claro | `public/images/catalogo/zocalos/zc-08.jpg` | `public/images/referencias/pisos/zc-08-instalado.jpg` |
 | ✅ Listo | `ZC-09` | `SP02-ZC09` | Zócalo PVC Ref. ZC-09 · Cerezo Caoba Rojizo | `public/images/catalogo/zocalos/zc-09.jpg` | `public/images/referencias/pisos/zc-09-instalado.jpg` |
 
-## 2C. Pisos — Perfiles de Transición (PT-01 a PT-06) — 4/6 listas
+## 2C. Pisos — Perfiles de Transición (PT-01 a PT-06) — 6/6 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
@@ -86,23 +86,23 @@
 | ✅ Listo | `PT-02` | `SP03-PT02` | Perfil Transición Ref. PT-02 · Blanco Arena Claro | `public/images/catalogo/perfiles-transicion/pt-02.jpg` | `public/images/referencias/pisos/pt-02-instalado.jpg` |
 | ✅ Listo | `PT-03` | `SP03-PT03` | Perfil Transición Ref. PT-03 · Roble Miel Dorado | `public/images/catalogo/perfiles-transicion/pt-03.jpg` | `public/images/referencias/pisos/pt-03-instalado.jpg` |
 | ✅ Listo | `PT-04` | `SP03-PT04` | Perfil Transición Ref. PT-04 · Cerezo Caoba Rojizo | `public/images/catalogo/perfiles-transicion/pt-04.jpg` | `public/images/referencias/pisos/pt-04-instalado.jpg` |
-| ⏳ Pendiente | `PT-05` | `SP03-PT05` | Perfil Transición Ref. PT-05 · Gris Arena Suave | `public/images/catalogo/perfiles-transicion/pt-05.jpg` | `public/images/referencias/pisos/pt-05-instalado.jpg` |
-| ⏳ Pendiente | `PT-06` | `SP03-PT06` | Perfil Transición Ref. PT-06 · Roble Natural Claro | `public/images/catalogo/perfiles-transicion/pt-06.jpg` | `public/images/referencias/pisos/pt-06-instalado.jpg` |
+| ✅ Listo | `PT-05` | `SP03-PT05` | Perfil Transición Ref. PT-05 · Gris Arena Suave | `public/images/catalogo/perfiles-transicion/pt-05.jpg` | `public/images/referencias/pisos/pt-05-instalado.jpg` |
+| ✅ Listo | `PT-06` | `SP03-PT06` | Perfil Transición Ref. PT-06 · Roble Natural Claro | `public/images/catalogo/perfiles-transicion/pt-06.jpg` | `public/images/referencias/pisos/pt-06-instalado.jpg` |
 
-## 3A. Paredes — Láminas UV Mármol y Espejo (UV-01 a UV-20) — 0/20 listas
+## 3A. Paredes — Láminas UV Mármol y Espejo (UV-01 a UV-20) — 10/20 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
-| ⏳ Pendiente | `UV-01` | `P02-UV01` | Lámina UV Ref. UV-01 · Mármol Blanco Veta Dorada Suave | `public/images/catalogo/laminas-uv/uv-01.jpg` | `public/images/referencias/paredes/uv-01-instalado.jpg` |
-| ⏳ Pendiente | `UV-02` | `P02-UV02` | Lámina UV Ref. UV-02 · Mármol Blanco Turquesa y Oro | `public/images/catalogo/laminas-uv/uv-02.jpg` | `public/images/referencias/paredes/uv-02-instalado.jpg` |
-| ⏳ Pendiente | `UV-03` | `P02-UV03` | Lámina UV Ref. UV-03 · Mármol Blanco Veta Gris Clásico | `public/images/catalogo/laminas-uv/uv-03.jpg` | `public/images/referencias/paredes/uv-03-instalado.jpg` |
-| ⏳ Pendiente | `UV-04` | `P02-UV04` | Lámina UV Ref. UV-04 · Mármol Blanco Calacatta Café | `public/images/catalogo/laminas-uv/uv-04.jpg` | `public/images/referencias/paredes/uv-04-instalado.jpg` |
-| ⏳ Pendiente | `UV-05` | `P02-UV05` | Lámina UV Ref. UV-05 · Mármol Gris Nube con Oro | `public/images/catalogo/laminas-uv/uv-05.jpg` | `public/images/referencias/paredes/uv-05-instalado.jpg` |
-| ⏳ Pendiente | `UV-06` | `P02-UV06` | Lámina UV Ref. UV-06 · Mármol Negro Veta Dorada | `public/images/catalogo/laminas-uv/uv-06.jpg` | `public/images/referencias/paredes/uv-06-instalado.jpg` |
-| ⏳ Pendiente | `UV-07` | `P02-UV07` | Lámina UV Ref. UV-07 · Mármol Blanco Veta Gris Diagonal | `public/images/catalogo/laminas-uv/uv-07.jpg` | `public/images/referencias/paredes/uv-07-instalado.jpg` |
-| ⏳ Pendiente | `UV-08` | `P02-UV08` | Lámina UV Ref. UV-08 · Mármol Blanco Oro Intenso | `public/images/catalogo/laminas-uv/uv-08.jpg` | `public/images/referencias/paredes/uv-08-instalado.jpg` |
-| ⏳ Pendiente | `UV-09` | `P02-UV09` | Lámina UV Ref. UV-09 · Mármol Blanco Vetas Verticales | `public/images/catalogo/laminas-uv/uv-09.jpg` | `public/images/referencias/paredes/uv-09-instalado.jpg` |
-| ⏳ Pendiente | `UV-10` | `P02-UV10` | Lámina UV Ref. UV-10 · Mármol Rosa Pastel con Oro | `public/images/catalogo/laminas-uv/uv-10.jpg` | `public/images/referencias/paredes/uv-10-instalado.jpg` |
+| ✅ Listo | `UV-01` | `P02-UV01` | Lámina UV Ref. UV-01 · Mármol Blanco Veta Dorada Suave | `public/images/catalogo/laminas-uv/uv-01.jpg` | `public/images/referencias/paredes/uv-01-instalado.jpg` |
+| ✅ Listo | `UV-02` | `P02-UV02` | Lámina UV Ref. UV-02 · Mármol Blanco Turquesa y Oro | `public/images/catalogo/laminas-uv/uv-02.jpg` | `public/images/referencias/paredes/uv-02-instalado.jpg` |
+| ✅ Listo | `UV-03` | `P02-UV03` | Lámina UV Ref. UV-03 · Mármol Blanco Veta Gris Clásico | `public/images/catalogo/laminas-uv/uv-03.jpg` | `public/images/referencias/paredes/uv-03-instalado.jpg` |
+| ✅ Listo | `UV-04` | `P02-UV04` | Lámina UV Ref. UV-04 · Mármol Blanco Calacatta Café | `public/images/catalogo/laminas-uv/uv-04.jpg` | `public/images/referencias/paredes/uv-04-instalado.jpg` |
+| ✅ Listo | `UV-05` | `P02-UV05` | Lámina UV Ref. UV-05 · Mármol Gris Nube con Oro | `public/images/catalogo/laminas-uv/uv-05.jpg` | `public/images/referencias/paredes/uv-05-instalado.jpg` |
+| ✅ Listo | `UV-06` | `P02-UV06` | Lámina UV Ref. UV-06 · Mármol Negro Veta Dorada | `public/images/catalogo/laminas-uv/uv-06.jpg` | `public/images/referencias/paredes/uv-06-instalado.jpg` |
+| ✅ Listo | `UV-07` | `P02-UV07` | Lámina UV Ref. UV-07 · Mármol Blanco Veta Gris Diagonal | `public/images/catalogo/laminas-uv/uv-07.jpg` | `public/images/referencias/paredes/uv-07-instalado.jpg` |
+| ✅ Listo | `UV-08` | `P02-UV08` | Lámina UV Ref. UV-08 · Mármol Blanco Oro Intenso | `public/images/catalogo/laminas-uv/uv-08.jpg` | `public/images/referencias/paredes/uv-08-instalado.jpg` |
+| ✅ Listo | `UV-09` | `P02-UV09` | Lámina UV Ref. UV-09 · Mármol Blanco Vetas Verticales | `public/images/catalogo/laminas-uv/uv-09.jpg` | `public/images/referencias/paredes/uv-09-instalado.jpg` |
+| ✅ Listo | `UV-10` | `P02-UV10` | Lámina UV Ref. UV-10 · Mármol Rosa Pastel con Oro | `public/images/catalogo/laminas-uv/uv-10.jpg` | `public/images/referencias/paredes/uv-10-instalado.jpg` |
 | ⏳ Pendiente | `UV-11` | `P02-UV11` | Lámina UV Ref. UV-11 · Mármol Blanco Carrara Fino | `public/images/catalogo/laminas-uv/uv-11.jpg` | `public/images/referencias/paredes/uv-11-instalado.jpg` |
 | ⏳ Pendiente | `UV-12` | `P02-UV12` | Lámina UV Ref. UV-12 · Mármol Blanco Veta Gris Marcada | `public/images/catalogo/laminas-uv/uv-12.jpg` | `public/images/referencias/paredes/uv-12-instalado.jpg` |
 | ⏳ Pendiente | `UV-13` | `P02-UV13` | Lámina UV Ref. UV-13 · Mármol Gris Perla Veta Oro | `public/images/catalogo/laminas-uv/uv-13.jpg` | `public/images/referencias/paredes/uv-13-instalado.jpg` |
