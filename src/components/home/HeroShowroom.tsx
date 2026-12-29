@@ -4,8 +4,9 @@ import {
   ArrowDownRight,
   ArrowRight,
   Layers,
+  Lock,
+  LockOpen,
   MessageCircle,
-  Move3d,
   Snowflake,
   Sun,
 } from "lucide-react";
@@ -107,12 +108,7 @@ export function HeroShowroom({
   const [presetId, setPresetId] = useState<ShowroomPresetId>("nogal");
   const [ledKelvin, setLedKelvin] = useState<LedKelvin>("3000K");
   const [canRender3D] = useState(() => hasWebGLSupport());
-  const [isCoarse] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(pointer: coarse)").matches,
-  );
-  const [touch3DEnabled, setTouch3DEnabled] = useState(false);
+  const [is3DLocked, setIs3DLocked] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -384,9 +380,9 @@ export function HeroShowroom({
           <p className="hero-copy text-xs text-stone-400">{quoteDisclaimer}</p>
         </div>
 
-        {/* Columna Showroom 3D Interactivo (lienzo despejado sin botones tapando el piso) */}
+        {/* Columna Showroom 3D Interactivo (vista frontal por defecto + candado compacto) */}
         <div className="min-w-0 lg:col-span-6">
-          <div className="hero-stage-card overflow-hidden rounded-xl border border-graphite-700 bg-graphite-900 shadow-2xl">
+          <div className="hero-stage-card overflow-hidden border border-graphite-700 bg-graphite-900 shadow-2xl">
             {/* Escenario WebGL 3D despejado */}
             <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-[#0C0E12]">
               {canRender3D ? (
@@ -396,72 +392,52 @@ export function HeroShowroom({
                     presetId={presetId}
                     ledKelvin={ledKelvin}
                     reduceMotion={reduceMotion}
-                    interactiveTouch={!isCoarse || touch3DEnabled}
-                    onSelectZone={setActiveZone}
+                    interactiveTouch={!is3DLocked}
                   />
                 </Suspense>
               ) : (
                 <ShowroomFallbackImage />
               )}
 
-              {/* Pista de arrastre en desktop o botón explícito en táctil para no bloquear scroll vertical */}
-              <div className="absolute left-3 top-3 flex items-center gap-2">
-                {isCoarse ? (
-                  <button
-                    type="button"
-                    onClick={() => setTouch3DEnabled((v) => !v)}
-                    aria-pressed={touch3DEnabled}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-graphite-700/90 bg-carbon-950/90 px-3 text-xs font-mono font-semibold text-paper-50 backdrop-blur-sm cursor-pointer"
-                  >
-                    <Move3d
-                      className="h-3.5 w-3.5 text-brand-500"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {touch3DEnabled ? "Bloquear giro 3D" : "Activar giro 3D"}
-                    </span>
-                  </button>
-                ) : (
-                  <span className="pointer-events-none inline-flex items-center gap-1.5 rounded-full border border-graphite-700/90 bg-carbon-950/80 px-2.5 py-1 text-[11px] font-mono text-stone-200 backdrop-blur-sm">
-                    <Move3d
-                      className="h-3.5 w-3.5 text-brand-500"
-                      aria-hidden="true"
-                    />
-                    <span>Showroom 3D · Arrastra</span>
-                  </span>
-                )}
-              </div>
+              {/* Candado compacto para bloquear/desbloquear giro 3D (activo por defecto) */}
+              {canRender3D && (
+                <button
+                  type="button"
+                  onClick={() => setIs3DLocked((v) => !v)}
+                  aria-pressed={is3DLocked}
+                  aria-label={
+                    is3DLocked
+                      ? "Desbloquear giro 3D"
+                      : "Bloquear giro 3D"
+                  }
+                  title={
+                    is3DLocked
+                      ? "Desbloquear giro 3D"
+                      : "Bloquear giro 3D"
+                  }
+                  className={cn(
+                    "absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center border backdrop-blur-sm transition-colors cursor-pointer",
+                    is3DLocked
+                      ? "border-brand-500 bg-brand-500 text-carbon-950"
+                      : "border-graphite-700/90 bg-carbon-950/75 text-paper-50 hover:border-brand-500 hover:text-brand-500",
+                  )}
+                >
+                  {is3DLocked ? (
+                    <Lock className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <LockOpen className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              )}
             </div>
 
-            {/* Panel de controles ordenado debajo del 3D (acabados + luz LED + zonas) */}
-            <div className="border-t border-graphite-700 bg-carbon-950/95 p-3 sm:p-4 space-y-3">
-              {/* Fila 1: Acabados y temperatura LED */}
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div
-                  className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-graphite-700 bg-graphite-900/90 p-1"
-                  role="group"
-                  aria-label="Combinación de acabados del showroom 3D"
-                >
-                  {PRESET_LIST.map((p) => {
-                    const selected = p.id === presetId;
-                    return (
-                      <button
-                        key={p.id}
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => setPresetId(p.id)}
-                        className={cn(
-                          "min-h-11 rounded-md px-3 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
-                          selected
-                            ? "bg-brand-500 text-carbon-950 font-bold"
-                            : "text-stone-300 hover:bg-carbon-950/60 hover:text-white",
-                        )}
-                      >
-                        {p.label}
-                      </button>
-                    );
-                  })}
-                </div>
+            {/* Panel de controles ordenado debajo del 3D */}
+            <div className="border-t border-graphite-700 bg-carbon-950/95 p-3.5 sm:p-4 space-y-3">
+              {/* Fila 1: Etiqueta de estilos + temperatura LED */}
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-stone-400">
+                  Estilos ({PRESET_LIST.length})
+                </span>
 
                 <button
                   type="button"
@@ -469,7 +445,7 @@ export function HeroShowroom({
                     setLedKelvin((k) => (k === "3000K" ? "6500K" : "3000K"))
                   }
                   aria-label={`Cambiar temperatura de luz LED (actual: ${ledKelvin})`}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-graphite-700 bg-graphite-900 px-3 text-xs font-mono font-bold text-paper-50 transition-colors hover:border-brand-500 cursor-pointer"
+                  className="inline-flex min-h-11 items-center gap-1.5 border border-graphite-700 bg-graphite-900 px-3 text-xs font-mono font-bold text-paper-50 transition-colors hover:border-brand-500 cursor-pointer"
                 >
                   {ledKelvin === "3000K" ? (
                     <Sun
@@ -486,7 +462,52 @@ export function HeroShowroom({
                 </button>
               </div>
 
-              {/* Fila 2: Enfoque de cámara por zona con fade derecho en móvil */}
+              {/* Fila 2: Carrusel compacto de estilos con muestras de color */}
+              <div className="relative">
+                <div
+                  className="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-0.5 pr-7"
+                  role="group"
+                  aria-label="Combinación de acabados del showroom 3D"
+                >
+                  {PRESET_LIST.map((p) => {
+                    const selected = p.id === presetId;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => setPresetId(p.id)}
+                        className={cn(
+                          "inline-flex min-h-11 shrink-0 items-center gap-2 border px-3 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+                          selected
+                            ? "border-brand-500 bg-brand-500 text-carbon-950 font-bold"
+                            : "border-graphite-700 bg-graphite-900 text-stone-200 hover:border-stone-500 hover:text-white",
+                        )}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "h-4 w-4 shrink-0 rounded-full border",
+                            selected
+                              ? "border-carbon-950/40"
+                              : "border-white/30",
+                          )}
+                          style={{
+                            background: `linear-gradient(135deg, ${p.swatches[0]} 50%, ${p.swatches[1]} 50%)`,
+                          }}
+                        />
+                        <span>{p.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-carbon-950 to-transparent"
+                />
+              </div>
+
+              {/* Fila 3: Enfoque de cámara por zona */}
               <div className="relative">
                 <div
                   className="flex flex-nowrap overflow-x-auto no-scrollbar gap-1.5 pb-0.5 pr-6 sm:pr-0 sm:flex-wrap"
@@ -502,10 +523,10 @@ export function HeroShowroom({
                         aria-pressed={active}
                         onClick={() => setActiveZone(z.id)}
                         className={cn(
-                          "min-h-11 shrink-0 rounded-md px-3 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+                          "min-h-11 shrink-0 px-3 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap border",
                           active
-                            ? "bg-paper-50 text-carbon-950 font-bold"
-                            : "bg-graphite-900 text-stone-300 border border-graphite-700 hover:text-white hover:border-stone-500",
+                            ? "border-paper-50 bg-paper-50 text-carbon-950 font-bold"
+                            : "border-graphite-700 bg-graphite-900 text-stone-300 hover:text-white hover:border-stone-500",
                         )}
                       >
                         {z.label}
@@ -519,7 +540,7 @@ export function HeroShowroom({
                 />
               </div>
 
-              {/* Fila 3: Ficha rápida y enlace a categoría */}
+              {/* Fila 4: Ficha rápida y enlace a categoría */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-graphite-700/80 pt-2.5 text-xs">
                 <span className="font-mono text-stone-300 leading-snug">
                   {currentSpec.spec}

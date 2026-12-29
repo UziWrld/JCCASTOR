@@ -27,11 +27,11 @@ const ZONE_VIEWS: Record<
   ShowroomZoneId,
   { pos: [number, number, number]; target: [number, number, number] }
 > = {
-  all: { pos: [3.6, 2.05, 4.35], target: [0.0, 0.12, 0.0] },
-  techos: { pos: [2.5, 0.85, 3.3], target: [0.0, 1.05, -0.35] },
-  paredes: { pos: [0.55, 0.28, 3.65], target: [0.05, 0.15, -0.95] },
-  led: { pos: [2.15, 0.72, 3.15], target: [0.0, 0.82, -0.55] },
-  pisos: { pos: [2.75, 1.7, 3.1], target: [0.0, -0.82, 0.25] },
+  all: { pos: [0.08, 0.24, 5.45], target: [0.0, 0.06, -0.15] },
+  techos: { pos: [0.18, 0.52, 4.15], target: [0.0, 0.98, -0.35] },
+  paredes: { pos: [0.08, 0.16, 3.85], target: [0.0, 0.12, -1.0] },
+  led: { pos: [0.15, 0.45, 3.95], target: [0.0, 0.72, -0.55] },
+  pisos: { pos: [0.18, 1.45, 3.95], target: [0.0, -0.82, 0.2] },
 };
 
 const SLAT_COUNT = 16;
@@ -46,7 +46,6 @@ interface SceneProps {
   preset: ShowroomPreset;
   ledKelvin: LedKelvin;
   reduceMotion: boolean;
-  onSelectZone?: (zone: ShowroomZoneId) => void;
 }
 
 function ShowroomDiorama({
@@ -55,7 +54,6 @@ function ShowroomDiorama({
   ledKelvin,
   reduceMotion,
   interactiveTouch,
-  onSelectZone,
 }: SceneProps & { interactiveTouch: boolean }) {
   const rootRef = useRef<THREE.Group>(null);
   const controlsRef = useRef<OrbitControlsImpl>(null);
@@ -243,12 +241,7 @@ function ShowroomDiorama({
         </mesh>
 
         {/* ================= ZONA: PISOS SPC CLIC 4MM ================= */}
-        <group
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelectZone?.("pisos");
-          }}
-        >
+        <group>
           <mesh position={[0.04, -1.09, 0.04]} receiveShadow>
             <boxGeometry args={[4.02, 0.06, 2.52]} />
             <meshStandardMaterial
@@ -280,12 +273,7 @@ function ShowroomDiorama({
         </group>
 
         {/* ================= ZONA: PAREDES MÁRMOL UV + WPC FLUTED ================= */}
-        <group
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelectZone?.("paredes");
-          }}
-        >
+        <group>
           {/* Lámina PVC Mármol UV 1.22 × 2.44 m (alto brillo clearcoat) */}
           <mesh position={[-0.95, 0.12, -1.19]} castShadow receiveShadow>
             <boxGeometry args={[2.02, 2.18, 0.045]} />
@@ -354,12 +342,7 @@ function ShowroomDiorama({
         </group>
 
         {/* ================= ZONA: TECHOS EN PVC 8MM + CORNISA ================= */}
-        <group
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelectZone?.("techos");
-          }}
-        >
+        <group>
           {/* Estructura superior de soporte */}
           <mesh position={[0, 1.38, -0.02]}>
             <boxGeometry args={[4.26, 0.12, 2.72]} />
@@ -383,27 +366,16 @@ function ShowroomDiorama({
           {/* Cornisa perimetral PVC */}
           <mesh position={[0.04, 1.22, -1.17]}>
             <boxGeometry args={[4.02, 0.09, 0.09]} />
-            <meshStandardMaterial
-              color={preset.ceiling === "blanco" ? "#F1F0EC" : "#5D3518"}
-              roughness={0.42}
-            />
+            <meshStandardMaterial color={preset.corniceColor} roughness={0.42} />
           </mesh>
           <mesh position={[-1.94, 1.22, 0.04]}>
             <boxGeometry args={[0.09, 0.09, 2.52]} />
-            <meshStandardMaterial
-              color={preset.ceiling === "blanco" ? "#F1F0EC" : "#5D3518"}
-              roughness={0.42}
-            />
+            <meshStandardMaterial color={preset.corniceColor} roughness={0.42} />
           </mesh>
         </group>
 
         {/* ================= ZONA: ILUMINACIÓN LED INTEGRADA ================= */}
-        <group
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelectZone?.("led");
-          }}
-        >
+        <group>
           {/* Panel LED redondo incrustado izquierdo */}
           <group position={[-0.78, 1.235, 0.05]}>
             <mesh>
@@ -488,10 +460,10 @@ function ShowroomDiorama({
         enableDamping
         dampingFactor={0.08}
         rotateSpeed={0.55}
-        minAzimuthAngle={-Math.PI / 5.5}
-        maxAzimuthAngle={Math.PI / 2.8}
-        minPolarAngle={Math.PI / 4}
-        maxPolarAngle={Math.PI / 1.92}
+        minAzimuthAngle={-Math.PI / 3.4}
+        maxAzimuthAngle={Math.PI / 3.4}
+        minPolarAngle={Math.PI / 3.8}
+        maxPolarAngle={Math.PI / 1.88}
         onStart={() => {
           userDragging.current = true;
           isTransitioning.current = false;
@@ -510,7 +482,6 @@ export interface HeroShowroom3DProps {
   ledKelvin: LedKelvin;
   reduceMotion: boolean;
   interactiveTouch?: boolean;
-  onSelectZone?: (zone: ShowroomZoneId) => void;
 }
 
 export default function HeroShowroom3D({
@@ -519,7 +490,6 @@ export default function HeroShowroom3D({
   ledKelvin,
   reduceMotion,
   interactiveTouch = true,
-  onSelectZone,
 }: HeroShowroom3DProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
@@ -568,7 +538,7 @@ export default function HeroShowroom3D({
         shadows="percentage"
         dpr={[1, 1.5]}
         frameloop={reduceMotion ? "demand" : shouldAnimate ? "always" : "never"}
-        camera={{ position: [3.6, 2.05, 4.35], fov: 36, near: 0.1, far: 40 }}
+        camera={{ position: [0.08, 0.24, 5.45], fov: 35, near: 0.1, far: 40 }}
         gl={{
           antialias: true,
           powerPreference: "high-performance",
@@ -581,7 +551,6 @@ export default function HeroShowroom3D({
           ledKelvin={ledKelvin}
           reduceMotion={reduceMotion}
           interactiveTouch={interactiveTouch}
-          onSelectZone={onSelectZone}
         />
       </Canvas>
     </div>

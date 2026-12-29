@@ -33,7 +33,14 @@ function finalizeTexture(
   return tex;
 }
 
-export type WoodTone = "nogal" | "roble" | "teca" | "ceniza";
+export type WoodTone =
+  | "nogal"
+  | "roble"
+  | "robleClaro"
+  | "teca"
+  | "caoba"
+  | "ceniza"
+  | "negro";
 
 const WOOD_PALETTES: Record<
   WoodTone,
@@ -46,10 +53,16 @@ const WOOD_PALETTES: Record<
     highlight: "#8A5630",
   },
   roble: {
-    base: "#AD8155",
-    mid: "#916840",
-    dark: "#6A4728",
-    highlight: "#C79C6F",
+    base: "#B98852",
+    mid: "#9A6D3C",
+    dark: "#704C26",
+    highlight: "#D4A672",
+  },
+  robleClaro: {
+    base: "#D4C2A6",
+    mid: "#BEAA8C",
+    dark: "#988469",
+    highlight: "#E6DAC5",
   },
   teca: {
     base: "#9E6434",
@@ -57,11 +70,23 @@ const WOOD_PALETTES: Record<
     dark: "#4E2B10",
     highlight: "#BC7F4A",
   },
+  caoba: {
+    base: "#8C3B22",
+    mid: "#6E2B16",
+    dark: "#46180B",
+    highlight: "#AC5437",
+  },
   ceniza: {
-    base: "#82858A",
-    mid: "#6B6E73",
-    dark: "#484B50",
-    highlight: "#9FA2A7",
+    base: "#8A8D92",
+    mid: "#707378",
+    dark: "#4B4E53",
+    highlight: "#A7AAAF",
+  },
+  negro: {
+    base: "#26282C",
+    mid: "#1E2024",
+    dark: "#131518",
+    highlight: "#3A3D43",
   },
 };
 
@@ -185,7 +210,7 @@ export function createWoodTextures(opts: {
   };
 }
 
-export type MarbleTone = "calacatta" | "nero";
+export type MarbleTone = "calacatta" | "nero" | "grisOro" | "turquesa";
 
 /**
  * Genera mapas PBR procedurales para lámina PVC Mármol UV de alto brillo.
@@ -207,18 +232,23 @@ export function createMarbleTextures(opts: {
   bumpCanvas.height = size;
   const bCtx = bumpCanvas.getContext("2d")!;
 
-  const isLight = opts.tone === "calacatta";
-
-  // Base con gradiente arquitectónico sutil
   const grad = ctx.createLinearGradient(0, 0, size, size);
-  if (isLight) {
-    grad.addColorStop(0, "#F7F6F2");
-    grad.addColorStop(0.5, "#ECEBE6");
-    grad.addColorStop(1, "#F3F2EE");
-  } else {
+  if (opts.tone === "nero") {
     grad.addColorStop(0, "#15171B");
     grad.addColorStop(0.5, "#1D2026");
     grad.addColorStop(1, "#111317");
+  } else if (opts.tone === "grisOro") {
+    grad.addColorStop(0, "#D3D5D7");
+    grad.addColorStop(0.5, "#C2C5C9");
+    grad.addColorStop(1, "#CDD0D3");
+  } else if (opts.tone === "turquesa") {
+    grad.addColorStop(0, "#F3F6F6");
+    grad.addColorStop(0.5, "#E4EFEF");
+    grad.addColorStop(1, "#EEF4F4");
+  } else {
+    grad.addColorStop(0, "#F7F6F2");
+    grad.addColorStop(0.5, "#ECEBE6");
+    grad.addColorStop(1, "#F3F2EE");
   }
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
@@ -232,12 +262,18 @@ export function createMarbleTextures(opts: {
     const cy = rand() * size;
     const r = 45 + rand() * 110;
     const cloud = ctx.createRadialGradient(cx, cy, 4, cx, cy, r);
-    if (isLight) {
-      cloud.addColorStop(0, "rgba(182, 188, 196, 0.14)");
-      cloud.addColorStop(1, "rgba(182, 188, 196, 0)");
-    } else {
+    if (opts.tone === "nero") {
       cloud.addColorStop(0, "rgba(65, 72, 84, 0.16)");
       cloud.addColorStop(1, "rgba(65, 72, 84, 0)");
+    } else if (opts.tone === "turquesa") {
+      cloud.addColorStop(0, "rgba(72, 162, 174, 0.18)");
+      cloud.addColorStop(1, "rgba(72, 162, 174, 0)");
+    } else if (opts.tone === "grisOro") {
+      cloud.addColorStop(0, "rgba(130, 136, 145, 0.18)");
+      cloud.addColorStop(1, "rgba(130, 136, 145, 0)");
+    } else {
+      cloud.addColorStop(0, "rgba(182, 188, 196, 0.14)");
+      cloud.addColorStop(1, "rgba(182, 188, 196, 0)");
     }
     ctx.fillStyle = cloud;
     ctx.beginPath();
@@ -289,15 +325,25 @@ export function createMarbleTextures(opts: {
   for (let v = 0; v < 9; v += 1) {
     const sx = -40 + rand() * size * 0.6;
     const sy = -40 + rand() * size * 0.7;
-    if (isLight) {
-      drawVein(sx, sy, "#7E8691", 2.2 + rand() * 3.5, 0.35 + rand() * 0.25);
-      if (v % 3 === 0) {
-        drawVein(sx + 16, sy + 10, "#C68A38", 1.2 + rand() * 1.8, 0.32);
-      }
-    } else {
+    if (opts.tone === "nero") {
       drawVein(sx, sy, "#D69E4E", 1.4 + rand() * 2.4, 0.48 + rand() * 0.25);
       if (v % 2 === 0) {
         drawVein(sx + 12, sy - 8, "#E5E7EB", 1 + rand() * 1.5, 0.24);
+      }
+    } else if (opts.tone === "turquesa") {
+      drawVein(sx, sy, "#3E8E9E", 2.4 + rand() * 3.4, 0.42 + rand() * 0.22);
+      if (v % 2 === 0) {
+        drawVein(sx + 14, sy + 8, "#C9963B", 1.3 + rand() * 1.9, 0.38);
+      }
+    } else if (opts.tone === "grisOro") {
+      drawVein(sx, sy, "#6E747E", 2.2 + rand() * 3.2, 0.38 + rand() * 0.22);
+      if (v % 2 === 0) {
+        drawVein(sx + 12, sy + 6, "#C9963B", 1.4 + rand() * 2.0, 0.44);
+      }
+    } else {
+      drawVein(sx, sy, "#7E8691", 2.2 + rand() * 3.5, 0.35 + rand() * 0.25);
+      if (v % 3 === 0) {
+        drawVein(sx + 16, sy + 10, "#C68A38", 1.2 + rand() * 1.8, 0.32);
       }
     }
   }
@@ -315,20 +361,22 @@ export function createMarbleTextures(opts: {
   };
 }
 
+export type CeilingTone = "blanco" | "nogal" | "caoba" | "gris";
+
 /**
- * Genera mapas PBR para cielorraso machihembrado en PVC blanco mate o nogal.
+ * Genera mapas PBR para cielorraso machihembrado en PVC (blanco, nogal, caoba o gris).
  */
 export function createPvcCeilingTextures(opts: {
-  variant: "blanco" | "nogal";
+  variant: CeilingTone;
   planks?: number;
 }): PbrTextureSet {
-  if (opts.variant === "nogal") {
+  if (opts.variant === "nogal" || opts.variant === "caoba") {
     return createWoodTextures({
-      tone: "nogal",
+      tone: opts.variant,
       planks: opts.planks ?? 6,
       repeatX: 1,
       repeatY: 1,
-      seed: 417,
+      seed: opts.variant === "caoba" ? 433 : 417,
     });
   }
 
@@ -346,7 +394,8 @@ export function createPvcCeilingTextures(opts: {
   bumpCanvas.height = size;
   const bCtx = bumpCanvas.getContext("2d")!;
 
-  ctx.fillStyle = "#F4F3F0";
+  const isGray = opts.variant === "gris";
+  ctx.fillStyle = isGray ? "#C2C3C5" : "#F4F3F0";
   ctx.fillRect(0, 0, size, size);
   bCtx.fillStyle = "#A0A0A0";
   bCtx.fillRect(0, 0, size, size);
@@ -354,14 +403,21 @@ export function createPvcCeilingTextures(opts: {
   for (let p = 0; p < planks; p += 1) {
     const px = Math.round(p * step);
     const panelGrad = ctx.createLinearGradient(px, 0, px + step, 0);
-    panelGrad.addColorStop(0, "#E4E3DF");
-    panelGrad.addColorStop(0.08, "#F8F8F6");
-    panelGrad.addColorStop(0.92, "#F2F1EE");
-    panelGrad.addColorStop(1, "#DEDDD8");
+    if (isGray) {
+      panelGrad.addColorStop(0, "#B0B2B5");
+      panelGrad.addColorStop(0.08, "#CBCCCE");
+      panelGrad.addColorStop(0.92, "#C0C1C3");
+      panelGrad.addColorStop(1, "#A8AAAC");
+    } else {
+      panelGrad.addColorStop(0, "#E4E3DF");
+      panelGrad.addColorStop(0.08, "#F8F8F6");
+      panelGrad.addColorStop(0.92, "#F2F1EE");
+      panelGrad.addColorStop(1, "#DEDDD8");
+    }
     ctx.fillStyle = panelGrad;
     ctx.fillRect(px, 0, step, size);
 
-    ctx.fillStyle = "#B8B7B2";
+    ctx.fillStyle = isGray ? "#8A8C90" : "#B8B7B2";
     ctx.fillRect(px, 0, 3, size);
 
     bCtx.fillStyle = "#262626";
