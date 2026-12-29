@@ -95,9 +95,9 @@ export function ProductCard({
           )
         )}
 
-        <div className="mt-auto pt-4">
-          <div className="flex items-center justify-between gap-2 border-t border-stone-300 pt-3">
-            <div className="min-w-0">
+        <div className="mt-auto pt-3 sm:pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-stone-300 pt-2.5 sm:pt-3">
+            <div className="min-w-0 shrink-0">
               {price != null ? (
                 <span className="block font-mono text-sm sm:text-base font-bold text-carbon-950 tabular-nums">
                   {formatCOP(price)}
@@ -111,10 +111,11 @@ export function ProductCard({
 
             <Link
               to={`/producto/${product.slug}`}
-              className="inline-flex min-h-11 items-center gap-1 px-1 text-xs sm:text-sm font-semibold text-brand-ink transition-colors hover:text-carbon-950 whitespace-nowrap"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1 px-0.5 text-xs sm:text-sm font-semibold text-brand-ink transition-colors hover:text-carbon-950 whitespace-nowrap"
             >
               <span>
-                Ver producto
+                <span className="sm:hidden">Ver</span>
+                <span className="hidden sm:inline">Ver producto</span>
                 <span className="sr-only">: {product.name}</span>
               </span>
               <ArrowRight

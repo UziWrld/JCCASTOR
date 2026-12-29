@@ -279,28 +279,19 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
           <span className="font-medium text-carbon-950">{product.name}</span>
         </nav>
 
-        {/* Layout Editorial 60/40 (Opción A Stitch) */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-start">
-          {/* COLUMNA IZQUIERDA (7 cols): Galería unificada + Ficha técnica */}
-          <div className="min-w-0 lg:col-span-7 flex flex-col gap-8 lg:gap-10">
-            <div className="js-detail-gallery">
-              <Gallery images={product.images} productName={product.name} />
-            </div>
-
-            <div className="js-detail-block">
-              <SpecsTable
-                specs={product.specs}
-                features={product.features}
-                longDesc={product.longDesc}
-                activeVariant={activeVariant}
-              />
-            </div>
+        {/* Layout Editorial 60/40:
+            Móvil: Galería -> Título/Precio/Calculadora/CTAs -> Características y medidas
+            Escritorio: Izquierda (7 cols) Galería + Características; Derecha (5 cols) Panel sticky */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-10 items-start">
+          {/* Galería unificada */}
+          <div className="js-detail-gallery min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1">
+            <Gallery images={product.images} productName={product.name} />
           </div>
 
-          {/* COLUMNA DERECHA (5 cols): Panel técnico y cotización sticky */}
+          {/* Panel técnico y cotización (en móvil aparece justo debajo de la galería; en escritorio sticky a la derecha) */}
           <aside
             aria-label="Resumen técnico y cotización"
-            className="js-detail-block min-w-0 lg:col-span-5 lg:sticky lg:top-24 border border-stone-300 bg-white p-5 sm:p-8 flex flex-col gap-6"
+            className="js-detail-block min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-24 border border-stone-300 bg-white p-5 sm:p-8 flex flex-col gap-6"
           >
             {/* Categoría, estado y SKU */}
             <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -534,6 +525,16 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
               </a>
             </div>
           </aside>
+
+          {/* Detalles del material (en móvil va debajo del precio y cotizador; en escritorio bajo la galería) */}
+          <div className="js-detail-block min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-2">
+            <SpecsTable
+              specs={product.specs}
+              features={product.features}
+              longDesc={product.longDesc}
+              activeVariant={activeVariant}
+            />
+          </div>
         </div>
 
         {/* Sección inferior: Otros diseños y complementos */}

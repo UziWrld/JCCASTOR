@@ -18,19 +18,30 @@ const QUICK_TERMS = [
 
 interface NavbarSearchProps {
   className?: string;
+  autoFocus?: boolean;
+  onSelectResult?: () => void;
 }
 
-export function NavbarSearch({ className }: NavbarSearchProps) {
+export function NavbarSearch({
+  className,
+  autoFocus = false,
+  onSelectResult,
+}: NavbarSearchProps) {
   const navigate = useNavigate();
   const inputId = useId();
   const panelId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(autoFocus);
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);
+
+  useEffect(() => {
+    if (!autoFocus) return;
+    inputRef.current?.focus();
+  }, [autoFocus]);
 
   // Atajo global Ctrl+K / Cmd+K enfoca directamente el buscador inline
   useEffect(() => {
@@ -86,6 +97,7 @@ export function NavbarSearch({ className }: NavbarSearchProps) {
     setQuery("");
     setDebouncedQuery("");
     inputRef.current?.blur();
+    onSelectResult?.();
     navigate(to);
   };
 
@@ -178,7 +190,7 @@ export function NavbarSearch({ className }: NavbarSearchProps) {
         <div
           id={panelId}
           data-lenis-prevent
-          className="absolute right-0 top-full z-50 mt-2 w-[min(94vw,30rem)] border border-stone-300 bg-white text-carbon-950 shadow-xl overflow-hidden overscroll-contain"
+          className="absolute right-0 top-full z-50 mt-2 w-full md:w-[min(94vw,30rem)] border border-stone-300 bg-white text-carbon-950 shadow-xl overflow-hidden overscroll-contain"
         >
           <div className="filter-scroll max-h-[65vh] overflow-y-auto overscroll-contain p-3.5 space-y-4">
             {shouldSearch ? (

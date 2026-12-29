@@ -198,7 +198,11 @@ export function Navbar() {
 
       {mobileSearchOpen && (
         <div className="md:hidden border-t border-graphite-700 bg-carbon-950 px-4 py-3">
-          <NavbarSearch className="w-full" />
+          <NavbarSearch
+            className="w-full"
+            autoFocus
+            onSelectResult={() => setMobileSearchOpen(false)}
+          />
         </div>
       )}
 

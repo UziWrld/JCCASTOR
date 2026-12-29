@@ -258,22 +258,23 @@ export function Catalog() {
         )}
 
         {/* Barra compacta única de filtros, búsqueda y orden */}
-        <div className="flex flex-col gap-3 border-y border-stone-300 bg-white/80 py-3 lg:flex-row lg:items-center lg:justify-between">
-          {/* Izquierda: Popovers de facetas en desktop + botón Drawer en móvil */}
-          <div className="flex flex-wrap items-center gap-2">
-            <DesktopFacetBar
-              facets={facets}
-              filters={filters}
-              onToggleFacet={toggleFacet}
-              onClearGroup={handleClearGroup}
-            />
+        <div className="flex flex-col gap-2.5 border-y border-stone-300 bg-white/80 py-3 lg:flex-row lg:items-center lg:justify-between">
+          {/* Desktop: Popovers de facetas */}
+          <DesktopFacetBar
+            facets={facets}
+            filters={filters}
+            onToggleFacet={toggleFacet}
+            onClearGroup={handleClearGroup}
+          />
 
+          {/* Móvil: Filtros + Ordenar lado a lado en 1 sola fila compacta */}
+          <div className="grid grid-cols-2 gap-2 lg:hidden">
             <Sheet
               open={mobileFiltersOpen}
               onOpenChange={setMobileFiltersOpen}
             >
               <SheetTrigger asChild>
-                <Button variant="outline" className="lg:hidden">
+                <Button variant="outline" className="w-full rounded-none bg-white">
                   <Filter className="h-4 w-4" aria-hidden="true" />
                   <span>
                     Filtros
@@ -301,13 +302,34 @@ export function Catalog() {
                 </div>
               </SheetContent>
             </Sheet>
+
+            <Select
+              value={filters.sort ?? "relevance"}
+              onValueChange={(v) =>
+                updateParams({ sort: v as ProductSort, page: undefined })
+              }
+            >
+              <SelectTrigger
+                aria-label="Ordenar productos"
+                className="w-full rounded-none bg-white"
+              >
+                <SelectValue placeholder="Ordenar por" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="relevance">Destacados</SelectItem>
+                <SelectItem value="name">Nombre (A–Z)</SelectItem>
+                <SelectItem value="price_asc">Menor precio</SelectItem>
+                <SelectItem value="price_desc">Mayor precio</SelectItem>
+                <SelectItem value="newest">Más recientes</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
-          {/* Derecha: Filtro rápido de esta vista + Orden */}
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          {/* Derecha: Filtro rápido de esta vista + Orden (desktop) */}
+          <div className="flex items-center gap-2">
             <form
               onSubmit={handleSearchSubmit}
-              className="relative flex-1 sm:w-64"
+              className="relative flex-1 lg:w-64"
               role="search"
             >
               <label htmlFor="catalog-search" className="sr-only">
@@ -339,7 +361,7 @@ export function Catalog() {
               )}
             </form>
 
-            <div className="w-full sm:w-48">
+            <div className="hidden lg:block w-48">
               <Select
                 value={filters.sort ?? "relevance"}
                 onValueChange={(v) =>

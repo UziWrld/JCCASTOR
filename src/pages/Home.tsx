@@ -192,34 +192,48 @@ export function Home() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
-          {categories.map((cat) => (
-            <Link
-              key={cat.id}
-              to={`/categoria/${cat.slug}`}
-              className="js-cat-card group overflow-hidden border border-stone-300 bg-white transition-colors hover:border-carbon-950"
-            >
-              <div className="aspect-[4/3] w-full overflow-hidden border-b border-stone-300 bg-graphite-900">
-                <img
-                  src={cat.imageUrl ?? "/images/cat-techos.jpg"}
-                  alt={cat.name}
-                  width={800}
-                  height={600}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-3.5 flex items-center justify-between gap-2">
-                <h3 className="font-display text-base sm:text-lg font-bold text-carbon-950 group-hover:text-brand-ink leading-tight">
-                  {cat.name}
-                </h3>
-                <ArrowRight
-                  className="h-4 w-4 shrink-0 text-stone-500 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-brand-ink"
-                  aria-hidden="true"
-                />
-              </div>
-            </Link>
-          ))}
+          {categories.map((cat, idx) => {
+            const isOddLastOnMobile =
+              categories.length % 2 === 1 && idx === categories.length - 1;
+            return (
+              <Link
+                key={cat.id}
+                to={`/categoria/${cat.slug}`}
+                className={
+                  isOddLastOnMobile
+                    ? "js-cat-card group overflow-hidden border border-stone-300 bg-white transition-colors hover:border-carbon-950 col-span-2 md:col-span-1"
+                    : "js-cat-card group overflow-hidden border border-stone-300 bg-white transition-colors hover:border-carbon-950"
+                }
+              >
+                <div
+                  className={
+                    isOddLastOnMobile
+                      ? "aspect-[16/7] md:aspect-[4/3] w-full overflow-hidden border-b border-stone-300 bg-graphite-900"
+                      : "aspect-[4/3] w-full overflow-hidden border-b border-stone-300 bg-graphite-900"
+                  }
+                >
+                  <img
+                    src={cat.imageUrl ?? "/images/cat-techos.jpg"}
+                    alt={cat.name}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-3.5 flex items-center justify-between gap-2">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-carbon-950 group-hover:text-brand-ink leading-tight">
+                    {cat.name}
+                  </h3>
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 text-stone-500 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-brand-ink"
+                    aria-hidden="true"
+                  />
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
