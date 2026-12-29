@@ -90,9 +90,12 @@
   }
 
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     scroll-padding-bottom: 5.5rem;
+  }
+
+  html:not(.lenis) {
+    scroll-behavior: smooth;
   }
 
   @media (min-width: 48rem) {

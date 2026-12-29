@@ -177,9 +177,10 @@ export function NavbarSearch({ className }: NavbarSearchProps) {
       {open && (
         <div
           id={panelId}
-          className="absolute right-0 top-full z-50 mt-2 w-[min(94vw,30rem)] border border-stone-300 bg-white text-carbon-950 shadow-xl overflow-hidden"
+          data-lenis-prevent
+          className="absolute right-0 top-full z-50 mt-2 w-[min(94vw,30rem)] border border-stone-300 bg-white text-carbon-950 shadow-xl overflow-hidden overscroll-contain"
         >
-          <div className="max-h-[65vh] overflow-y-auto p-3.5 space-y-4">
+          <div className="filter-scroll max-h-[65vh] overflow-y-auto overscroll-contain p-3.5 space-y-4">
             {shouldSearch ? (
               results.length > 0 ? (
                 <div className="space-y-1.5">

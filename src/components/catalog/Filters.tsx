@@ -106,8 +106,9 @@ function FacetListBody({
 
       {visibleItems.length > 0 ? (
         <ul
+          data-lenis-prevent
           className={cn(
-            "filter-scroll overflow-y-auto pr-1 divide-y divide-stone-100",
+            "filter-scroll overscroll-contain overflow-y-auto pr-1 divide-y divide-stone-100",
             maxHeightClass,
           )}
         >
@@ -235,7 +236,8 @@ function FacetDropdown({
       {isOpen && (
         <div
           id={panelId}
-          className="absolute left-0 top-full z-40 mt-2 w-72 sm:w-80 border border-stone-300 bg-white p-3.5 shadow-xl"
+          data-lenis-prevent
+          className="absolute left-0 top-full z-40 mt-2 w-72 sm:w-80 border border-stone-300 bg-white p-3.5 shadow-xl overscroll-contain"
         >
           <div className="mb-2.5 flex items-center justify-between">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-brand">
