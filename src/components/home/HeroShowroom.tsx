@@ -3,6 +3,8 @@ import { Link } from "react-router";
 import {
   ArrowDownRight,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Layers,
   Lock,
   LockOpen,
@@ -104,11 +106,16 @@ export function HeroShowroom({
   const heroRef = useRef<HTMLElement>(null);
   const percentRef = useRef<HTMLSpanElement>(null);
   const linesRef = useRef<HTMLSpanElement>(null);
+  const stylesStripRef = useRef<HTMLDivElement>(null);
   const [activeZone, setActiveZone] = useState<ShowroomZoneId>("all");
   const [presetId, setPresetId] = useState<ShowroomPresetId>("nogal");
   const [ledKelvin, setLedKelvin] = useState<LedKelvin>("3000K");
   const [canRender3D] = useState(() => hasWebGLSupport());
   const [is3DLocked, setIs3DLocked] = useState(false);
+  const [stylesScrollState, setStylesScrollState] = useState({
+    left: false,
+    right: true,
+  });
   const [reduceMotion, setReduceMotion] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -121,6 +128,56 @@ export function HeroShowroom({
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
+
+  // Permite desplazar la tira de estilos en escritorio con rueda del ratón y actualiza las flechas ‹ ›
+  useEffect(() => {
+    const el = stylesStripRef.current;
+    if (!el) return;
+
+    const syncScrollState = () => {
+      const maxLeft = el.scrollWidth - el.clientWidth;
+      setStylesScrollState({
+        left: el.scrollLeft > 4,
+        right: maxLeft > 4 && el.scrollLeft < maxLeft - 4,
+      });
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const maxLeft = el.scrollWidth - el.clientWidth;
+      if (maxLeft <= 2) return;
+      const atStart = el.scrollLeft <= 0 && e.deltaY < 0;
+      const atEnd = el.scrollLeft >= maxLeft - 1 && e.deltaY > 0;
+      if (atStart || atEnd) return;
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+      syncScrollState();
+    };
+
+    syncScrollState();
+    el.addEventListener("scroll", syncScrollState, { passive: true });
+    el.addEventListener("wheel", onWheel, { passive: false });
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(syncScrollState)
+        : null;
+    ro?.observe(el);
+
+    return () => {
+      el.removeEventListener("scroll", syncScrollState);
+      el.removeEventListener("wheel", onWheel);
+      ro?.disconnect();
+    };
+  }, []);
+
+  const scrollStylesBy = (direction: -1 | 1) => {
+    const el = stylesStripRef.current;
+    if (!el) return;
+    el.scrollBy({
+      left: direction * 220,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
 
   useGSAP(
     () => {
@@ -433,11 +490,33 @@ export function HeroShowroom({
 
             {/* Panel de controles ordenado debajo del 3D */}
             <div className="border-t border-graphite-700 bg-carbon-950/95 p-3.5 sm:p-4 space-y-3">
-              {/* Fila 1: Etiqueta de estilos + temperatura LED */}
+              {/* Fila 1: Etiqueta de estilos + flechas escritorio + temperatura LED */}
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-stone-400">
-                  Estilos ({PRESET_LIST.length})
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-stone-400">
+                    Estilos ({PRESET_LIST.length})
+                  </span>
+                  <div className="inline-flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => scrollStylesBy(-1)}
+                      disabled={!stylesScrollState.left}
+                      aria-label="Ver estilos anteriores"
+                      className="inline-flex h-11 w-11 items-center justify-center border border-graphite-700 bg-graphite-900 text-paper-50 transition-colors hover:border-brand-500 hover:text-brand-500 disabled:opacity-35 disabled:hover:border-graphite-700 disabled:hover:text-paper-50 cursor-pointer disabled:cursor-default"
+                    >
+                      <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollStylesBy(1)}
+                      disabled={!stylesScrollState.right}
+                      aria-label="Ver más estilos"
+                      className="inline-flex h-11 w-11 items-center justify-center border border-graphite-700 bg-graphite-900 text-paper-50 transition-colors hover:border-brand-500 hover:text-brand-500 disabled:opacity-35 disabled:hover:border-graphite-700 disabled:hover:text-paper-50 cursor-pointer disabled:cursor-default"
+                    >
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
 
                 <button
                   type="button"
@@ -462,10 +541,12 @@ export function HeroShowroom({
                 </button>
               </div>
 
-              {/* Fila 2: Carrusel compacto de estilos con muestras de color */}
+              {/* Fila 2: Carrusel compacto de estilos con muestras de color (desplazable con rueda, flechas o toque) */}
               <div className="relative">
                 <div
-                  className="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-0.5 pr-7"
+                  ref={stylesStripRef}
+                  data-lenis-prevent
+                  className="flex flex-nowrap overflow-x-auto no-scrollbar overscroll-x-contain gap-2 pb-0.5 pr-7"
                   role="group"
                   aria-label="Combinación de acabados del showroom 3D"
                 >
