@@ -196,9 +196,9 @@ export function Home() {
             <Link
               key={cat.id}
               to={`/categoria/${cat.slug}`}
-              className="js-cat-card group overflow-hidden rounded-lg border border-stone-300 bg-white shadow-card transition-colors hover:border-brand-500"
+              className="js-cat-card group overflow-hidden border border-stone-300 bg-white transition-colors hover:border-carbon-950"
             >
-              <div className="aspect-[4/3] w-full overflow-hidden bg-graphite-900">
+              <div className="aspect-[4/3] w-full overflow-hidden border-b border-stone-300 bg-graphite-900">
                 <img
                   src={cat.imageUrl ?? "/images/cat-techos.jpg"}
                   alt={cat.name}
@@ -209,12 +209,12 @@ export function Home() {
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
-              <div className="p-3 flex items-center justify-between gap-2">
-                <h3 className="font-display text-lg font-bold text-carbon-950 group-hover:text-brand-ink leading-tight">
+              <div className="p-3.5 flex items-center justify-between gap-2">
+                <h3 className="font-display text-base sm:text-lg font-bold text-carbon-950 group-hover:text-brand-ink leading-tight">
                   {cat.name}
                 </h3>
                 <ArrowRight
-                  className="h-4 w-4 shrink-0 text-stone-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-brand-ink"
+                  className="h-4 w-4 shrink-0 text-stone-500 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-brand-ink"
                   aria-hidden="true"
                 />
               </div>
@@ -231,8 +231,8 @@ export function Home() {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-brand">
-                Referencias más cotizadas
+              <p className="font-mono text-xs font-bold uppercase tracking-widest text-slate-brand">
+                Los favoritos para remodelar
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-carbon-950">
                 Productos destacados
@@ -278,16 +278,16 @@ export function Home() {
             {
               icon: Building2,
               title: "Obras y proyectos",
-              text: "Arma listas completas con código SKU y cantidades; confirmamos disponibilidad y despacho por WhatsApp.",
+              text: "Arma listas completas con medidas y cantidades; confirmamos disponibilidad real y despacho directo por WhatsApp.",
             },
           ].map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="js-value-card rounded-lg border border-stone-300 bg-white p-6 space-y-3 shadow-card"
+                className="js-value-card border border-stone-300 bg-white p-6 space-y-3"
               >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-carbon-950 text-brand-500">
+                <div className="inline-flex h-11 w-11 items-center justify-center bg-carbon-950 text-brand-500">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-carbon-950">
@@ -344,7 +344,7 @@ export function Home() {
             </ul>
           </div>
 
-          <div className="js-visit-panel rounded-lg border border-white/20 bg-carbon-950 p-6 space-y-4">
+          <div className="js-visit-panel border border-white/20 bg-carbon-950 p-6 sm:p-7 space-y-4">
             <h3 className="font-display text-2xl font-bold text-paper-50">
               ¿Ya tienes las medidas de tu obra?
             </h3>

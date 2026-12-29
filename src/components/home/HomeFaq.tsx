@@ -12,7 +12,7 @@ export function HomeFaq() {
     },
     {
       q: "¿Cómo funciona la cotización por WhatsApp? ¿Debo pagar en la página?",
-      a: `No manejamos pagos en línea ni pedimos tarjetas. Solo eliges tus referencias, usas la calculadora de m² si la necesitas, agregas los productos a tu lista y envías el resumen con folio y códigos SKU directo a nuestro WhatsApp oficial (${settings.whatsappDisplay}) para confirmar disponibilidad, cantidades y despacho.`,
+      a: `No manejamos pagos en línea ni pedimos tarjetas. Solo eliges tus acabados, usas la calculadora de m² si la necesitas, agregas los productos a tu lista y envías el resumen con folio y cantidades directo a nuestro WhatsApp oficial (${settings.whatsappDisplay}) para confirmar disponibilidad y despacho.`,
     },
     {
       q: "¿Qué porcentaje de desperdicio debo elegir en la calculadora?",
@@ -20,7 +20,7 @@ export function HomeFaq() {
     },
     {
       q: "¿Los techos PVC, láminas UV y pisos SPC resisten humedad?",
-      a: "Sí. Los cielorrasos en PVC, las láminas marmolizadas UV, los zócalos PVC y los pisos SPC son 100% resistentes a la humedad, lavables y libres de comején. Para fachadas, balcones o zonas expuestas a sol y lluvia directa contamos con la referencia WPC Exterior (P15).",
+      a: "Sí. Los cielorrasos en PVC, las láminas marmolizadas UV, los zócalos PVC y los pisos SPC son 100% resistentes a la humedad, lavables y libres de comején. Para fachadas, balcones o zonas expuestas a sol y lluvia directa contamos con nuestra línea WPC Exterior.",
     },
     {
       q: "¿Dónde está ubicado el punto de venta y en qué horario atienden?",
@@ -49,7 +49,7 @@ export function HomeFaq() {
           </p>
         </div>
 
-        <div className="lg:col-span-8 border border-stone-300 bg-white divide-y divide-stone-300">
+        <div className="filter-accordion lg:col-span-8 border border-stone-300 bg-white divide-y divide-stone-300">
           {items.map((item, idx) => (
             <details
               key={item.q}

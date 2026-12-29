@@ -7,13 +7,14 @@ import { buildQuickContactUrl } from "@/lib/quote/whatsapp";
 
 export function MobileBar() {
   const isProductDetail = useMatch("/producto/:slug");
+  const isQuotePage = useMatch("/cotizar");
   const { data: settings = DEFAULT_SITE_SETTINGS } = useSiteSettings();
   const lineCount = useQuoteStore((s) => s.lines.length);
   const setOpen = useQuoteStore((s) => s.setOpen);
   const waUrl = buildQuickContactUrl(settings.whatsappNumber);
 
-  // En detalle de producto se muestra la barra contextual con subtotal y CTA directo
-  if (isProductDetail) return null;
+  // En detalle de producto y en la página dedicada de cotización evitamos barras duplicadas
+  if (isProductDetail || isQuotePage) return null;
 
   return (
     <div

@@ -35,7 +35,7 @@ export function QuoteSummary({
             : "Total referencial"}
         </span>
         <div className="text-right">
-          <span className="font-display text-2xl font-bold text-carbon-950 tabular-nums block leading-tight">
+          <span className="font-mono text-2xl font-bold text-carbon-950 tabular-nums block leading-tight">
             {!hasUnpriced && estimatedTotal != null
               ? formatCOP(estimatedTotal)
               : pricedSubtotal != null

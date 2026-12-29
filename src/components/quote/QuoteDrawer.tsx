@@ -267,21 +267,37 @@ export function QuoteFlowContent({
 
   if (lines.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
-        <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-stone-100 text-slate-brand">
+      <div className="flex flex-col items-center justify-center gap-5 p-8 text-center">
+        <div className="inline-flex h-16 w-16 items-center justify-center border border-stone-300 bg-paper-50 text-slate-brand">
           <ShoppingBag className="h-8 w-8" aria-hidden="true" />
         </div>
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <h3 className="font-display text-2xl font-bold text-carbon-950">
             Tu lista de cotización está vacía
           </h3>
           <p className="text-sm text-stone-600 max-w-xs mx-auto">
-            Agrega techos, paredes WPC, pisos SPC, iluminación o perfiles para enviarnos tu cotización por WhatsApp.
+            Agrega techos, paredes WPC, láminas UV, pisos SPC o iluminación para enviarnos tu cotización por WhatsApp.
           </p>
         </div>
-        <Button asChild onClick={onNavigate}>
+        <Button asChild size="lg" onClick={onNavigate}>
           <Link to="/catalogo">Explorar catálogo</Link>
         </Button>
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+          {[
+            { label: "Techos PVC", to: "/categoria/techos-pvc" },
+            { label: "Pisos SPC", to: "/categoria/pisos" },
+            { label: "Paredes UV / WPC", to: "/categoria/paredes" },
+          ].map((quick) => (
+            <Link
+              key={quick.to}
+              to={quick.to}
+              onClick={onNavigate}
+              className="inline-flex min-h-11 items-center border border-stone-300 bg-white px-3 text-xs font-semibold text-carbon-950 transition-colors hover:border-carbon-950 hover:bg-paper-50"
+            >
+              {quick.label}
+            </Link>
+          ))}
+        </div>
       </div>
     );
   }
@@ -290,7 +306,7 @@ export function QuoteFlowContent({
     <div className="flex flex-1 flex-col min-h-0">
       <div
         data-lenis-prevent
-        className="flex-1 overflow-y-auto px-5 py-4 space-y-6"
+        className="filter-scroll overscroll-contain flex-1 overflow-y-auto px-5 py-4 space-y-6"
       >
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <span className="text-xs font-mono uppercase tracking-wide text-stone-600">

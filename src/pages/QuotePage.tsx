@@ -22,7 +22,7 @@ export function QuotePage() {
           </p>
         </div>
 
-        <div className="rounded-lg border border-stone-300 bg-paper-50 overflow-hidden shadow-card">
+        <div className="border border-stone-300 bg-paper-50 overflow-hidden">
           <QuoteFlowContent />
         </div>
       </div>

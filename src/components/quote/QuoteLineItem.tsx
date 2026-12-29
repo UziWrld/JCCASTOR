@@ -30,11 +30,11 @@ export function QuoteLineItem({
     line.unitPrice != null ? line.unitPrice * line.qty : null;
 
   return (
-    <li className="rounded-lg border border-stone-300 bg-white p-3 space-y-3">
+    <li className="border border-stone-300 bg-white p-3.5 space-y-3">
       <div className="flex gap-3">
         <Link
           to={`/producto/${line.productSlug}`}
-          className="h-16 w-20 shrink-0 overflow-hidden rounded-md border border-stone-200 bg-stone-100"
+          className="h-16 w-20 shrink-0 overflow-hidden border border-stone-300 bg-stone-100"
         >
           <img
             src={line.imageUrl ?? "/images/prod-techo-blanco.jpg"}
@@ -65,7 +65,7 @@ export function QuoteLineItem({
           <p className="text-xs text-stone-600 mt-0.5 truncate">
             {line.variantLabel}
           </p>
-          <p className="text-[11px] font-mono text-stone-500">SKU: {line.sku}</p>
+          <p className="text-[11px] font-mono text-stone-500">Ref. {line.sku}</p>
         </div>
       </div>
 

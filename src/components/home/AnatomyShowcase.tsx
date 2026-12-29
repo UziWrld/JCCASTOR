@@ -30,7 +30,7 @@ const STEPS: LayerStep[] = [
     shortLabel: "Techo PVC",
     tag: "Cubierta interior",
     title: "Lámina PVC + Perfilería 5,95 m",
-    metric: "Lámina LA · Omega / Vigueta / Ángulo 2,44 m",
+    metric: "Láminas PVC 5,95 m · Estructura galvanizada 2,44 m",
     description:
       "Láminas machihembradas de doble pared alveolar sobre estructura metálica galvanizada. Aíslan el calor, eliminan manchas de humedad y no requieren pintura.",
     bullets: [
@@ -93,9 +93,9 @@ const STEPS: LayerStep[] = [
     ],
     href: "/categoria/pisos",
     cta: "Ver pisos SPC",
-    imageUrl: "/images/prod-piso-spc.jpg",
+    imageUrl: "/images/referencias/pisos/sp-01-instalado.jpg",
     imageAlt:
-      "Detalle en primer plano de tablas de piso SPC clic con núcleo mineral rígido y manta acústica EVA",
+      "Sala moderna con Piso SPC clic en tono roble miel dorado instalado sin juntas húmedas",
   },
 ];
 

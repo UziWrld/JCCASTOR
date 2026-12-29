@@ -48,7 +48,7 @@ const ZONES: ZoneSpec[] = [
   {
     id: "techos",
     label: "Techos PVC",
-    spec: "Lámina LA + Cornisa, Unión y Perfil F 5,95 m",
+    spec: "Láminas PVC 5,95 m + Cornisa, Unión y Perfil F",
     href: "/categoria/techos-pvc",
   },
   {
