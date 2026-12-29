@@ -19,9 +19,6 @@ export function ProductCard({
   const price = product.priceFromRetail;
   const coverUrl = product.coverImageUrl ?? "/images/prod-techo-blanco.jpg";
   const secondaryUrl = product.secondaryImageUrl ?? null;
-  const isSecondarySample = Boolean(
-    secondaryUrl && secondaryUrl.includes("/images/catalogo/"),
-  );
   const specSummary =
     product.specs["Formato"] ??
     product.specs["Largo referencial"] ??
@@ -69,10 +66,7 @@ export function ProductCard({
             height={600}
             loading="lazy"
             decoding="async"
-            className={cn(
-              "pointer-events-none absolute inset-0 h-full w-full bg-stone-100 opacity-0 transition-opacity duration-300 group-hover:opacity-100",
-              isSecondarySample ? "object-contain p-2" : "object-cover",
-            )}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-0 scale-[1.03] transition-[opacity,transform] duration-300 group-hover:opacity-100 group-hover:scale-100"
           />
         )}
 
@@ -80,15 +74,6 @@ export function ProductCard({
           <Badge className="absolute left-2.5 top-2.5 rounded-none">
             Destacado
           </Badge>
-        )}
-
-        {secondaryUrl && (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-2 right-2 border border-stone-300 bg-white/95 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-carbon-950 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-          >
-            {isSecondarySample ? "02 · Muestra" : "Vista 02"}
-          </span>
         )}
       </Link>
 

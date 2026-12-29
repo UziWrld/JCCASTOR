@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Link, NavLink } from "react-router";
 import { Menu, ClipboardList, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CatalogSearchModal } from "@/components/catalog/CatalogSearchModal";
+import { NavbarSearch } from "@/components/catalog/NavbarSearch";
 import { StoreStatusBadge } from "@/components/layout/StoreStatusBadge";
 import { useQuoteStore } from "@/features/quote/useQuoteStore";
 import { gsap, GSAP_MEDIA, useGSAP, type GsapConditions } from "@/lib/gsap";
@@ -19,7 +19,7 @@ export function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
   const prevCountRef = useRef<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const lineCount = useQuoteStore((s) => s.lines.length);
   const setQuoteOpen = useQuoteStore((s) => s.setOpen);
 
@@ -147,17 +147,23 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          <NavbarSearch className="hidden md:block w-52 lg:w-64 xl:w-72" />
+
           <button
             type="button"
-            onClick={() => setSearchOpen(true)}
-            aria-label="Buscar producto o código SKU (Ctrl+K)"
-            className="inline-flex h-11 items-center gap-2 border border-graphite-700 bg-graphite-900 px-3 text-xs text-stone-300 transition-colors hover:border-stone-500 hover:text-white cursor-pointer"
+            onClick={() => {
+              setMobileSearchOpen((v) => !v);
+              setMenuOpen(false);
+            }}
+            aria-expanded={mobileSearchOpen}
+            aria-label="Buscar producto o código SKU"
+            className="md:hidden inline-flex h-11 w-11 items-center justify-center border border-graphite-700 bg-graphite-900 text-ochre-300 hover:border-stone-500 cursor-pointer"
           >
-            <Search className="h-4 w-4 shrink-0 text-ochre-300" aria-hidden="true" />
-            <span className="hidden lg:inline">Buscar SKU o diseño…</span>
-            <kbd className="hidden xl:inline-flex items-center border border-graphite-700 bg-carbon-950 px-1.5 py-0.5 font-mono text-[10px] text-stone-400">
-              Ctrl K
-            </kbd>
+            {mobileSearchOpen ? (
+              <X className="h-5 w-5 text-paper-50" />
+            ) : (
+              <Search className="h-5 w-5" />
+            )}
           </button>
 
           <StoreStatusBadge dark className="hidden xl:inline-flex" />
@@ -189,6 +195,12 @@ export function Navbar() {
           </button>
         </div>
       </div>
+
+      {mobileSearchOpen && (
+        <div className="md:hidden border-t border-graphite-700 bg-carbon-950 px-4 py-3">
+          <NavbarSearch className="w-full" />
+        </div>
+      )}
 
       {menuOpen && (
         <nav
@@ -236,8 +248,6 @@ export function Navbar() {
           style={{ willChange: "transform" }}
         />
       </div>
-
-      <CatalogSearchModal open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   );
 }
