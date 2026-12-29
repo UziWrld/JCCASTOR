@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import {
   ArrowRight,
-  ChevronRight,
   ClipboardList,
   MessageCircle,
   Minus,
@@ -10,10 +9,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Gallery } from "@/components/catalog/Gallery";
-import { DesignPicker } from "@/components/catalog/DesignPicker";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { SpecsTable } from "@/components/catalog/SpecsTable";
 import { VariantPicker } from "@/components/catalog/VariantPicker";
@@ -28,19 +25,66 @@ import {
   useSiteSettings,
 } from "@/features/catalog/queries";
 import { useQuoteStore } from "@/features/quote/useQuoteStore";
-import { splitProductImages } from "@/lib/catalog/designs";
-import { formatCOP, UNIT_LABELS } from "@/lib/format";
+import { formatCOP, STOCK_STATUS_LABELS, UNIT_LABELS } from "@/lib/format";
 import { gsap, GSAP_MEDIA, useGSAP } from "@/lib/gsap";
 import { buildProductInquiryUrl } from "@/lib/quote/whatsapp";
 import { buildProductJsonLd } from "@/server/seo/jsonld";
+import type { ProductWithVariants, Variant } from "@/types/domain";
+import { cn } from "@/lib/utils";
 
 const COMPLEMENTARY_CATEGORY: Record<string, string> = {
   "techos-pvc": "techos-pvc",
-  paredes: "accesorios-perfiles",
+  paredes: "paredes",
   pisos: "pisos",
   iluminacion: "techos-pvc",
   "accesorios-perfiles": "paredes",
 };
+
+function buildQuickMetrics(
+  product: ProductWithVariants,
+  variant: Variant | null,
+): Array<{ label: string; value: string }> {
+  const metrics: Array<{ label: string; value: string }> = [];
+
+  const formato =
+    product.specs["Formato"] ??
+    product.specs["Presentación"] ??
+    product.specs["Largo referencial"] ??
+    product.specs["Largo"] ??
+    variant?.format;
+  if (formato) metrics.push({ label: "Formato", value: formato });
+
+  if (variant?.thicknessMm != null) {
+    metrics.push({ label: "Espesor", value: `${variant.thicknessMm} mm` });
+  } else if (product.specs["Material"]) {
+    metrics.push({ label: "Material", value: product.specs["Material"] });
+  }
+
+  if (variant?.coverageM2PerUnit != null) {
+    metrics.push({
+      label: "Rendimiento",
+      value: `${variant.coverageM2PerUnit} m² / ${UNIT_LABELS[variant.saleUnit]}`,
+    });
+  } else if (product.specs["Potencias"]) {
+    metrics.push({ label: "Potencias", value: product.specs["Potencias"] });
+  } else if (product.specs["Aplicación"]) {
+    metrics.push({ label: "Aplicación", value: product.specs["Aplicación"] });
+  }
+
+  const extra =
+    product.specs["Referencia catálogo"]
+      ? { label: "Referencia", value: `Ref. ${product.specs["Referencia catálogo"]}` }
+      : product.specs["Sistema"]
+        ? { label: "Sistema", value: product.specs["Sistema"] }
+        : product.specs["Uso"]
+          ? { label: "Uso", value: product.specs["Uso"] }
+          : variant?.finish
+            ? { label: "Acabado", value: variant.finish }
+            : null;
+  if (extra) metrics.push(extra);
+
+  return metrics.slice(0, 4);
+}
 
 export function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -58,10 +102,6 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(
     null,
   );
-  const [selectedDesignId, setSelectedDesignId] = useState<string | null>(null);
-  const [galleryViewMode, setGalleryViewMode] = useState<
-    "catalog" | "installed" | undefined
-  >(undefined);
   const [qty, setQty] = useState(1);
   const [qtyDraft, setQtyDraft] = useState<string | null>(null);
   const [calcMeta, setCalcMeta] = useState<{
@@ -86,18 +126,18 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
 
       const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
       tl.from(".js-detail-gallery", {
-        x: -18,
+        y: 14,
         autoAlpha: 0,
-        duration: 0.48,
+        duration: 0.42,
       }).from(
         ".js-detail-block",
         {
-          y: 16,
+          y: 14,
           autoAlpha: 0,
           stagger: 0.06,
-          duration: 0.42,
+          duration: 0.38,
         },
-        0.1,
+        0.08,
       );
     },
     { scope: detailRef, dependencies: [product?.id], revertOnUpdate: true },
@@ -105,12 +145,12 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
 
   if (isLoading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 grid gap-8 md:grid-cols-2">
-        <Skeleton className="aspect-[4/3] w-full rounded-lg" />
-        <div className="space-y-4">
-          <Skeleton className="h-10 w-3/4" />
+      <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12">
+        <Skeleton className="aspect-[4/3] w-full lg:col-span-7" />
+        <div className="space-y-4 lg:col-span-5">
+          <Skeleton className="h-10 w-4/5" />
           <Skeleton className="h-6 w-1/2" />
-          <Skeleton className="h-24 w-full" />
+          <Skeleton className="h-28 w-full" />
           <Skeleton className="h-12 w-full" />
         </div>
       </div>
@@ -140,38 +180,41 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
     product.variants[0] ??
     null;
 
-  const { catalogDesigns } = splitProductImages(product.images);
-  const activeDesign =
-    (selectedDesignId
-      ? catalogDesigns.find((d) => d.id === selectedDesignId)
-      : undefined) ??
-    catalogDesigns[0] ??
-    null;
-
   const unitPrice = activeVariant?.priceRetail ?? null;
   const subtotal = unitPrice != null ? unitPrice * qty : null;
+  const quickMetrics = buildQuickMetrics(product, activeVariant);
 
   const variantLabel = activeVariant
-    ? [
-        activeVariant.finish,
-        activeDesign
-          ? `${activeDesign.label} (${activeDesign.name})`
-          : activeVariant.color,
-        activeVariant.format,
-      ]
+    ? [activeVariant.finish, activeVariant.color, activeVariant.format]
         .filter(Boolean)
         .join(" · ") || activeVariant.sku
     : "";
 
   const inquiryUrl = buildProductInquiryUrl(
     settings.whatsappNumber,
-    activeDesign ? `${product.name} — ${activeDesign.label} (${activeDesign.name})` : product.name,
+    product.name,
     activeVariant?.sku,
   );
 
   const complementaryItems = (complementaryQuery.data?.items ?? [])
     .filter((item) => item.id !== product.id)
     .slice(0, 4);
+
+  const stockDotClass =
+    activeVariant?.stockStatus === "out_of_stock"
+      ? "bg-danger"
+      : activeVariant?.stockStatus === "low" ||
+          activeVariant?.stockStatus === "on_request"
+        ? "bg-warning-ink"
+        : "bg-success-ink";
+
+  const stockTextClass =
+    activeVariant?.stockStatus === "out_of_stock"
+      ? "text-danger"
+      : activeVariant?.stockStatus === "low" ||
+          activeVariant?.stockStatus === "on_request"
+        ? "text-warning-ink"
+        : "text-success-ink";
 
   const handleAddToQuote = () => {
     if (!activeVariant) return;
@@ -191,7 +234,7 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
       priceWholesale: activeVariant.priceWholesale,
       wholesaleMinQty: activeVariant.wholesaleMinQty,
       coverageM2PerUnit: activeVariant.coverageM2PerUnit,
-      imageUrl: activeDesign?.url ?? product.coverImageUrl,
+      imageUrl: product.coverImageUrl,
     });
     toast.success("Agregado a tu cotización");
     setQuoteOpen(true);
@@ -212,286 +255,315 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
       />
       <JsonLd data={buildProductJsonLd(env.VITE_SITE_URL, product)} />
 
-      <div className="mx-auto max-w-7xl px-4 pt-6 pb-28 sm:px-6 md:py-8 lg:px-8 space-y-10 overflow-x-hidden">
+      <div className="mx-auto max-w-[1360px] px-4 pt-6 pb-28 sm:px-6 md:py-8 lg:px-8 overflow-x-hidden">
         {/* Breadcrumbs */}
         <nav
-          aria-label="Migas de pan"
-          className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-stone-600"
+          aria-label="Ruta de navegación"
+          className="mb-6 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-stone-600"
         >
-          <Link to="/" className="hover:text-brand-ink">
+          <Link to="/" className="hover:text-carbon-950 transition-colors">
             Inicio
           </Link>
-          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          <span className="text-stone-400" aria-hidden="true">
+            /
+          </span>
           <Link
             to={`/categoria/${product.category.slug}`}
-            className="hover:text-brand-ink"
+            className="hover:text-carbon-950 transition-colors"
           >
             {product.category.name}
           </Link>
-          <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          <span className="text-carbon-950 font-medium">{product.name}</span>
+          <span className="text-stone-400" aria-hidden="true">
+            /
+          </span>
+          <span className="font-medium text-carbon-950">{product.name}</span>
         </nav>
 
-        {/* Principal */}
-        <div className="grid gap-8 lg:grid-cols-12 items-start">
-          <div className="js-detail-gallery min-w-0 lg:col-span-6 lg:sticky lg:top-20">
-            <Gallery
-              images={product.images}
-              productName={product.name}
-              selectedDesign={activeDesign}
-              viewMode={galleryViewMode}
-              onViewModeChange={setGalleryViewMode}
-            />
+        {/* Layout Editorial 60/40 (Opción A Stitch) */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-start">
+          {/* COLUMNA IZQUIERDA (7 cols): Galería unificada + Ficha técnica */}
+          <div className="min-w-0 lg:col-span-7 flex flex-col gap-8 lg:gap-10">
+            <div className="js-detail-gallery">
+              <Gallery images={product.images} productName={product.name} />
+            </div>
+
+            <div className="js-detail-block">
+              <SpecsTable
+                specs={product.specs}
+                features={product.features}
+                longDesc={product.longDesc}
+                activeVariant={activeVariant}
+              />
+            </div>
           </div>
 
-          <div className="min-w-0 lg:col-span-6 space-y-6">
-            <div className="js-detail-block space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="secondary">{product.category.name}</Badge>
-                {product.isFeatured && (
-                  <Badge variant="default">Destacado</Badge>
+          {/* COLUMNA DERECHA (5 cols): Panel técnico y cotización sticky */}
+          <aside
+            aria-label="Resumen técnico y cotización"
+            className="js-detail-block min-w-0 lg:col-span-5 lg:sticky lg:top-24 border border-stone-300 bg-white p-5 sm:p-8 flex flex-col gap-6"
+          >
+            {/* Categoría, estado y SKU */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-medium">
+                <span className="text-carbon-950">{product.category.name}</span>
+                {activeVariant && (
+                  <>
+                    <span className="text-stone-300" aria-hidden="true">
+                      ·
+                    </span>
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1.5 font-semibold",
+                        stockTextClass,
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "inline-block h-2 w-2 rounded-full",
+                          stockDotClass,
+                        )}
+                        aria-hidden="true"
+                      />
+                      {STOCK_STATUS_LABELS[activeVariant.stockStatus]}
+                    </span>
+                  </>
                 )}
               </div>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold text-carbon-950 leading-tight">
+
+              {activeVariant && (
+                <span className="border border-stone-300 bg-paper-50 px-2.5 py-1 font-mono text-xs text-slate-brand">
+                  SKU: {activeVariant.sku}
+                </span>
+              )}
+            </div>
+
+            {/* Título y descripción breve */}
+            <div className="border-b border-stone-300 pb-6 space-y-2.5">
+              <h1 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-carbon-950">
                 {product.name}
               </h1>
               {product.shortDesc && (
-                <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+                <p className="text-sm text-stone-600 leading-relaxed">
                   {product.shortDesc}
                 </p>
               )}
             </div>
 
             {/* Precio estándar referencial */}
-            <div className="js-detail-block rounded-xl border border-stone-300 bg-white p-4 sm:p-5 space-y-2.5 shadow-card">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wide text-stone-500 block">
-                  Precio referencial
-                </span>
-                <div className="font-display text-3xl font-bold text-carbon-950 tabular-nums">
-                  {unitPrice != null ? (
-                    <>
-                      {formatCOP(unitPrice)}{" "}
-                      <span className="font-sans text-sm font-normal text-stone-600">
-                        /{" "}
-                        {activeVariant
-                          ? UNIT_LABELS[activeVariant.saleUnit]
-                          : "und"}
-                      </span>
-                    </>
-                  ) : (
-                    <span className="text-brand-ink">Precio a consultar</span>
-                  )}
-                </div>
+            <div className="border-b border-stone-300 pb-6">
+              <div className="flex items-baseline gap-2 flex-wrap">
+                {unitPrice != null ? (
+                  <>
+                    <span className="font-mono text-3xl sm:text-4xl font-bold text-carbon-950 tabular-nums">
+                      {formatCOP(unitPrice)}
+                    </span>
+                    <span className="font-mono text-sm text-stone-600">
+                      /{" "}
+                      {activeVariant
+                        ? UNIT_LABELS[activeVariant.saleUnit]
+                        : "und"}
+                    </span>
+                  </>
+                ) : (
+                  <span className="font-display text-2xl font-bold text-brand-ink">
+                    Precio a consultar
+                  </span>
+                )}
               </div>
-
-              <p className="text-xs text-stone-600">
+              <p className="mt-1.5 text-xs text-stone-600">
                 {settings.quoteDisclaimer}
               </p>
             </div>
 
-            {/* Selector visual de diseños (solo cuando un producto agrupa múltiples referencias) */}
-            {catalogDesigns.length > 1 && (
-              <div className="js-detail-block">
-                <DesignPicker
-                  designs={catalogDesigns}
-                  selectedId={activeDesign?.id ?? null}
-                  onSelect={(design) => {
-                    setSelectedDesignId(design.id);
-                    setGalleryViewMode("catalog");
+            {/* Métricas rápidas 2×2 */}
+            {quickMetrics.length > 0 && (
+              <div className="grid grid-cols-2 gap-2.5 border-b border-stone-300 pb-6">
+                {quickMetrics.map((m) => (
+                  <div
+                    key={m.label}
+                    className="border border-stone-300 bg-paper-50 p-3"
+                  >
+                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-stone-600">
+                      {m.label}
+                    </span>
+                    <span className="mt-0.5 block font-mono text-xs sm:text-sm font-semibold text-carbon-950 tabular-nums break-words">
+                      {m.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Selector de variante (solo cuando el producto tiene múltiples opciones/SKUs) */}
+            {product.variants.length > 1 && (
+              <div className="border-b border-stone-300 pb-6">
+                <VariantPicker
+                  variants={product.variants}
+                  selectedId={activeVariant?.id ?? ""}
+                  onSelect={(v) => {
+                    setSelectedVariantId(v.id);
+                    setCalcMeta({});
                   }}
                 />
               </div>
             )}
 
-            {/* Selector de variante */}
-            <div className="js-detail-block">
-              <VariantPicker
-                variants={product.variants}
-                selectedId={activeVariant?.id ?? ""}
-                onSelect={(v) => {
-                  setSelectedVariantId(v.id);
-                  setCalcMeta({});
+            {/* Calculadora de material */}
+            {activeVariant?.coverageM2PerUnit != null && (
+              <WasteCalculator
+                coveragePerUnit={activeVariant.coverageM2PerUnit}
+                saleUnit={activeVariant.saleUnit}
+                defaultWastePercent={settings.defaultWastePercent}
+                unitPrice={unitPrice}
+                onApply={(res) => {
+                  setQty(res.units);
+                  setQtyDraft(null);
+                  setCalcMeta({
+                    areaM2: res.areaM2,
+                    wastePercent: res.wastePercent,
+                  });
+                  toast.success(
+                    `Cantidad ajustada a ${res.units} ${UNIT_LABELS[activeVariant.saleUnit]}`,
+                  );
                 }}
               />
-            </div>
-
-            {/* Calculadora de material (Área m² o Largo × Ancho) */}
-            {activeVariant?.coverageM2PerUnit != null && (
-              <div className="js-detail-block">
-                <WasteCalculator
-                  coveragePerUnit={activeVariant.coverageM2PerUnit}
-                  saleUnit={activeVariant.saleUnit}
-                  defaultWastePercent={settings.defaultWastePercent}
-                  unitPrice={unitPrice}
-                  onApply={(res) => {
-                    setQty(res.units);
-                    setCalcMeta({
-                      areaM2: res.areaM2,
-                      wastePercent: res.wastePercent,
-                    });
-                    toast.success(
-                      `Cantidad ajustada a ${res.units} ${UNIT_LABELS[activeVariant.saleUnit]}`,
-                    );
-                  }}
-                />
-              </div>
             )}
 
-            {/* Cantidad + Subtotal en tiempo real + CTAs */}
-            <div className="js-detail-block space-y-3.5 rounded-xl border border-stone-300 bg-white p-4 sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span className="text-sm font-semibold text-carbon-950">
-                    Cantidad:
-                  </span>
-                  <div className="inline-flex items-center rounded-md border border-stone-300 bg-white p-0.5 focus-within:ring-2 focus-within:ring-brand-500 focus-within:ring-offset-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setQtyDraft(null);
-                        setCalcMeta({});
-                        setQty((q) => Math.max(1, q - 1));
-                      }}
-                      aria-label="Disminuir cantidad"
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-sm hover:bg-stone-100 cursor-pointer"
-                    >
-                      <Minus className="h-4 w-4" />
-                    </button>
-                    <input
-                      id="product-qty"
-                      name="qty"
-                      type="text"
-                      inputMode="numeric"
-                      aria-label="Cantidad a cotizar"
-                      value={qtyDraft ?? String(qty)}
-                      onChange={(e) => {
-                        const raw = e.target.value.replace(/[^\d]/g, "");
-                        setQtyDraft(raw);
-                        setCalcMeta({});
-                        const val = Number(raw);
-                        if (Number.isInteger(val) && val >= 1 && val <= 10000) {
-                          setQty(val);
-                        }
-                      }}
-                      onBlur={() => {
-                        const parsed = Number(qtyDraft ?? qty);
-                        const clamped =
-                          Number.isFinite(parsed) && parsed >= 1
-                            ? Math.min(10000, Math.floor(parsed))
-                            : 1;
-                        setQty(clamped);
-                        setQtyDraft(null);
-                      }}
-                      className="h-11 w-16 text-center font-bold tabular-nums focus-visible:outline-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setQtyDraft(null);
-                        setCalcMeta({});
-                        setQty((q) => Math.min(10000, q + 1));
-                      }}
-                      aria-label="Aumentar cantidad"
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-sm hover:bg-stone-100 cursor-pointer"
-                    >
-                      <Plus className="h-4 w-4" />
-                    </button>
-                  </div>
+            {/* Cantidad + Subtotal referencial */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <div>
+                <span className="mb-1.5 block text-xs text-stone-600">
+                  Cantidad
+                </span>
+                <div className="inline-flex items-center border border-stone-300 bg-white focus-within:ring-2 focus-within:ring-brand-500">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQtyDraft(null);
+                      setCalcMeta({});
+                      setQty((q) => Math.max(1, q - 1));
+                    }}
+                    aria-label="Disminuir cantidad"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center text-carbon-950 transition-colors hover:bg-stone-100 cursor-pointer"
+                  >
+                    <Minus className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <input
+                    id="product-qty"
+                    name="qty"
+                    type="text"
+                    inputMode="numeric"
+                    aria-label="Cantidad a cotizar"
+                    value={qtyDraft ?? String(qty)}
+                    onChange={(e) => {
+                      const raw = e.target.value.replace(/[^\d]/g, "");
+                      setQtyDraft(raw);
+                      setCalcMeta({});
+                      const val = Number(raw);
+                      if (Number.isInteger(val) && val >= 1 && val <= 10000) {
+                        setQty(val);
+                      }
+                    }}
+                    onBlur={() => {
+                      const parsed = Number(qtyDraft ?? qty);
+                      const clamped =
+                        Number.isFinite(parsed) && parsed >= 1
+                          ? Math.min(10000, Math.floor(parsed))
+                          : 1;
+                      setQty(clamped);
+                      setQtyDraft(null);
+                    }}
+                    className="h-11 w-14 bg-transparent text-center font-mono text-sm font-bold text-carbon-950 tabular-nums focus-visible:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQtyDraft(null);
+                      setCalcMeta({});
+                      setQty((q) => Math.min(10000, q + 1));
+                    }}
+                    aria-label="Aumentar cantidad"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center text-carbon-950 transition-colors hover:bg-stone-100 cursor-pointer"
+                  >
+                    <Plus className="h-4 w-4" aria-hidden="true" />
+                  </button>
                   {activeVariant && (
-                    <span className="text-sm text-stone-600">
+                    <span className="border-l border-stone-300 px-2.5 font-mono text-xs text-stone-600">
                       {UNIT_LABELS[activeVariant.saleUnit]}
                     </span>
                   )}
                 </div>
-
-                {subtotal != null && (
-                  <div className="text-right">
-                    <span className="block text-[11px] uppercase tracking-wide text-stone-500">
-                      Subtotal ref.
-                    </span>
-                    <span className="font-display text-xl font-bold text-carbon-950 tabular-nums">
-                      {formatCOP(subtotal)}
-                    </span>
-                  </div>
-                )}
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                <Button
-                  type="button"
-                  size="lg"
-                  disabled={!activeVariant}
-                  onClick={handleAddToQuote}
-                >
-                  <ClipboardList className="h-5 w-5" aria-hidden="true" />
-                  <span>Cotizar este producto</span>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <a
-                    href={inquiryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <MessageCircle
-                      className="h-5 w-5 text-brand-ink"
-                      aria-hidden="true"
-                    />
-                    <span>Preguntar por WhatsApp</span>
-                  </a>
-                </Button>
-              </div>
+              {subtotal != null && (
+                <div className="text-right">
+                  <span className="mb-1 block text-xs text-stone-600">
+                    Subtotal referencial
+                  </span>
+                  <span className="font-mono text-2xl font-bold text-carbon-950 tabular-nums">
+                    {formatCOP(subtotal)}
+                  </span>
+                </div>
+              )}
             </div>
-          </div>
+
+            {/* CTAs apilados de ancho completo (WCAG AA: #0A0A0B sobre #E86A17) */}
+            <div className="flex flex-col gap-3">
+              <button
+                type="button"
+                disabled={!activeVariant}
+                onClick={handleAddToQuote}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-brand-500 px-6 py-3 font-display text-base font-bold text-carbon-950 transition-colors hover:bg-brand-600 disabled:opacity-50 cursor-pointer"
+              >
+                <ClipboardList className="h-5 w-5" aria-hidden="true" />
+                <span>Agregar a cotización</span>
+              </button>
+              <a
+                href={inquiryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 border border-stone-300 bg-white px-6 py-3 text-sm font-semibold text-carbon-950 transition-colors hover:border-carbon-950 hover:bg-stone-100"
+              >
+                <MessageCircle
+                  className="h-5 w-5 text-success-ink"
+                  aria-hidden="true"
+                />
+                <span>
+                  Consultar por WhatsApp ({settings.whatsappDisplay})
+                </span>
+              </a>
+            </div>
+          </aside>
         </div>
 
-        {/* Descripción larga */}
-        {product.longDesc && (
-          <section className="js-detail-block rounded-xl border border-stone-300 bg-white p-6 space-y-2">
-            <h2 className="font-display text-2xl font-bold text-carbon-950">
-              Descripción del producto
-            </h2>
-            <p className="text-sm sm:text-base text-stone-700 leading-relaxed max-w-4xl">
-              {product.longDesc}
-            </p>
-          </section>
-        )}
-
-        {/* Ficha técnica y características */}
-        <div className="js-detail-block">
-          <SpecsTable
-            specs={product.specs}
-            features={product.features}
-            activeVariant={activeVariant}
-          />
-        </div>
-
-        {/* Complementa tu obra (venta cruzada) */}
+        {/* Sección inferior: Otros diseños y complementos */}
         {complementaryItems.length > 0 && (
-          <section className="js-detail-block space-y-5 border-t border-stone-300 pt-8">
+          <section
+            aria-labelledby="related-heading"
+            className="js-detail-block mt-14 border-t border-stone-300 pt-10 space-y-6"
+          >
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-brand-ink">
-                  {complementaryCategory === product.category.slug
-                    ? "Más opciones de esta categoría"
-                    : "Instalación completa"}
+                <p className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-brand-ink">
+                  Sistema compatible
                 </p>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-carbon-950">
-                  {complementaryCategory === product.category.slug
-                    ? "Otros diseños y complementos"
-                    : "Complementa tu obra"}
+                <h2
+                  id="related-heading"
+                  className="font-display text-2xl sm:text-3xl font-bold text-carbon-950"
+                >
+                  Otros diseños y complementos
                 </h2>
               </div>
               <Link
-                to="/catalogo"
+                to={`/categoria/${product.category.slug}`}
                 className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-ink hover:underline"
               >
-                <span>Ver todo el catálogo</span>
+                <span>Ver más en {product.category.name}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               {complementaryItems.map((item) => (
                 <ProductCard key={item.id} product={item} />
               ))}
@@ -500,7 +572,7 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
         )}
       </div>
 
-      {/* Barra sticky contextual en móvil para cotizar sin volver arriba */}
+      {/* Barra sticky contextual en móvil */}
       <div
         className="fixed bottom-0 inset-x-0 z-30 md:hidden bg-carbon-950/95 backdrop-blur border-t border-graphite-700 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
         role="region"
@@ -511,30 +583,38 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
             <span className="block text-[10px] font-mono uppercase text-stone-400 truncate">
               {qty} {activeVariant ? UNIT_LABELS[activeVariant.saleUnit] : "und"}
             </span>
-            <span className="block font-display text-lg font-bold text-paper-50 tabular-nums leading-tight">
-              {subtotal != null ? formatCOP(subtotal) : "A consultar"}
+            <span className="block font-mono text-base font-bold text-paper-50 tabular-nums truncate">
+              {subtotal != null
+                ? formatCOP(subtotal)
+                : unitPrice != null
+                  ? formatCOP(unitPrice)
+                  : "A consultar"}
             </span>
           </div>
-
-          <a
-            href={inquiryUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-1.5 rounded-md border border-graphite-700 bg-graphite-900 px-3 text-xs font-semibold text-paper-50 hover:bg-graphite-700"
-          >
-            <MessageCircle className="h-4 w-4 text-brand-500 shrink-0" aria-hidden="true" />
-            <span>WhatsApp</span>
-          </a>
-
-          <button
+          <Button
             type="button"
+            size="default"
             disabled={!activeVariant}
             onClick={handleAddToQuote}
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-1.5 rounded-md bg-brand-500 px-4 text-sm font-bold text-carbon-950 hover:bg-brand-600 disabled:opacity-50 cursor-pointer"
+            className="shrink-0"
           >
-            <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <ClipboardList className="h-4 w-4" aria-hidden="true" />
             <span>Cotizar</span>
-          </button>
+          </Button>
+          <Button
+            asChild
+            size="default"
+            variant="outlineDark"
+            className="shrink-0 px-3"
+          >
+            <a href={inquiryUrl} target="_blank" rel="noopener noreferrer">
+              <MessageCircle
+                className="h-4 w-4 text-brand-500"
+                aria-hidden="true"
+              />
+              <span className="text-xs font-semibold">WhatsApp</span>
+            </a>
+          </Button>
         </div>
       </div>
     </div>

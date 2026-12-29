@@ -1,16 +1,11 @@
 import { useRef, useState } from "react";
-import { Image as ImageIcon, Maximize2, Sparkles } from "lucide-react";
+import { ZoomIn } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  pickInstalledImageForDesign,
-  splitProductImages,
-  type CatalogDesign,
-} from "@/lib/catalog/designs";
 import { gsap, GSAP_MEDIA, useGSAP } from "@/lib/gsap";
 import type { ProductImage } from "@/types/domain";
 import { cn } from "@/lib/utils";
@@ -18,24 +13,30 @@ import { cn } from "@/lib/utils";
 interface GalleryProps {
   images: ProductImage[];
   productName: string;
-  selectedDesign?: CatalogDesign | null;
-  viewMode?: "catalog" | "installed";
-  onViewModeChange?: (mode: "catalog" | "installed") => void;
 }
 
-export function Gallery({
-  images,
-  productName,
-  selectedDesign = null,
-  viewMode: controlledViewMode,
-  onViewModeChange,
-}: GalleryProps) {
+function getThumbLabel(img: ProductImage, index: number, total: number): string {
+  const num = String(index + 1).padStart(2, "0");
+  if (img.url.includes("/images/referencias/") || /instalad[ao]/i.test(img.alt)) {
+    return `${num} · Ambiente`;
+  }
+  if (img.url.includes("/images/catalogo/") || /^Ref\./i.test(img.alt)) {
+    return `${num} · Muestra`;
+  }
+  if (total <= 1) return `${num} · Vista`;
+  return `${num} · Vista ${index + 1}`;
+}
+
+export function Gallery({ images, productName }: GalleryProps) {
   const galleryRef = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
 
-  const safeImages: ProductImage[] =
+  const orderedImages: ProductImage[] =
     images.length > 0
-      ? images
+      ? [...images].sort((a, b) => {
+          if (a.isCover !== b.isCover) return a.isCover ? -1 : 1;
+          return a.sortOrder - b.sortOrder;
+        })
       : [
           {
             id: "fallback",
@@ -47,48 +48,14 @@ export function Gallery({
           },
         ];
 
-  const { installedImages, catalogDesigns } = splitProductImages(safeImages);
-  const hasCatalogDesigns = catalogDesigns.length > 0;
-  const hasInstalledPreview = installedImages.length > 0;
-
-  const [internalViewMode, setInternalViewMode] = useState<
-    "catalog" | "installed"
-  >(() => (hasCatalogDesigns ? "catalog" : "installed"));
-  const [installedIndex, setInstalledIndex] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
 
-  const viewMode = controlledViewMode ?? internalViewMode;
-  const setViewMode = (mode: "catalog" | "installed") => {
-    setInternalViewMode(mode);
-    onViewModeChange?.(mode);
-  };
-
-  const activeDesign = selectedDesign ?? catalogDesigns[0] ?? null;
-
-  const matchedInstalled =
-    installedIndex != null
-      ? (installedImages[installedIndex] ?? installedImages[0] ?? null)
-      : pickInstalledImageForDesign(installedImages, activeDesign);
-
-  const activePhoto: {
-    url: string;
-    alt: string;
-    isCatalogSample: boolean;
-    badgeText: string;
-  } =
-    viewMode === "catalog" && activeDesign
-      ? {
-          url: activeDesign.url,
-          alt: activeDesign.alt,
-          isCatalogSample: true,
-          badgeText: `Foto real · ${activeDesign.label}`,
-        }
-      : {
-          url: matchedInstalled?.url ?? safeImages[0]!.url,
-          alt: matchedInstalled?.alt ?? productName,
-          isCatalogSample: false,
-          badgeText: "Imagen de referencia instalada",
-        };
+  const current = orderedImages[activeIndex] ?? orderedImages[0]!;
+  const isCatalogSample =
+    current.url.includes("/images/catalogo/") || /^Ref\./i.test(current.alt);
+  const total = orderedImages.length;
+  const indexText = `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
 
   useGSAP(
     () => {
@@ -99,168 +66,136 @@ export function Gallery({
       if (window.matchMedia(GSAP_MEDIA.reduceMotion).matches) return;
       gsap.fromTo(
         ".js-gallery-main",
-        { scale: 1.025, autoAlpha: 0.6 },
+        { scale: 1.02, autoAlpha: 0.65 },
         {
           scale: 1,
           autoAlpha: 1,
-          duration: 0.3,
+          duration: 0.28,
           ease: "power2.out",
           overwrite: "auto",
         },
       );
     },
-    { scope: galleryRef, dependencies: [activePhoto.url, viewMode] },
+    { scope: galleryRef, dependencies: [current.url] },
   );
 
   return (
-    <div ref={galleryRef} className="space-y-3">
-      {/* Selector Foto real del catálogo | Así se ve instalado */}
-      {hasCatalogDesigns && hasInstalledPreview && (
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div
-            className="inline-flex rounded-lg border border-stone-300 bg-white p-1"
-            role="group"
-            aria-label="Modo de visualización del producto"
-          >
-            <button
-              type="button"
-              aria-pressed={viewMode === "catalog"}
-              onClick={() => setViewMode("catalog")}
-              className={cn(
-                "inline-flex min-h-11 items-center gap-1.5 rounded-md px-3.5 text-xs font-semibold transition-colors cursor-pointer",
-                viewMode === "catalog"
-                  ? "bg-carbon-950 text-paper-50"
-                  : "text-stone-600 hover:text-carbon-950",
-              )}
-            >
-              <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Foto catálogo</span>
-            </button>
-            <button
-              type="button"
-              aria-pressed={viewMode === "installed"}
-              onClick={() => {
-                setInstalledIndex(null);
-                setViewMode("installed");
-              }}
-              className={cn(
-                "inline-flex min-h-11 items-center gap-1.5 rounded-md px-3.5 text-xs font-semibold transition-colors cursor-pointer",
-                viewMode === "installed"
-                  ? "bg-brand-500 text-carbon-950 font-bold"
-                  : "text-stone-600 hover:text-carbon-950",
-              )}
-            >
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Así se ve instalado</span>
-            </button>
-          </div>
-
-          {activeDesign && (
-            <span className="text-xs font-mono text-stone-600">
-              {activeDesign.label} ·{" "}
-              <strong className="text-carbon-950">{activeDesign.name}</strong>
-            </span>
-          )}
-        </div>
+    <section
+      ref={galleryRef}
+      aria-label="Galería fotográfica del producto"
+      className={cn(
+        "grid gap-3 sm:gap-4",
+        total > 1 ? "grid-cols-1 sm:grid-cols-12" : "grid-cols-1",
       )}
-
-      {/* Visor principal */}
-      <div
-        className={cn(
-          "relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-stone-300 shadow-card",
-          activePhoto.isCatalogSample ? "bg-stone-100" : "bg-white",
-        )}
-      >
-        <img
-          src={activePhoto.url}
-          alt={activePhoto.alt}
-          width={960}
-          height={720}
-          fetchPriority="high"
-          decoding="sync"
-          className={cn(
-            "js-gallery-main h-full w-full",
-            activePhoto.isCatalogSample ? "object-contain p-1.5" : "object-cover",
-          )}
-        />
-
-        <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center rounded-md bg-carbon-950/85 px-2.5 py-1 text-[11px] font-mono font-semibold text-paper-50 backdrop-blur-sm">
-          {activePhoto.badgeText}
-        </span>
-
-        <button
-          type="button"
-          onClick={() => setZoomOpen(true)}
-          aria-label="Ampliar imagen"
-          className="absolute bottom-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-carbon-950/85 text-paper-50 backdrop-blur-sm hover:bg-carbon-950 cursor-pointer"
+    >
+      {/* Tira vertical de miniaturas en escritorio (horizontal debajo en móvil) */}
+      {total > 1 && (
+        <div
+          className="order-2 sm:order-1 sm:col-span-2 flex flex-row sm:flex-col gap-2.5 sm:gap-3 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0"
+          role="group"
+          aria-label="Seleccionar fotografía"
         >
-          <Maximize2 className="h-4 w-4" aria-hidden="true" />
-        </button>
-      </div>
-
-      {/* Miniaturas de vistas instaladas cuando hay más de una */}
-      {viewMode === "installed" && installedImages.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          {installedImages.map((img, idx) => {
-            const isCurrent = img.url === activePhoto.url;
+          {orderedImages.map((img, idx) => {
+            const active = idx === activeIndex;
+            const thumbLabel = getThumbLabel(img, idx, total);
             return (
               <button
                 key={img.id}
                 type="button"
-                onClick={() => setInstalledIndex(idx)}
-                aria-label={`Ver referencia instalada ${idx + 1}: ${img.alt}`}
+                aria-pressed={active}
+                aria-label={`Ver ${thumbLabel}: ${img.alt}`}
+                onClick={() => setActiveIndex(idx)}
                 className={cn(
-                  "h-16 w-24 shrink-0 overflow-hidden rounded-md border-2 cursor-pointer transition-colors",
-                  isCurrent ? "border-brand-500" : "border-stone-300",
+                  "group shrink-0 w-28 sm:w-full bg-white overflow-hidden text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500",
+                  active
+                    ? "border-2 border-carbon-950"
+                    : "border border-stone-300 hover:border-carbon-950",
                 )}
               >
-                <img
-                  src={img.url}
-                  alt={img.alt}
-                  width={160}
-                  height={120}
-                  className="h-full w-full object-cover"
-                />
+                <div className="aspect-[4/3] w-full bg-stone-100 overflow-hidden">
+                  <img
+                    src={img.url}
+                    alt={img.alt}
+                    width={240}
+                    height={180}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                  />
+                </div>
+                <span
+                  className={cn(
+                    "block px-2 py-1.5 font-mono text-[11px] border-t border-stone-300 truncate",
+                    active
+                      ? "bg-white font-semibold text-carbon-950"
+                      : "bg-paper-50 text-stone-600",
+                  )}
+                >
+                  {thumbLabel}
+                </span>
               </button>
             );
           })}
         </div>
       )}
 
-      {viewMode === "installed" && (
-        <p className="text-xs text-stone-600">
-          Imagen generada de referencia para visualizar el acabado en un espacio real. Consulta el tono exacto en la pestaña{" "}
-          {hasCatalogDesigns ? (
-            <button
-              type="button"
-              onClick={() => setViewMode("catalog")}
-              className="font-semibold text-brand-ink underline underline-offset-2 cursor-pointer"
-            >
-              Foto catálogo
-            </button>
-          ) : (
-            "o por WhatsApp"
-          )}
-          .
-        </p>
-      )}
-
-      <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
-        <DialogContent className="max-w-3xl">
-          <DialogHeader>
-            <DialogTitle>
-              {productName} — {activePhoto.badgeText}
-            </DialogTitle>
-          </DialogHeader>
+      {/* Marco principal editorial */}
+      <div
+        className={cn(
+          "order-1 sm:order-2 bg-white border border-stone-300 overflow-hidden",
+          total > 1 ? "sm:col-span-10" : "col-span-1",
+        )}
+      >
+        <div className="relative aspect-[4/3] w-full bg-stone-100 overflow-hidden">
           <img
-            src={activePhoto.url}
-            alt={activePhoto.alt}
+            src={current.url}
+            alt={current.alt}
             width={960}
             height={720}
-            className="w-full max-h-[75vh] object-contain rounded-md bg-stone-100"
+            fetchPriority="high"
+            decoding="sync"
+            className={cn(
+              "js-gallery-main h-full w-full",
+              isCatalogSample ? "object-contain p-2 sm:p-3" : "object-cover",
+            )}
           />
+          <button
+            type="button"
+            onClick={() => setZoomOpen(true)}
+            aria-label="Ampliar fotografía"
+            className="absolute right-3 top-3 sm:right-4 sm:top-4 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 border border-stone-300 bg-white/95 px-3 text-xs font-semibold text-carbon-950 backdrop-blur-xs transition-colors hover:bg-white hover:border-carbon-950 cursor-pointer"
+          >
+            <ZoomIn className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Ampliar</span>
+          </button>
+        </div>
+
+        <div className="flex items-center justify-between gap-4 border-t border-stone-300 bg-white px-4 py-3 sm:px-5 sm:py-3.5">
+          <p className="text-xs sm:text-sm text-stone-600 line-clamp-2">
+            {current.alt}
+          </p>
+          <span className="shrink-0 font-mono text-xs font-semibold text-carbon-950 tabular-nums">
+            {indexText}
+          </span>
+        </div>
+      </div>
+
+      <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
+        <DialogContent className="max-w-4xl">
+          <DialogHeader>
+            <DialogTitle>{current.alt || productName}</DialogTitle>
+          </DialogHeader>
+          <div className="flex max-h-[75vh] items-center justify-center overflow-hidden bg-stone-100">
+            <img
+              src={current.url}
+              alt={current.alt}
+              width={960}
+              height={720}
+              className="max-h-[75vh] w-full object-contain"
+            />
+          </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </section>
   );
 }

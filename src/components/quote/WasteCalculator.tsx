@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { Calculator, Ruler } from "lucide-react";
+import { Calculator } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
 import { unitsForArea } from "@/lib/quote/calc";
 import { formatCOP, UNIT_LABELS } from "@/lib/format";
 import type { SaleUnit } from "@/types/domain";
@@ -78,167 +77,161 @@ export function WasteCalculator({
   };
 
   return (
-    <div
+    <section
+      aria-label="Calculadora de material"
       className={
         compact
-          ? "rounded-lg border border-stone-300 bg-stone-100/70 p-3 space-y-2.5"
-          : "rounded-xl border border-stone-300 bg-stone-100/80 p-4 space-y-3.5"
+          ? "border border-stone-300 bg-paper-50 p-3 space-y-2.5"
+          : "border border-stone-300 bg-paper-50 p-4 sm:p-5 space-y-4"
       }
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-semibold text-carbon-950">
-          <Calculator className="h-4 w-4 text-brand-ink" aria-hidden="true" />
-          <span>Calculadora de material y desperdicio</span>
+      <div className="flex items-center justify-between gap-2">
+        <div>
+          <h2 className="font-display text-base sm:text-lg font-bold text-carbon-950">
+            Calcula cuánto material necesitas
+          </h2>
+          <p className="text-xs text-stone-600 mt-0.5">
+            Rendimiento:{" "}
+            <strong className="font-mono text-carbon-950 tabular-nums">
+              {coveragePerUnit} m² / {UNIT_LABELS[saleUnit]}
+            </strong>
+          </p>
         </div>
-
-        {!compact && (
-          <div
-            className="inline-flex rounded-lg border border-stone-300 bg-white p-0.5"
-            role="group"
-            aria-label="Modo de ingreso de medidas"
-          >
-            <button
-              type="button"
-              aria-pressed={mode === "area"}
-              onClick={() => setMode("area")}
-              className={cn(
-                "min-h-11 rounded-md px-3 text-xs font-semibold transition-colors cursor-pointer",
-                mode === "area"
-                  ? "bg-carbon-950 text-paper-50"
-                  : "text-stone-600 hover:text-carbon-950",
-              )}
-            >
-              Área (m²)
-            </button>
-            <button
-              type="button"
-              aria-pressed={mode === "dims"}
-              onClick={() => setMode("dims")}
-              className={cn(
-                "inline-flex min-h-11 items-center gap-1 rounded-md px-3 text-xs font-semibold transition-colors cursor-pointer",
-                mode === "dims"
-                  ? "bg-carbon-950 text-paper-50"
-                  : "text-stone-600 hover:text-carbon-950",
-              )}
-            >
-              <Ruler className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Largo × Ancho</span>
-            </button>
-          </div>
-        )}
+        <Calculator
+          className="h-5 w-5 shrink-0 text-slate-brand"
+          aria-hidden="true"
+        />
       </div>
 
-      <p className="text-xs text-stone-600">
-        Cada {UNIT_LABELS[saleUnit]} cubre{" "}
-        <strong className="tabular-nums text-carbon-950">
-          {coveragePerUnit} m²
-        </strong>
-        . Redondeamos hacia arriba para evitar faltantes en obra.
-      </p>
+      {!compact && (
+        <div
+          className="grid grid-cols-2 border border-stone-300 bg-white"
+          role="group"
+          aria-label="Modo de ingreso de medidas"
+        >
+          <button
+            type="button"
+            aria-pressed={mode === "area"}
+            onClick={() => setMode("area")}
+            className={cn(
+              "min-h-11 px-3 text-xs font-semibold transition-colors cursor-pointer",
+              mode === "area"
+                ? "bg-carbon-950 text-paper-50"
+                : "text-stone-600 hover:text-carbon-950",
+            )}
+          >
+            Por área total (m²)
+          </button>
+          <button
+            type="button"
+            aria-pressed={mode === "dims"}
+            onClick={() => setMode("dims")}
+            className={cn(
+              "min-h-11 px-3 text-xs font-semibold transition-colors cursor-pointer border-l border-stone-300",
+              mode === "dims"
+                ? "bg-carbon-950 text-paper-50"
+                : "text-stone-600 hover:text-carbon-950",
+            )}
+          >
+            Por largo × ancho (m)
+          </button>
+        </div>
+      )}
 
       {mode === "area" ? (
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1">
-            <Label htmlFor={`area-${compact ? "c" : "d"}`} className="text-xs">
-              Área total (m²)
+        <div className={compact ? "grid grid-cols-2 gap-2.5" : "space-y-1.5"}>
+          <div className="space-y-1.5">
+            <Label htmlFor={`area-${compact ? "c" : "d"}`} className="text-xs font-medium text-carbon-950">
+              Área total a revestir (m²)
             </Label>
             <Input
               id={`area-${compact ? "c" : "d"}`}
               type="text"
               inputMode="decimal"
-              placeholder="Ej. 18.5"
+              placeholder="Ej. 12"
               value={area}
               onChange={(e) => setArea(e.target.value)}
-              className="h-10 bg-white tabular-nums"
+              className="min-h-11 rounded-none border-stone-300 bg-white font-mono tabular-nums"
             />
           </div>
-          <div className="space-y-1">
-            <Label htmlFor={`waste-${compact ? "c" : "d"}`} className="text-xs">
-              Desperdicio (0–40%)
-            </Label>
-            <Input
-              id={`waste-${compact ? "c" : "d"}`}
-              type="number"
-              min={0}
-              max={40}
-              inputMode="numeric"
-              value={waste}
-              onChange={(e) => setWaste(e.target.value)}
-              className="h-10 bg-white tabular-nums"
-            />
-          </div>
+          {compact && (
+            <div className="space-y-1.5">
+              <Label htmlFor="waste-c" className="text-xs font-medium text-carbon-950">
+                Desperdicio (%)
+              </Label>
+              <Input
+                id="waste-c"
+                type="number"
+                min={0}
+                max={40}
+                inputMode="numeric"
+                value={waste}
+                onChange={(e) => setWaste(e.target.value)}
+                className="min-h-11 rounded-none border-stone-300 bg-white font-mono tabular-nums"
+              />
+            </div>
+          )}
         </div>
       ) : (
-        <div className="grid grid-cols-3 gap-2.5">
-          <div className="space-y-1">
-            <Label htmlFor="calc-length" className="text-xs">
+        <div className="grid grid-cols-2 gap-3">
+          <div className="space-y-1.5">
+            <Label htmlFor="calc-length" className="text-xs font-medium text-carbon-950">
               Largo (m)
             </Label>
             <Input
               id="calc-length"
               type="text"
               inputMode="decimal"
-              placeholder="Ej. 4.2"
+              placeholder="Ej. 4.0"
               value={lengthM}
               onChange={(e) => setLengthM(e.target.value)}
-              className="h-10 bg-white tabular-nums"
+              className="min-h-11 rounded-none border-stone-300 bg-white font-mono tabular-nums"
             />
           </div>
-          <div className="space-y-1">
-            <Label htmlFor="calc-width" className="text-xs">
-              Ancho (m)
+          <div className="space-y-1.5">
+            <Label htmlFor="calc-width" className="text-xs font-medium text-carbon-950">
+              Alto / Ancho (m)
             </Label>
             <Input
               id="calc-width"
               type="text"
               inputMode="decimal"
-              placeholder="Ej. 3.5"
+              placeholder="Ej. 3.0"
               value={widthM}
               onChange={(e) => setWidthM(e.target.value)}
-              className="h-10 bg-white tabular-nums"
-            />
-          </div>
-          <div className="space-y-1">
-            <Label htmlFor="calc-waste-dims" className="text-xs">
-              Desp. (%)
-            </Label>
-            <Input
-              id="calc-waste-dims"
-              type="number"
-              min={0}
-              max={40}
-              inputMode="numeric"
-              value={waste}
-              onChange={(e) => setWaste(e.target.value)}
-              className="h-10 bg-white tabular-nums"
+              className="min-h-11 rounded-none border-stone-300 bg-white font-mono tabular-nums"
             />
           </div>
         </div>
       )}
 
-      {/* Chips rápidos de desperdicio */}
+      {/* Chips de desperdicio estilo arquitectónico */}
       {!compact && (
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="text-stone-600">Desperdicio:</span>
-          {WASTE_PRESETS.map((item) => {
-            const active = wasteNum === item.pct;
-            return (
-              <button
-                key={item.pct}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setWaste(String(item.pct))}
-                className={cn(
-                  "min-h-11 rounded-full border px-3 font-mono text-[11px] font-semibold transition-colors cursor-pointer",
-                  active
-                    ? "border-brand-500 bg-brand-500 text-carbon-950 font-bold"
-                    : "border-stone-300 bg-white text-stone-700 hover:border-slate-brand",
-                )}
-              >
-                {item.label}
-              </button>
-            );
-          })}
+        <div className="space-y-1.5">
+          <span className="block text-xs font-medium text-carbon-950">
+            Desperdicio por cortes
+          </span>
+          <div className="grid grid-cols-3 gap-2">
+            {WASTE_PRESETS.map((item) => {
+              const active = wasteNum === item.pct;
+              return (
+                <button
+                  key={item.pct}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setWaste(String(item.pct))}
+                  className={cn(
+                    "min-h-11 px-2 text-xs transition-colors cursor-pointer bg-white",
+                    active
+                      ? "border-2 border-carbon-950 font-semibold text-carbon-950"
+                      : "border border-stone-300 font-medium text-stone-700 hover:border-carbon-950",
+                  )}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -246,34 +239,35 @@ export function WasteCalculator({
         (mode === "dims" && lengthM.trim() !== "" && widthM.trim() !== "")) &&
         !validArea && (
           <p role="alert" className="text-xs font-medium text-danger">
-            Ingresa una medida numérica mayor a 0 (ej. 18.5).
+            Ingresa una medida numérica mayor a 0 (ej. 12).
           </p>
         )}
 
       {calc && (
-        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg bg-white border border-stone-300 px-3.5 py-2.5 text-xs">
-          <div className="space-y-0.5 text-carbon-950">
-            <div>
-              Con {wasteNum}%:{" "}
-              <strong className="tabular-nums">{calc.m2WithWaste} m²</strong> →{" "}
-              <strong className="tabular-nums text-brand-ink">
-                {calc.units} {UNIT_LABELS[saleUnit]}
-              </strong>
-            </div>
+        <div className="space-y-3 border border-stone-300 bg-white p-3.5">
+          <p className="font-mono text-xs text-carbon-950 tabular-nums leading-relaxed">
+            Área{" "}
+            <strong>{Math.round(parsedArea * 100) / 100} m²</strong> +{" "}
+            {wasteNum}% ={" "}
+            <strong className="text-brand-ink">
+              {calc.units} {UNIT_LABELS[saleUnit]}
+            </strong>
             {estimatedSubtotal != null && (
-              <div className="text-[11px] text-stone-600 tabular-nums">
-                Estimado referencial:{" "}
-                <strong className="text-carbon-950">
-                  {formatCOP(estimatedSubtotal)}
-                </strong>
-              </div>
+              <>
+                {" · "}Subtotal ref.{" "}
+                <strong>{formatCOP(estimatedSubtotal)}</strong>
+              </>
             )}
-          </div>
-          <Button type="button" size="sm" onClick={handleApply}>
+          </p>
+          <button
+            type="button"
+            onClick={handleApply}
+            className="min-h-11 w-full border border-carbon-950 bg-paper-50 px-4 text-xs sm:text-sm font-semibold text-carbon-950 transition-colors hover:bg-carbon-950 hover:text-paper-50 cursor-pointer"
+          >
             Aplicar cantidad
-          </Button>
+          </button>
         </div>
       )}
-    </div>
+    </section>
   );
 }
