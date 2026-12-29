@@ -9,27 +9,27 @@
 > ```
 > El script detecta automáticamente qué archivos ya existen en disco, activa la pestaña **"Foto catálogo | Así se ve instalado"** en esos productos y actualiza esta lista.
 
-## Resumen general: **24 / 111 listas** (87 pendientes)
+## Resumen general: **34 / 111 listas** (77 pendientes)
 
 ### Próxima tanda recomendada para retomar (cuando se renueve la cuota de imágenes)
-- [ ] **ZC-01** (`SP02-ZC01`) — Zócalo PVC Ref. ZC-01 · Blanco Veta Lavada  
-  - Base real: `public/images/catalogo/zocalos/zc-01.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/zc-01-instalado.jpg`
-- [ ] **ZC-02** (`SP02-ZC02`) — Zócalo PVC Ref. ZC-02 · Roble Arena Grisáceo  
-  - Base real: `public/images/catalogo/zocalos/zc-02.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/zc-02-instalado.jpg`
-- [ ] **ZC-03** (`SP02-ZC03`) — Zócalo PVC Ref. ZC-03 · Nogal Café Medio  
-  - Base real: `public/images/catalogo/zocalos/zc-03.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/zc-03-instalado.jpg`
-- [ ] **ZC-06** (`SP02-ZC06`) — Zócalo PVC Ref. ZC-06 · Roble Miel Dorado  
-  - Base real: `public/images/catalogo/zocalos/zc-06.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/zc-06-instalado.jpg`
-- [ ] **ZC-07** (`SP02-ZC07`) — Zócalo PVC Ref. ZC-07 · Roble Caramelo Claro  
-  - Base real: `public/images/catalogo/zocalos/zc-07.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/zc-07-instalado.jpg`
-- [ ] **ZC-08** (`SP02-ZC08`) — Zócalo PVC Ref. ZC-08 · Roble Natural Claro  
-  - Base real: `public/images/catalogo/zocalos/zc-08.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/zc-08-instalado.jpg`
+- [ ] **PT-05** (`SP03-PT05`) — Perfil Transición Ref. PT-05 · Gris Arena Suave  
+  - Base real: `public/images/catalogo/perfiles-transicion/pt-05.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/pt-05-instalado.jpg`
+- [ ] **PT-06** (`SP03-PT06`) — Perfil Transición Ref. PT-06 · Roble Natural Claro  
+  - Base real: `public/images/catalogo/perfiles-transicion/pt-06.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/pisos/pt-06-instalado.jpg`
+- [ ] **UV-01** (`P02-UV01`) — Lámina UV Ref. UV-01 · Mármol Blanco Veta Dorada Suave  
+  - Base real: `public/images/catalogo/laminas-uv/uv-01.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-01-instalado.jpg`
+- [ ] **UV-02** (`P02-UV02`) — Lámina UV Ref. UV-02 · Mármol Blanco Turquesa y Oro  
+  - Base real: `public/images/catalogo/laminas-uv/uv-02.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-02-instalado.jpg`
+- [ ] **UV-03** (`P02-UV03`) — Lámina UV Ref. UV-03 · Mármol Blanco Veta Gris Clásico  
+  - Base real: `public/images/catalogo/laminas-uv/uv-03.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-03-instalado.jpg`
+- [ ] **UV-04** (`P02-UV04`) — Lámina UV Ref. UV-04 · Mármol Blanco Calacatta Café  
+  - Base real: `public/images/catalogo/laminas-uv/uv-04.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-04-instalado.jpg`
 
 ---
 
@@ -64,28 +64,28 @@
 | ✅ Listo | `SP-10` | `SP01-SP10` | Piso SPC Ref. SP-10 · Nogal Ahumado Grisáceo | `public/images/catalogo/pisos-spc/sp-10.jpg` | `public/images/referencias/pisos/sp-10-instalado.jpg` |
 | ✅ Listo | `SP-11` | `SP01-SP11` | Piso SPC Ref. SP-11 · Gris Roble Humo | `public/images/catalogo/pisos-spc/sp-11.jpg` | `public/images/referencias/pisos/sp-11-instalado.jpg` |
 
-## 2B. Pisos — Zócalos / Guardaescobas PVC (ZC-01 a ZC-09) — 3/9 listas
+## 2B. Pisos — Zócalos / Guardaescobas PVC (ZC-01 a ZC-09) — 9/9 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
-| ⏳ Pendiente | `ZC-01` | `SP02-ZC01` | Zócalo PVC Ref. ZC-01 · Blanco Veta Lavada | `public/images/catalogo/zocalos/zc-01.jpg` | `public/images/referencias/pisos/zc-01-instalado.jpg` |
-| ⏳ Pendiente | `ZC-02` | `SP02-ZC02` | Zócalo PVC Ref. ZC-02 · Roble Arena Grisáceo | `public/images/catalogo/zocalos/zc-02.jpg` | `public/images/referencias/pisos/zc-02-instalado.jpg` |
-| ⏳ Pendiente | `ZC-03` | `SP02-ZC03` | Zócalo PVC Ref. ZC-03 · Nogal Café Medio | `public/images/catalogo/zocalos/zc-03.jpg` | `public/images/referencias/pisos/zc-03-instalado.jpg` |
+| ✅ Listo | `ZC-01` | `SP02-ZC01` | Zócalo PVC Ref. ZC-01 · Blanco Veta Lavada | `public/images/catalogo/zocalos/zc-01.jpg` | `public/images/referencias/pisos/zc-01-instalado.jpg` |
+| ✅ Listo | `ZC-02` | `SP02-ZC02` | Zócalo PVC Ref. ZC-02 · Roble Arena Grisáceo | `public/images/catalogo/zocalos/zc-02.jpg` | `public/images/referencias/pisos/zc-02-instalado.jpg` |
+| ✅ Listo | `ZC-03` | `SP02-ZC03` | Zócalo PVC Ref. ZC-03 · Nogal Café Medio | `public/images/catalogo/zocalos/zc-03.jpg` | `public/images/referencias/pisos/zc-03-instalado.jpg` |
 | ✅ Listo | `ZC-04` | `SP02-ZC04` | Zócalo PVC Ref. ZC-04 · Madera Caramelo Tostado | `public/images/catalogo/zocalos/zc-04.jpg` | `public/images/referencias/pisos/zc-04-instalado.jpg` |
 | ✅ Listo | `ZC-05` | `SP02-ZC05` | Zócalo PVC Ref. ZC-05 · Gris Plata Madera | `public/images/catalogo/zocalos/zc-05.jpg` | `public/images/referencias/pisos/zc-05-instalado.jpg` |
-| ⏳ Pendiente | `ZC-06` | `SP02-ZC06` | Zócalo PVC Ref. ZC-06 · Roble Miel Dorado | `public/images/catalogo/zocalos/zc-06.jpg` | `public/images/referencias/pisos/zc-06-instalado.jpg` |
-| ⏳ Pendiente | `ZC-07` | `SP02-ZC07` | Zócalo PVC Ref. ZC-07 · Roble Caramelo Claro | `public/images/catalogo/zocalos/zc-07.jpg` | `public/images/referencias/pisos/zc-07-instalado.jpg` |
-| ⏳ Pendiente | `ZC-08` | `SP02-ZC08` | Zócalo PVC Ref. ZC-08 · Roble Natural Claro | `public/images/catalogo/zocalos/zc-08.jpg` | `public/images/referencias/pisos/zc-08-instalado.jpg` |
+| ✅ Listo | `ZC-06` | `SP02-ZC06` | Zócalo PVC Ref. ZC-06 · Roble Miel Dorado | `public/images/catalogo/zocalos/zc-06.jpg` | `public/images/referencias/pisos/zc-06-instalado.jpg` |
+| ✅ Listo | `ZC-07` | `SP02-ZC07` | Zócalo PVC Ref. ZC-07 · Roble Caramelo Claro | `public/images/catalogo/zocalos/zc-07.jpg` | `public/images/referencias/pisos/zc-07-instalado.jpg` |
+| ✅ Listo | `ZC-08` | `SP02-ZC08` | Zócalo PVC Ref. ZC-08 · Roble Natural Claro | `public/images/catalogo/zocalos/zc-08.jpg` | `public/images/referencias/pisos/zc-08-instalado.jpg` |
 | ✅ Listo | `ZC-09` | `SP02-ZC09` | Zócalo PVC Ref. ZC-09 · Cerezo Caoba Rojizo | `public/images/catalogo/zocalos/zc-09.jpg` | `public/images/referencias/pisos/zc-09-instalado.jpg` |
 
-## 2C. Pisos — Perfiles de Transición (PT-01 a PT-06) — 0/6 listas
+## 2C. Pisos — Perfiles de Transición (PT-01 a PT-06) — 4/6 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
-| ⏳ Pendiente | `PT-01` | `SP03-PT01` | Perfil Transición Ref. PT-01 · Nogal Café | `public/images/catalogo/perfiles-transicion/pt-01.jpg` | `public/images/referencias/pisos/pt-01-instalado.jpg` |
-| ⏳ Pendiente | `PT-02` | `SP03-PT02` | Perfil Transición Ref. PT-02 · Blanco Arena Claro | `public/images/catalogo/perfiles-transicion/pt-02.jpg` | `public/images/referencias/pisos/pt-02-instalado.jpg` |
-| ⏳ Pendiente | `PT-03` | `SP03-PT03` | Perfil Transición Ref. PT-03 · Roble Miel Dorado | `public/images/catalogo/perfiles-transicion/pt-03.jpg` | `public/images/referencias/pisos/pt-03-instalado.jpg` |
-| ⏳ Pendiente | `PT-04` | `SP03-PT04` | Perfil Transición Ref. PT-04 · Cerezo Caoba Rojizo | `public/images/catalogo/perfiles-transicion/pt-04.jpg` | `public/images/referencias/pisos/pt-04-instalado.jpg` |
+| ✅ Listo | `PT-01` | `SP03-PT01` | Perfil Transición Ref. PT-01 · Nogal Café | `public/images/catalogo/perfiles-transicion/pt-01.jpg` | `public/images/referencias/pisos/pt-01-instalado.jpg` |
+| ✅ Listo | `PT-02` | `SP03-PT02` | Perfil Transición Ref. PT-02 · Blanco Arena Claro | `public/images/catalogo/perfiles-transicion/pt-02.jpg` | `public/images/referencias/pisos/pt-02-instalado.jpg` |
+| ✅ Listo | `PT-03` | `SP03-PT03` | Perfil Transición Ref. PT-03 · Roble Miel Dorado | `public/images/catalogo/perfiles-transicion/pt-03.jpg` | `public/images/referencias/pisos/pt-03-instalado.jpg` |
+| ✅ Listo | `PT-04` | `SP03-PT04` | Perfil Transición Ref. PT-04 · Cerezo Caoba Rojizo | `public/images/catalogo/perfiles-transicion/pt-04.jpg` | `public/images/referencias/pisos/pt-04-instalado.jpg` |
 | ⏳ Pendiente | `PT-05` | `SP03-PT05` | Perfil Transición Ref. PT-05 · Gris Arena Suave | `public/images/catalogo/perfiles-transicion/pt-05.jpg` | `public/images/referencias/pisos/pt-05-instalado.jpg` |
 | ⏳ Pendiente | `PT-06` | `SP03-PT06` | Perfil Transición Ref. PT-06 · Roble Natural Claro | `public/images/catalogo/perfiles-transicion/pt-06.jpg` | `public/images/referencias/pisos/pt-06-instalado.jpg` |
 
