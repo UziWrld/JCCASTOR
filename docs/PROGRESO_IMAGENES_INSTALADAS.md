@@ -9,27 +9,27 @@
 > ```
 > El script detecta automáticamente qué archivos ya existen en disco, activa la pestaña **"Foto catálogo | Así se ve instalado"** en esos productos y actualiza esta lista.
 
-## Resumen general: **50 / 111 listas** (61 pendientes)
+## Resumen general: **72 / 111 listas** (39 pendientes)
 
 ### Próxima tanda recomendada para retomar (cuando se renueve la cuota de imágenes)
-- [ ] **UV-15** (`UV-15`) — Lámina UV · Blanco Brillante Puro UV  
-  - Base real: `public/images/catalogo/laminas-uv/uv-15.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-15-instalado.jpg`
-- [ ] **UV-16** (`UV-16`) — Lámina UV · Mármol Blanco Veta Gris Suave  
-  - Base real: `public/images/catalogo/laminas-uv/uv-16.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-16-instalado.jpg`
-- [ ] **UV-17** (`UV-17`) — Lámina UV · Espejo Dorado UV  
-  - Base real: `public/images/catalogo/laminas-uv/uv-17.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-17-instalado.jpg`
-- [ ] **UV-18** (`UV-18`) — Lámina UV · Espejo Plata UV  
-  - Base real: `public/images/catalogo/laminas-uv/uv-18.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-18-instalado.jpg`
-- [ ] **UV-19** (`UV-19`) — Lámina UV · Espejo Rosa Cobre UV  
-  - Base real: `public/images/catalogo/laminas-uv/uv-19.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-19-instalado.jpg`
-- [ ] **UV-20** (`UV-20`) — Lámina UV · Espejo Negro Ahumado UV  
-  - Base real: `public/images/catalogo/laminas-uv/uv-20.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-20-instalado.jpg`
+- [ ] **UV-24** (`UV-24`) — Mural UV · Jaguar Neón Fuego  
+  - Base real: `public/images/catalogo/laminas-uv/uv-24.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-24-instalado.jpg`
+- [ ] **UV-25** (`UV-25`) — Mural UV · Caballo Oscuro Clásico  
+  - Base real: `public/images/catalogo/laminas-uv/uv-25.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-25-instalado.jpg`
+- [ ] **UV-27** (`UV-27`) — Mural UV · Gato Siamés Ojos Azules  
+  - Base real: `public/images/catalogo/laminas-uv/uv-27.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-27-instalado.jpg`
+- [ ] **WP-12** (`WP-12`) — Lama WPC · Madera Cedro Cálido  
+  - Base real: `public/images/catalogo/lamas-wpc/wp-12.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/wp-12-instalado.jpg`
+- [ ] **WP-13** (`WP-13`) — Lama WPC · Nogal Grisáceo Ahumado  
+  - Base real: `public/images/catalogo/lamas-wpc/wp-13.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/wp-13-instalado.jpg`
+- [ ] **WP-14** (`WP-14`) — Lama WPC · Roble Arena Claro  
+  - Base real: `public/images/catalogo/lamas-wpc/wp-14.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/wp-14-instalado.jpg`
 
 ---
 
@@ -89,7 +89,7 @@
 | ✅ Listo | `PT-05` | `PT-05` | Perfil Transición · Gris Arena Suave | `public/images/catalogo/perfiles-transicion/pt-05.jpg` | `public/images/referencias/pisos/pt-05-instalado.jpg` |
 | ✅ Listo | `PT-06` | `PT-06` | Perfil Transición · Roble Natural Claro | `public/images/catalogo/perfiles-transicion/pt-06.jpg` | `public/images/referencias/pisos/pt-06-instalado.jpg` |
 
-## 3A. Paredes — Láminas UV Mármol y Espejo (UV-01 a UV-20) — 14/20 listas
+## 3A. Paredes — Láminas UV Mármol y Espejo (UV-01 a UV-20) — 20/20 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
@@ -107,40 +107,40 @@
 | ✅ Listo | `UV-12` | `UV-12` | Lámina UV · Mármol Blanco Veta Gris Marcada | `public/images/catalogo/laminas-uv/uv-12.jpg` | `public/images/referencias/paredes/uv-12-instalado.jpg` |
 | ✅ Listo | `UV-13` | `UV-13` | Lámina UV · Mármol Gris Perla Veta Oro | `public/images/catalogo/laminas-uv/uv-13.jpg` | `public/images/referencias/paredes/uv-13-instalado.jpg` |
 | ✅ Listo | `UV-14` | `UV-14` | Lámina UV · Mármol Calacatta Gris y Oro | `public/images/catalogo/laminas-uv/uv-14.jpg` | `public/images/referencias/paredes/uv-14-instalado.jpg` |
-| ⏳ Pendiente | `UV-15` | `UV-15` | Lámina UV · Blanco Brillante Puro UV | `public/images/catalogo/laminas-uv/uv-15.jpg` | `public/images/referencias/paredes/uv-15-instalado.jpg` |
-| ⏳ Pendiente | `UV-16` | `UV-16` | Lámina UV · Mármol Blanco Veta Gris Suave | `public/images/catalogo/laminas-uv/uv-16.jpg` | `public/images/referencias/paredes/uv-16-instalado.jpg` |
-| ⏳ Pendiente | `UV-17` | `UV-17` | Lámina UV · Espejo Dorado UV | `public/images/catalogo/laminas-uv/uv-17.jpg` | `public/images/referencias/paredes/uv-17-instalado.jpg` |
-| ⏳ Pendiente | `UV-18` | `UV-18` | Lámina UV · Espejo Plata UV | `public/images/catalogo/laminas-uv/uv-18.jpg` | `public/images/referencias/paredes/uv-18-instalado.jpg` |
-| ⏳ Pendiente | `UV-19` | `UV-19` | Lámina UV · Espejo Rosa Cobre UV | `public/images/catalogo/laminas-uv/uv-19.jpg` | `public/images/referencias/paredes/uv-19-instalado.jpg` |
-| ⏳ Pendiente | `UV-20` | `UV-20` | Lámina UV · Espejo Negro Ahumado UV | `public/images/catalogo/laminas-uv/uv-20.jpg` | `public/images/referencias/paredes/uv-20-instalado.jpg` |
+| ✅ Listo | `UV-15` | `UV-15` | Lámina UV · Blanco Brillante Puro UV | `public/images/catalogo/laminas-uv/uv-15.jpg` | `public/images/referencias/paredes/uv-15-instalado.jpg` |
+| ✅ Listo | `UV-16` | `UV-16` | Lámina UV · Mármol Blanco Veta Gris Suave | `public/images/catalogo/laminas-uv/uv-16.jpg` | `public/images/referencias/paredes/uv-16-instalado.jpg` |
+| ✅ Listo | `UV-17` | `UV-17` | Lámina UV · Espejo Dorado UV | `public/images/catalogo/laminas-uv/uv-17.jpg` | `public/images/referencias/paredes/uv-17-instalado.jpg` |
+| ✅ Listo | `UV-18` | `UV-18` | Lámina UV · Espejo Plata UV | `public/images/catalogo/laminas-uv/uv-18.jpg` | `public/images/referencias/paredes/uv-18-instalado.jpg` |
+| ✅ Listo | `UV-19` | `UV-19` | Lámina UV · Espejo Rosa Cobre UV | `public/images/catalogo/laminas-uv/uv-19.jpg` | `public/images/referencias/paredes/uv-19-instalado.jpg` |
+| ✅ Listo | `UV-20` | `UV-20` | Lámina UV · Espejo Negro Ahumado UV | `public/images/catalogo/laminas-uv/uv-20.jpg` | `public/images/referencias/paredes/uv-20-instalado.jpg` |
 
-## 3B. Paredes — Murales UV Artísticos y Animales (UV-21 a UV-27) — 0/7 listas
+## 3B. Paredes — Murales UV Artísticos y Animales (UV-21 a UV-27) — 4/7 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
-| ⏳ Pendiente | `UV-21` | `UV-21` | Mural UV · Virgen María Nubes | `public/images/catalogo/laminas-uv/uv-21.jpg` | `public/images/referencias/paredes/uv-21-instalado.jpg` |
-| ⏳ Pendiente | `UV-22` | `UV-22` | Mural UV · Virgen en Oración Dorado | `public/images/catalogo/laminas-uv/uv-22.jpg` | `public/images/referencias/paredes/uv-22-instalado.jpg` |
-| ⏳ Pendiente | `UV-23` | `UV-23` | Mural UV · Caballo Dorado al Galope | `public/images/catalogo/laminas-uv/uv-23.jpg` | `public/images/referencias/paredes/uv-23-instalado.jpg` |
+| ✅ Listo | `UV-21` | `UV-21` | Mural UV · Virgen María Nubes | `public/images/catalogo/laminas-uv/uv-21.jpg` | `public/images/referencias/paredes/uv-21-instalado.jpg` |
+| ✅ Listo | `UV-22` | `UV-22` | Mural UV · Virgen en Oración Dorado | `public/images/catalogo/laminas-uv/uv-22.jpg` | `public/images/referencias/paredes/uv-22-instalado.jpg` |
+| ✅ Listo | `UV-23` | `UV-23` | Mural UV · Caballo Dorado al Galope | `public/images/catalogo/laminas-uv/uv-23.jpg` | `public/images/referencias/paredes/uv-23-instalado.jpg` |
 | ⏳ Pendiente | `UV-24` | `UV-24` | Mural UV · Jaguar Neón Fuego | `public/images/catalogo/laminas-uv/uv-24.jpg` | `public/images/referencias/paredes/uv-24-instalado.jpg` |
 | ⏳ Pendiente | `UV-25` | `UV-25` | Mural UV · Caballo Oscuro Clásico | `public/images/catalogo/laminas-uv/uv-25.jpg` | `public/images/referencias/paredes/uv-25-instalado.jpg` |
-| ⏳ Pendiente | `UV-26` | `UV-26` | Mural UV · Tigre Blanco Humo | `public/images/catalogo/laminas-uv/uv-26.jpg` | `public/images/referencias/paredes/uv-26-instalado.jpg` |
+| ✅ Listo | `UV-26` | `UV-26` | Mural UV · Tigre Blanco Humo | `public/images/catalogo/laminas-uv/uv-26.jpg` | `public/images/referencias/paredes/uv-26-instalado.jpg` |
 | ⏳ Pendiente | `UV-27` | `UV-27` | Mural UV · Gato Siamés Ojos Azules | `public/images/catalogo/laminas-uv/uv-27.jpg` | `public/images/referencias/paredes/uv-27-instalado.jpg` |
 
-## 3C. Paredes — Lamas Decorativas WPC Interior (WP-01 a WP-23) — 0/23 listas
+## 3C. Paredes — Lamas Decorativas WPC Interior (WP-01 a WP-23) — 11/23 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
-| ⏳ Pendiente | `WP-01` | `WP-01` | Lama WPC · Mármol Blanco Dorado | `public/images/catalogo/lamas-wpc/wp-01.jpg` | `public/images/referencias/paredes/wp-01-instalado.jpg` |
-| ⏳ Pendiente | `WP-02` | `WP-02` | Lama WPC · Negro Mate | `public/images/catalogo/lamas-wpc/wp-02.jpg` | `public/images/referencias/paredes/wp-02-instalado.jpg` |
-| ⏳ Pendiente | `WP-03` | `WP-03` | Lama WPC · Mármol Gris Oscuro | `public/images/catalogo/lamas-wpc/wp-03.jpg` | `public/images/referencias/paredes/wp-03-instalado.jpg` |
-| ⏳ Pendiente | `WP-04` | `WP-04` | Lama WPC · Nogal con Ranura Negra | `public/images/catalogo/lamas-wpc/wp-04.jpg` | `public/images/referencias/paredes/wp-04-instalado.jpg` |
-| ⏳ Pendiente | `WP-05` | `WP-05` | Lama WPC · Roble Natural Ranura Negra | `public/images/catalogo/lamas-wpc/wp-05.jpg` | `public/images/referencias/paredes/wp-05-instalado.jpg` |
-| ⏳ Pendiente | `WP-06` | `WP-06` | Lama WPC · Mármol Gris Claro | `public/images/catalogo/lamas-wpc/wp-06.jpg` | `public/images/referencias/paredes/wp-06-instalado.jpg` |
-| ⏳ Pendiente | `WP-07` | `WP-07` | Lama WPC · Mármol Gris Veta Dorada | `public/images/catalogo/lamas-wpc/wp-07.jpg` | `public/images/referencias/paredes/wp-07-instalado.jpg` |
-| ⏳ Pendiente | `WP-08` | `WP-08` | Lama WPC · Negro Mármol Veta Dorada | `public/images/catalogo/lamas-wpc/wp-08.jpg` | `public/images/referencias/paredes/wp-08-instalado.jpg` |
-| ⏳ Pendiente | `WP-09` | `WP-09` | Lama WPC · Roble Natural Claro | `public/images/catalogo/lamas-wpc/wp-09.jpg` | `public/images/referencias/paredes/wp-09-instalado.jpg` |
-| ⏳ Pendiente | `WP-10` | `WP-10` | Lama WPC · Roble Miel Suave | `public/images/catalogo/lamas-wpc/wp-10.jpg` | `public/images/referencias/paredes/wp-10-instalado.jpg` |
-| ⏳ Pendiente | `WP-11` | `WP-11` | Lama WPC · Gris Cemento Ranura Negra | `public/images/catalogo/lamas-wpc/wp-11.jpg` | `public/images/referencias/paredes/wp-11-instalado.jpg` |
+| ✅ Listo | `WP-01` | `WP-01` | Lama WPC · Mármol Blanco Dorado | `public/images/catalogo/lamas-wpc/wp-01.jpg` | `public/images/referencias/paredes/wp-01-instalado.jpg` |
+| ✅ Listo | `WP-02` | `WP-02` | Lama WPC · Negro Mate | `public/images/catalogo/lamas-wpc/wp-02.jpg` | `public/images/referencias/paredes/wp-02-instalado.jpg` |
+| ✅ Listo | `WP-03` | `WP-03` | Lama WPC · Mármol Gris Oscuro | `public/images/catalogo/lamas-wpc/wp-03.jpg` | `public/images/referencias/paredes/wp-03-instalado.jpg` |
+| ✅ Listo | `WP-04` | `WP-04` | Lama WPC · Nogal con Ranura Negra | `public/images/catalogo/lamas-wpc/wp-04.jpg` | `public/images/referencias/paredes/wp-04-instalado.jpg` |
+| ✅ Listo | `WP-05` | `WP-05` | Lama WPC · Roble Natural Ranura Negra | `public/images/catalogo/lamas-wpc/wp-05.jpg` | `public/images/referencias/paredes/wp-05-instalado.jpg` |
+| ✅ Listo | `WP-06` | `WP-06` | Lama WPC · Mármol Gris Claro | `public/images/catalogo/lamas-wpc/wp-06.jpg` | `public/images/referencias/paredes/wp-06-instalado.jpg` |
+| ✅ Listo | `WP-07` | `WP-07` | Lama WPC · Mármol Gris Veta Dorada | `public/images/catalogo/lamas-wpc/wp-07.jpg` | `public/images/referencias/paredes/wp-07-instalado.jpg` |
+| ✅ Listo | `WP-08` | `WP-08` | Lama WPC · Negro Mármol Veta Dorada | `public/images/catalogo/lamas-wpc/wp-08.jpg` | `public/images/referencias/paredes/wp-08-instalado.jpg` |
+| ✅ Listo | `WP-09` | `WP-09` | Lama WPC · Roble Natural Claro | `public/images/catalogo/lamas-wpc/wp-09.jpg` | `public/images/referencias/paredes/wp-09-instalado.jpg` |
+| ✅ Listo | `WP-10` | `WP-10` | Lama WPC · Roble Miel Suave | `public/images/catalogo/lamas-wpc/wp-10.jpg` | `public/images/referencias/paredes/wp-10-instalado.jpg` |
+| ✅ Listo | `WP-11` | `WP-11` | Lama WPC · Gris Cemento Ranura Negra | `public/images/catalogo/lamas-wpc/wp-11.jpg` | `public/images/referencias/paredes/wp-11-instalado.jpg` |
 | ⏳ Pendiente | `WP-12` | `WP-12` | Lama WPC · Madera Cedro Cálido | `public/images/catalogo/lamas-wpc/wp-12.jpg` | `public/images/referencias/paredes/wp-12-instalado.jpg` |
 | ⏳ Pendiente | `WP-13` | `WP-13` | Lama WPC · Nogal Grisáceo Ahumado | `public/images/catalogo/lamas-wpc/wp-13.jpg` | `public/images/referencias/paredes/wp-13-instalado.jpg` |
 | ⏳ Pendiente | `WP-14` | `WP-14` | Lama WPC · Roble Arena Claro | `public/images/catalogo/lamas-wpc/wp-14.jpg` | `public/images/referencias/paredes/wp-14-instalado.jpg` |
@@ -188,8 +188,8 @@
 | ⏳ Pendiente | `LM-02` | `LM-02` | Listón Panel PS · Blanco con Detalle Dorado | `public/images/catalogo/listones-metalicos/lm-02.jpg` | `public/images/referencias/paredes/lm-02-instalado.jpg` |
 | ⏳ Pendiente | `LM-03` | `LM-03` | Listón Panel PS · Nogal con Detalle Dorado | `public/images/catalogo/listones-metalicos/lm-03.jpg` | `public/images/referencias/paredes/lm-03-instalado.jpg` |
 
-## 3F. Paredes — WPC Exterior (P15) — 0/1 listas
+## 3F. Paredes — WPC Exterior (P15) — 1/1 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
-| ⏳ Pendiente | `P15` | `P15` | WPC Exterior 21 × 2,90 m | `public/images/prod-pared-wpc.jpg` | `public/images/referencias/paredes/wpc-exterior-instalado.jpg` |
+| ✅ Listo | `P15` | `P15` | WPC Exterior 21 × 2,90 m | `public/images/prod-pared-wpc.jpg` | `public/images/referencias/paredes/wpc-exterior-instalado.jpg` |

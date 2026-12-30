@@ -434,7 +434,7 @@ PISOS_SPC_REFS.forEach(([num, refName, finish, color, hex, featured], idx) => {
     specs: {
       Tono: refName,
       Material: "SPC núcleo mineral rígido",
-      Presentación: "Caja 2,233 m² (nuevo formato 2 m²)",
+      Presentación: "Caja 2,0 m²",
       Sistema: "Clic sin pegante · 100% impermeable",
     },
     features: [
@@ -453,12 +453,12 @@ PISOS_SPC_REFS.forEach(([num, refName, finish, color, hex, featured], idx) => {
       finish,
       color,
       colorHex: hex,
-      format: "Caja 2,233 m² (nuevo formato 2 m²)",
+      format: "Caja 2,0 m²",
       lengthMm: 1220,
       widthMm: 180,
       thicknessMm: 4,
       saleUnit: "box",
-      coverageM2: 2.233,
+      coverageM2: 2.0,
       unitsPerBox: null,
       priceRetail: 134000,
     },
