@@ -84,7 +84,7 @@ const STEPS: LayerStep[] = [
     shortLabel: "Piso SPC",
     tag: "Alto tráfico",
     title: "Piso SPC Clic + Guarda Escoba",
-    metric: "Caja 2,233 m² (nuevo 2 m²) · 100% impermeable",
+    metric: "Caja 2,0 m² · 100% impermeable",
     description:
       "Núcleo mineral rígido con sistema clic sin pegantes sobre piso existente nivelado, complementado con guarda escoba y perfil finalizador.",
     bullets: [

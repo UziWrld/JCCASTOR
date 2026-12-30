@@ -8,11 +8,19 @@ export function HomeFaq() {
   const items = [
     {
       q: "¿Cuál es la diferencia entre Lámina UV, Lama WPC, Panel PS y Piso SPC?",
-      a: "Las Láminas UV (1,22 × 2,44 m) son paneles lisos de alto brillo tipo mármol o espejo, ideales para baños, cocinas y muros limpios. Las Lamas WPC (16 × 2,90 m) son paneles acanalados de madera-polímero que aportan textura y calidez en muros de TV o salas. El Panel PS (14,5 × 2,90 m) es poliestireno ultraliviano con detalles decorativos. Y el Piso SPC es piso rígido mineral con sistema clic 100% impermeable que se instala sin pegante.",
+      a: "Las Láminas UV (1,22 × 2,44 m) son paneles lisos de alto brillo tipo mármol o espejo, ideales para baños, cocinas y muros limpios. Las Lamas WPC (16 × 2,90 m) son paneles acanalados de madera-polímero que aportan textura y calidez en muros de TV o salas. El Panel PS (14,5 × 2,90 m) es poliestireno ultraliviano con detalles decorativos. Y el Piso SPC (caja de 2,0 m²) es piso rígido mineral con sistema clic 100% impermeable que se instala sin pegante.",
     },
     {
-      q: "¿Cómo funciona la cotización por WhatsApp? ¿Debo pagar en la página?",
-      a: `No manejamos pagos en línea ni pedimos tarjetas. Solo eliges tus acabados, usas la calculadora de m² si la necesitas, agregas los productos a tu lista y envías el resumen con folio y cantidades directo a nuestro WhatsApp oficial (${settings.whatsappDisplay}) para confirmar disponibilidad y despacho.`,
+      q: "¿Cómo funcionan los precios y los descuentos por cantidad?",
+      a: `En la página publicamos precios fijos para que calcules tu presupuesto al instante. Si vas a llevar varias unidades o remodelar varios espacios, escríbenos directo por WhatsApp (${settings.whatsappDisplay}) y te cotizamos tu descuento.`,
+    },
+    {
+      q: "¿Qué medios de pago aceptan y manejan IVA?",
+      a: `No procesamos pagos en línea ni pedimos datos de tarjeta en el sitio web. Al confirmar tu pedido aceptamos ${BUSINESS_DEFAULTS.paymentMethods.toLowerCase()}. PVC JC CASTOR es ${BUSINESS_DEFAULTS.taxRegime.toLowerCase()}.`,
+    },
+    {
+      q: "¿Ofrecen servicio de instalación y cómo funciona el transporte?",
+      a: `Sí ofrecemos servicio de instalación (dando prioridad a quienes compran el material con nosotros): para consultar cobertura y cotizar la instalación, háblanos directamente por WhatsApp (${settings.whatsappDisplay}). En transporte, puedes retirar en nuestro punto de venta o te ayudamos a coordinar un acarreo — te pasamos la tarifa que nos indique el conductor y tú asumes el pago del transporte.`,
     },
     {
       q: "¿Qué porcentaje de desperdicio debo elegir en la calculadora?",
@@ -45,7 +53,7 @@ export function HomeFaq() {
             Preguntas frecuentes
           </h2>
           <p className="text-sm text-stone-600 leading-relaxed">
-            Resolvemos las dudas más comunes sobre materiales, cálculo de metraje y cotización directa en Bucaramanga.
+            Resolvemos las dudas más comunes sobre materiales, pagos, transporte, servicio de instalación y descuentos por volumen en Bucaramanga.
           </p>
         </div>
 

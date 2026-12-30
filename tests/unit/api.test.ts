@@ -4,11 +4,13 @@ import { DEFAULT_SITE_SETTINGS } from "@/config/business";
 import type { CatalogRepository } from "@/lib/data/repository";
 import type { AppEnv } from "@/server/env";
 import { securityHeadersMiddleware } from "@/server/middleware/security-headers";
+import { signHs256Jwt } from "@/server/middleware/auth";
+import { timingSafeEqualStrings } from "@/server/middleware/rateLimit";
 import { adminRoutes } from "@/server/routes/admin";
 import { publicRoutes } from "@/server/routes/public";
 import { quoteRoutes } from "@/server/routes/quotes";
 import { sitemapRoutes } from "@/server/routes/sitemap";
-import type { Category, Product } from "@/types/domain";
+import type { Category, Product, QuoteRecord } from "@/types/domain";
 
 function createMockRepo(): CatalogRepository {
   const categories: Category[] = [
@@ -76,6 +78,47 @@ function createMockRepo(): CatalogRepository {
     deleteCategory: async () => {},
     upsertProduct: async () => products[0]!,
     deleteProduct: async () => {},
+    patchProductFlags: async (_id, flags) => ({
+      ...products[0]!,
+      isActive: flags.isActive ?? products[0]!.isActive,
+      isFeatured: flags.isFeatured ?? products[0]!.isFeatured,
+    }),
+    updateProductImage: async (id, input) => ({
+      id,
+      url: "/images/prod-techo-blanco.svg",
+      alt: input.alt ?? "Alt actualizado",
+      sortOrder: input.sortOrder ?? 0,
+      isCover: input.isCover ?? false,
+      variantId: null,
+    }),
+    listQuotesAdmin: async () => [
+      {
+        id: "q1",
+        folio: "JC-20261230-AB23",
+        modality: "detal",
+        customerName: "Ana Gómez",
+        customerCity: "Bucaramanga",
+        customerType: "hogar",
+        notes: null,
+        items: [],
+        estTotal: 76000,
+        status: "sent",
+        createdAt: "2026-12-30 10:00:00",
+      } satisfies QuoteRecord,
+    ],
+    updateQuoteStatus: async (id, status) => ({
+      id,
+      folio: "JC-20261230-AB23",
+      modality: "detal",
+      customerName: "Ana Gómez",
+      customerCity: "Bucaramanga",
+      customerType: "hogar",
+      notes: null,
+      items: [],
+      estTotal: 76000,
+      status,
+      createdAt: "2026-12-30 10:00:00",
+    }),
     upsertVariant: async () => {
       throw new Error("not used");
     },
@@ -171,5 +214,70 @@ describe("Worker API routes", () => {
     const xml = await res.text();
     expect(xml).toContain("/categoria/techos-pvc");
     expect(xml).toContain("/producto/panel-cielo-raso-pvc-blanco-8mm");
+  });
+
+  it("rutas admin nuevas exigen autenticación y permiten gestionar cotizaciones, flags e imágenes", async () => {
+    const unauthQuotes = await app.request("/api/admin/quotes");
+    expect(unauthQuotes.status).toBe(401);
+
+    const secret = "test-secret-hs256";
+    const token = await signHs256Jwt(
+      { sub: "local-admin", email: "admin@pvcjccastor.com", role: "admin" },
+      secret,
+    );
+    const env = { ADMIN_JWT_SECRET: secret } as AppEnv["Bindings"];
+    const authHeaders = {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    };
+
+    const quotesRes = await app.request("/api/admin/quotes", { headers: authHeaders }, env);
+    expect(quotesRes.status).toBe(200);
+    const quotes = (await quotesRes.json()) as QuoteRecord[];
+    expect(quotes).toHaveLength(1);
+    expect(quotes[0]?.folio).toBe("JC-20261230-AB23");
+
+    const patchQuoteRes = await app.request(
+      "/api/admin/quotes/q1",
+      {
+        method: "PATCH",
+        headers: authHeaders,
+        body: JSON.stringify({ status: "contacted" }),
+      },
+      env,
+    );
+    expect(patchQuoteRes.status).toBe(200);
+    const updatedQuote = (await patchQuoteRes.json()) as QuoteRecord;
+    expect(updatedQuote.status).toBe("contacted");
+
+    const patchProdRes = await app.request(
+      "/api/admin/products/p1",
+      {
+        method: "PATCH",
+        headers: authHeaders,
+        body: JSON.stringify({ isFeatured: false }),
+      },
+      env,
+    );
+    expect(patchProdRes.status).toBe(200);
+    const patchedProd = (await patchProdRes.json()) as Product;
+    expect(patchedProd.isFeatured).toBe(false);
+
+    const patchImgRes = await app.request(
+      "/api/admin/images/img1",
+      {
+        method: "PATCH",
+        headers: authHeaders,
+        body: JSON.stringify({ isCover: true, alt: "Así se ve instalado" }),
+      },
+      env,
+    );
+    expect(patchImgRes.status).toBe(200);
+  });
+
+  it("timingSafeEqualStrings compara correctamente cadenas iguales y distintas", async () => {
+    expect(await timingSafeEqualStrings("clave-secreta", "clave-secreta")).toBe(true);
+    expect(await timingSafeEqualStrings("clave-secreta", "clave-distinta")).toBe(false);
+    expect(await timingSafeEqualStrings("a", "ab")).toBe(false);
   });
 });

@@ -7,9 +7,13 @@ import type {
   ProductFilters,
   ProductImage,
   ProductImageInput,
+  ProductImageUpdateInput,
+  ProductQuickPatchInput,
   ProductUpsertInput,
   ProductWithVariants,
   QuoteLogInput,
+  QuoteRecord,
+  QuoteStatus,
   SiteSettings,
   Variant,
   VariantUpsertInput,
@@ -152,6 +156,13 @@ export const api = {
       },
     ),
 
+  adminPatchProduct: (id: string, input: ProductQuickPatchInput) =>
+    request<Product>(`/api/admin/products/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(input),
+      auth: true,
+    }),
+
   adminDeleteProduct: (id: string) =>
     request<{ ok: boolean }>(`/api/admin/products/${id}`, {
       method: "DELETE",
@@ -192,11 +203,38 @@ export const api = {
       auth: true,
     }),
 
+  adminUpdateProductImage: (id: string, input: ProductImageUpdateInput) =>
+    request<ProductImage>(`/api/admin/images/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(input),
+      auth: true,
+    }),
+
   adminDeleteProductImage: (id: string) =>
     request<{ ok: boolean }>(`/api/admin/images/${id}`, {
       method: "DELETE",
       auth: true,
     }),
+
+  adminListQuotes: (filters?: { status?: QuoteStatus; q?: string }) => {
+    const params = new URLSearchParams();
+    if (filters?.status) params.set("status", filters.status);
+    if (filters?.q) params.set("q", filters.q);
+    const qs = params.toString();
+    return request<QuoteRecord[]>(`/api/admin/quotes${qs ? `?${qs}` : ""}`, {
+      auth: true,
+    });
+  },
+
+  adminUpdateQuoteStatus: (id: string, status: QuoteStatus) =>
+    request<QuoteRecord>(`/api/admin/quotes/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+      auth: true,
+    }),
+
+  adminGetSettings: () =>
+    request<SiteSettings>("/api/admin/settings", { auth: true }),
 
   adminUpdateSettings: (input: Partial<SiteSettings>) =>
     request<SiteSettings>("/api/admin/settings", {

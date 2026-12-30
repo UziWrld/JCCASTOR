@@ -77,6 +77,7 @@ export function QuoteFlowContent({
       name: customer.name ?? "",
       city: customer.city ?? "",
       type: customer.type ?? "hogar",
+      needsInstallation: customer.needsInstallation ?? false,
       notes: customer.notes ?? "",
       hp: "",
     },
@@ -88,6 +89,7 @@ export function QuoteFlowContent({
         name: values.name,
         city: values.city,
         type: values.type,
+        needsInstallation: values.needsInstallation,
         notes: values.notes,
       });
     });
@@ -157,6 +159,7 @@ export function QuoteFlowContent({
       name: "",
       city: "",
       type: "hogar",
+      needsInstallation: false,
       notes: "",
       hp: "",
     });

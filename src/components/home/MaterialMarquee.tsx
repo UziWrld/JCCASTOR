@@ -8,7 +8,7 @@ const MARQUEE_ITEMS = [
   "UV Marmolizada 1,22 × 2,44 m",
   "Panel PS 14,5 × 2,90 m",
   "Rollos Adhesivos & WPC 60×3 m",
-  "Piso SPC Clic 2,233 m²",
+  "Piso SPC Clic · Caja 2,0 m²",
   "LED 12W · 18W · 24W & Pastel",
   "Estructura 2,44 m & Perfilería 5,95 m",
   "Pegante SJ · Tornillería · Anclajes",

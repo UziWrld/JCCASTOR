@@ -8,8 +8,15 @@ import {
   Home as HomeIcon,
   MapPin,
   MessageCircle,
+  Phone,
 } from "lucide-react";
-import { InstagramIcon } from "@/components/icons/InstagramIcon";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  TikTokIcon,
+} from "@/components/icons/SocialIcons";
+import { StoreMiniMap } from "@/components/location/StoreMiniMap";
 import { Button } from "@/components/ui/button";
 import { ProductGrid } from "@/components/catalog/ProductGrid";
 import { HeroShowroom } from "@/components/home/HeroShowroom";
@@ -282,17 +289,17 @@ export function Home() {
             {
               icon: HomeIcon,
               title: "Hogares y remodelaciones",
-              text: "Compra desde una unidad. Usa nuestra calculadora de m² y desperdicio para no pedir de menos ni de más.",
+              text: "Compra desde una unidad con precios claros. Si necesitas servicio de instalación, lo cotizas directamente con nosotros por WhatsApp.",
             },
             {
               icon: Hammer,
               title: "Maestros de obra",
-              text: "Materiales livianos, machihembrados y de rápida instalación con toda la perfilería y luminarias en un solo lugar.",
+              text: "Materiales livianos, machihembrados y de rápida instalación con toda la perfilería y luminarias listas para retirar en un solo lugar.",
             },
             {
               icon: Building2,
               title: "Obras y proyectos",
-              text: "Arma listas completas con medidas y cantidades; confirmamos disponibilidad real y despacho directo por WhatsApp.",
+              text: "Arma listas completas con medidas y cantidades; por WhatsApp confirmamos disponibilidad real y aplicamos descuento según la cantidad.",
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -321,70 +328,138 @@ export function Home() {
 
       {/* Ubicación y horario (contraste WCAG AA sobre slate-brand) */}
       <section className="dark-surface js-visit-section bg-slate-brand text-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 grid gap-8 md:grid-cols-2 items-center">
-          <div className="js-visit-panel space-y-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-ochre-300">
-              Punto de venta en Santander
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold">
-              Visítanos en Bucaramanga
-            </h2>
-            <ul className="space-y-3 text-sm sm:text-base text-white/95">
-              <li className="flex items-start gap-2.5">
-                <MapPin
-                  className="h-5 w-5 text-ochre-300 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>{settings.address}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Clock
-                  className="h-5 w-5 text-ochre-300 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>{BUSINESS_DEFAULTS.hoursDisplay}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <InstagramIcon className="h-5 w-5 text-ochre-300 shrink-0 mt-0.5" />
-                <a
-                  href={settings.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ochre-300"
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
+          <div className="grid gap-8 md:grid-cols-2 items-center">
+            <div className="js-visit-panel space-y-4">
+              <p className="text-xs font-bold uppercase tracking-widest text-ochre-300">
+                Punto de venta en Santander
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold">
+                Visítanos en Bucaramanga
+              </h2>
+              <ul className="space-y-3 text-sm sm:text-base text-white/95">
+                <li className="flex items-start gap-2.5">
+                  <MapPin
+                    className="h-5 w-5 text-ochre-300 shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <a
+                    href={BUSINESS_DEFAULTS.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 hover:text-ochre-300"
+                  >
+                    {settings.address}
+                  </a>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Clock
+                    className="h-5 w-5 text-ochre-300 shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>{BUSINESS_DEFAULTS.hoursDisplay}</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <Phone
+                    className="h-5 w-5 text-ochre-300 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <a
+                    href={`tel:+${settings.whatsappNumber}`}
+                    className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-ochre-300"
+                  >
+                    Llamar: {settings.whatsappDisplay}
+                  </a>
+                </li>
+                <li className="pt-1">
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      {
+                        label: "Instagram",
+                        href: settings.instagramUrl,
+                        icon: InstagramIcon,
+                      },
+                      {
+                        label: "Facebook",
+                        href: BUSINESS_DEFAULTS.facebookUrl,
+                        icon: FacebookIcon,
+                      },
+                      {
+                        label: "TikTok",
+                        href: BUSINESS_DEFAULTS.tiktokUrl,
+                        icon: TikTokIcon,
+                      },
+                      {
+                        label: "LinkedIn",
+                        href: BUSINESS_DEFAULTS.linkedinUrl,
+                        icon: LinkedInIcon,
+                      },
+                    ].map((social) => {
+                      const Icon = social.icon;
+                      return (
+                        <a
+                          key={social.label}
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/25 bg-carbon-950/40 px-3 text-xs font-semibold text-white transition-colors hover:border-ochre-300 hover:bg-carbon-950/70 hover:text-ochre-300"
+                        >
+                          <Icon className="h-4 w-4 text-ochre-300 shrink-0" />
+                          <span>{social.label}</span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div className="js-visit-panel border border-white/20 bg-carbon-950 p-6 sm:p-7 space-y-4">
+              <h3 className="font-display text-2xl font-bold text-paper-50">
+                ¿Ya tienes las medidas de tu obra?
+              </h3>
+              <p className="text-sm text-stone-300">
+                Escríbenos directamente a nuestro WhatsApp comercial{" "}
+                <strong className="text-paper-50">
+                  {settings.whatsappDisplay}
+                </strong>{" "}
+                o arma tu lista desde el catálogo.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Button asChild size="lg" className="flex-1">
+                  <a href={waUrl} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                    <span>Escribir por WhatsApp</span>
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outlineDark"
+                  className="flex-1"
                 >
-                  @pvcjccastor en Instagram
-                </a>
-              </li>
-            </ul>
+                  <a
+                    href={BUSINESS_DEFAULTS.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MapPin
+                      className="h-5 w-5 text-brand-500"
+                      aria-hidden="true"
+                    />
+                    <span>Cómo llegar</span>
+                  </a>
+                </Button>
+              </div>
+            </div>
           </div>
 
-          <div className="js-visit-panel border border-white/20 bg-carbon-950 p-6 sm:p-7 space-y-4">
-            <h3 className="font-display text-2xl font-bold text-paper-50">
-              ¿Ya tienes las medidas de tu obra?
-            </h3>
-            <p className="text-sm text-stone-300">
-              Escríbenos directamente a nuestro WhatsApp comercial{" "}
-              <strong className="text-paper-50">
-                {settings.whatsappDisplay}
-              </strong>{" "}
-              o arma tu lista desde el catálogo.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Button asChild size="lg" className="flex-1">
-                <a href={waUrl} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                  <span>Escribir por WhatsApp</span>
-                </a>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outlineDark"
-                className="flex-1"
-              >
-                <Link to="/contacto">Cómo llegar</Link>
-              </Button>
-            </div>
+          <div className="js-visit-panel">
+            <StoreMiniMap
+              address={settings.address}
+              businessName={settings.businessName}
+              variant="compact"
+            />
           </div>
         </div>
       </section>

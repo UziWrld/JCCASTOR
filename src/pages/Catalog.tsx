@@ -30,6 +30,19 @@ import type { ProductSort } from "@/types/domain";
 import { useNavigate } from "react-router";
 import { cn } from "@/lib/utils";
 
+const SPACE_SHORTCUTS: Array<{
+  label: string;
+  hint: string;
+  cat: string;
+  q?: string;
+}> = [
+  { label: "Baño o cocina", hint: "Láminas UV impermeables", cat: "paredes", q: "Lámina UV" },
+  { label: "Sala o muro TV", hint: "Lamas WPC y mármol", cat: "paredes", q: "Lama WPC" },
+  { label: "Techo / Cielorraso", hint: "Láminas PVC + LED", cat: "techos-pvc" },
+  { label: "Piso nuevo", hint: "Piso SPC clic 2,0 m²", cat: "pisos", q: "Piso SPC" },
+  { label: "Fachada o exterior", hint: "WPC Exterior", cat: "paredes", q: "WPC Exterior" },
+];
+
 const CATEGORY_SUBLINES: Record<
   string,
   Array<{ label: string; q?: string }>
@@ -189,6 +202,37 @@ export function Catalog() {
             </span>
           </div>
         </div>
+
+        {/* Guía rápida por espacio para compradores no técnicos */}
+        {!filters.categorySlug && !filters.q && (
+          <div className="flex flex-wrap items-center gap-2 rounded-md border border-stone-200 bg-white px-3.5 py-2.5">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-brand mr-1">
+              ¿Qué espacio remodelas?
+            </span>
+            {SPACE_SHORTCUTS.map((sp) => (
+              <button
+                key={sp.label}
+                type="button"
+                onClick={() =>
+                  updateParams({
+                    cat: sp.cat,
+                    q: sp.q,
+                    finish: undefined,
+                    color: undefined,
+                    format: undefined,
+                    page: undefined,
+                  })
+                }
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-stone-300 bg-paper-50 px-3 text-xs font-semibold text-carbon-950 transition-colors hover:border-brand-500 hover:text-brand-ink cursor-pointer"
+              >
+                <span>{sp.label}</span>
+                <span className="hidden sm:inline font-normal text-stone-600">
+                  · {sp.hint}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Pestañas de categoría horizontales */}
         {categories.length > 0 && (

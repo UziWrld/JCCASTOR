@@ -31,7 +31,7 @@ const PROCESS_STEPS = [
     num: "03",
     icon: MessageCircle,
     title: "Confirma por WhatsApp",
-    text: "Envíanos tu lista directa a WhatsApp sin pagos en línea: validamos inventario real, tiempos de entrega y asesoría de instalación.",
+    text: "Envíanos tu lista directa a WhatsApp sin pagos en línea: validamos inventario real, aplicamos descuento según cantidad y cotizamos instalación si la necesitas.",
   },
 ];
 
@@ -80,10 +80,11 @@ export function About() {
             <ul className="space-y-3 text-sm sm:text-base text-stone-700">
               {[
                 "Cielorrasos machihembrados en PVC (acabados madera, mármol y blanco brillante) con perfilería de 5,95 m y estructura galvanizada",
-                "Pisos rígidos SPC sistema clic 100% impermeables, zócalos PVC y perfiles de transición coordinados",
+                "Pisos rígidos SPC sistema clic 100% impermeables (caja de 2,0 m²), zócalos PVC y perfiles de transición coordinados",
                 "Revestimientos de pared: láminas tipo mármol UV, murales decorativos, lamas WPC interior y exterior, rollos 60×3 m y paneles PS",
                 "Iluminación LED ultradelgada de incrustar (12W, 18W y 24W) pensada para cielorrasos en PVC",
                 "Perfilería de remate, cinta dorada decorativa, anclajes, tornillería y Pegante SJ de montaje",
+                "Servicio de instalación disponible — cotízalo directamente con nuestro equipo por WhatsApp",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <CheckCircle2
@@ -105,7 +106,7 @@ export function About() {
                 Atención directa sin intermediarios
               </h2>
               <p className="text-sm text-stone-300 leading-relaxed">
-                Cada remodelación tiene medidas, desperdicios y detalles distintos. Por eso revisamos tu lista directamente por WhatsApp para confirmar existencias vigentes, asesorarte con remates y coordinar entrega o retiro en tienda.
+                En la web ves precios fijos referenciales y por WhatsApp confirmamos inventario real, te damos descuento según tu pedido, te ayudamos a coordinar acarreo si lo necesitas y cotizamos instalación (con prioridad para quienes compran el material con nosotros).
               </p>
               <div className="border-l-2 border-brand-500 pl-3.5 py-1 text-xs text-stone-300 space-y-1">
                 <p className="font-semibold text-paper-50 flex items-center gap-1.5">
@@ -113,6 +114,10 @@ export function About() {
                   <span>{settings.address}</span>
                 </p>
                 <p>{BUSINESS_DEFAULTS.hoursDisplay}</p>
+                <p>
+                  Pagos: {BUSINESS_DEFAULTS.paymentMethods} · {BUSINESS_DEFAULTS.taxRegime}
+                </p>
+                <p>{BUSINESS_DEFAULTS.transportPolicy}</p>
               </div>
             </div>
 

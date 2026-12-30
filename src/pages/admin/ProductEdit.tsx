@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { AuthGuard } from "@/features/admin/AuthGuard";
 import { ProductForm } from "@/features/admin/ProductForm";
 import { VariantTable } from "@/features/admin/VariantTable";
 import { ImageUploader } from "@/features/admin/ImageUploader";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Seo } from "@/components/seo/Seo";
 import { api } from "@/lib/api";
@@ -61,17 +62,32 @@ export default function AdminProductEdit() {
     <AuthGuard>
       <Seo title={isNew ? "Nuevo producto" : "Editar producto"} noindex />
       <div className="space-y-6">
-        <div className="space-y-2">
-          <Link
-            to="/admin/productos"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-ink hover:underline"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Volver a productos</span>
-          </Link>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase text-carbon-950">
-            {isNew ? "Nuevo producto" : (product?.name ?? "Editar producto")}
-          </h1>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="space-y-2">
+            <Link
+              to="/admin/productos"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-brand-ink hover:underline"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>Volver a productos</span>
+            </Link>
+            <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase text-carbon-950">
+              {isNew ? "Nuevo producto" : (product?.name ?? "Editar producto")}
+            </h1>
+          </div>
+
+          {!isNew && product && (
+            <Button asChild variant="outline">
+              <a
+                href={`/producto/${product.slug}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>Ver en tienda</span>
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </Button>
+          )}
         </div>
 
         {loading ? (

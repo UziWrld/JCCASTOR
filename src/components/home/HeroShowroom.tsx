@@ -69,7 +69,7 @@ const ZONES: ZoneSpec[] = [
   {
     id: "pisos",
     label: "Pisos SPC",
-    spec: "Caja 2,233 m² (nuevo 2 m²) + Guarda Escoba y Finalizador",
+    spec: "Caja 2,0 m² + Guarda Escoba y Finalizador",
     href: "/categoria/pisos",
   },
 ];
@@ -111,7 +111,11 @@ export function HeroShowroom({
   const [presetId, setPresetId] = useState<ShowroomPresetId>("nogal");
   const [ledKelvin, setLedKelvin] = useState<LedKelvin>("3000K");
   const [canRender3D] = useState(() => hasWebGLSupport());
-  const [is3DLocked, setIs3DLocked] = useState(false);
+  const [is3DLocked, setIs3DLocked] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(pointer: coarse)").matches
+      : false,
+  );
   const [stylesScrollState, setStylesScrollState] = useState({
     left: false,
     right: true,
@@ -456,33 +460,34 @@ export function HeroShowroom({
                 <ShowroomFallbackImage />
               )}
 
-              {/* Candado compacto para bloquear/desbloquear giro 3D (activo por defecto) */}
+              {/* Control de giro 3D con etiqueta clara (bloqueado por defecto en táctil para no frenar el scroll) */}
               {canRender3D && (
                 <button
                   type="button"
                   onClick={() => setIs3DLocked((v) => !v)}
-                  aria-pressed={is3DLocked}
+                  aria-pressed={!is3DLocked}
                   aria-label={
                     is3DLocked
-                      ? "Desbloquear giro 3D"
-                      : "Bloquear giro 3D"
-                  }
-                  title={
-                    is3DLocked
-                      ? "Desbloquear giro 3D"
-                      : "Bloquear giro 3D"
+                      ? "Activar giro 3D táctil"
+                      : "Bloquear giro 3D para deslizar la página"
                   }
                   className={cn(
-                    "absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center border backdrop-blur-sm transition-colors cursor-pointer",
+                    "absolute right-3 top-3 inline-flex min-h-11 items-center gap-1.5 border px-3 text-xs font-semibold backdrop-blur-sm transition-colors cursor-pointer",
                     is3DLocked
-                      ? "border-brand-500 bg-brand-500 text-carbon-950"
-                      : "border-graphite-700/90 bg-carbon-950/75 text-paper-50 hover:border-brand-500 hover:text-brand-500",
+                      ? "border-brand-500 bg-brand-500 text-carbon-950 hover:bg-brand-600"
+                      : "border-graphite-700/90 bg-carbon-950/80 text-paper-50 hover:border-brand-500 hover:text-brand-500",
                   )}
                 >
                   {is3DLocked ? (
-                    <Lock className="h-4 w-4" aria-hidden="true" />
+                    <>
+                      <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>Girar 3D</span>
+                    </>
                   ) : (
-                    <LockOpen className="h-4 w-4" aria-hidden="true" />
+                    <>
+                      <LockOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>Bloquear 3D</span>
+                    </>
                   )}
                 </button>
               )}

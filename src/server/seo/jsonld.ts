@@ -14,7 +14,18 @@ export function buildStoreJsonLd(
     logo: `${siteUrl}/brand/jc.png`,
     telephone: `+57 ${settings.whatsappDisplay}`,
     image: `${siteUrl}/og-default.svg`,
-    sameAs: [settings.instagramUrl],
+    hasMap: BUSINESS_DEFAULTS.googleMapsUrl,
+    sameAs: [
+      settings.instagramUrl,
+      BUSINESS_DEFAULTS.facebookUrl,
+      BUSINESS_DEFAULTS.tiktokUrl,
+      BUSINESS_DEFAULTS.linkedinUrl,
+    ],
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: BUSINESS_DEFAULTS.coordinates.lat,
+      longitude: BUSINESS_DEFAULTS.coordinates.lng,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "Calle 32 # 21-15",

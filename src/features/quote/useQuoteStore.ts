@@ -159,6 +159,7 @@ export const useQuoteStore = create<QuoteState>()(
           name: state.customer.name,
           city: state.customer.city,
           type: state.customer.type ?? "hogar",
+          needsInstallation: state.customer.needsInstallation ?? false,
           notes: state.customer.notes,
         },
       }),

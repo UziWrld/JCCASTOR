@@ -96,6 +96,15 @@ export const Product = z.object({
   secondaryImageUrl: SafeUrl.nullable().optional(),
   priceFromRetail: z.number().int().nullable(),
   priceFromWholesale: z.number().int().nullable(),
+  // Metadatos opcionales enriquecidos para tarjetas y panel admin
+  primarySku: z.string().nullable().optional(),
+  primarySaleUnit: SaleUnit.nullable().optional(),
+  primaryCoverageM2: z.number().positive().nullable().optional(),
+  variantCount: z.number().int().nonnegative().optional(),
+  imageCount: z.number().int().nonnegative().optional(),
+  hasInstalledImage: z.boolean().optional(),
+  lowStockCount: z.number().int().nonnegative().optional(),
+  outOfStockCount: z.number().int().nonnegative().optional(),
 });
 export type Product = z.infer<typeof Product>;
 
@@ -164,6 +173,7 @@ export const CustomerInfo = z.object({
   name: z.string().trim().min(2, "Ingresa tu nombre").max(60),
   city: z.string().trim().min(2, "Ingresa tu ciudad o barrio").max(60),
   type: CustomerType,
+  needsInstallation: z.boolean().optional(),
   notes: z.string().trim().max(300).optional(),
   hp: z.string().max(0).optional(), // honeypot: debe ir vacío
 });
@@ -200,6 +210,39 @@ export const QuoteLogInput = z.object({
   turnstileToken: z.string().optional().default(""),
 });
 export type QuoteLogInput = z.infer<typeof QuoteLogInput>;
+
+export const QuoteRecord = z.object({
+  id: z.string(),
+  folio: z.string(),
+  modality: Modality,
+  customerName: z.string(),
+  customerCity: z.string(),
+  customerType: CustomerType,
+  notes: z.string().nullable(),
+  items: z.array(QuoteLine),
+  estTotal: z.number().int().nonnegative().nullable(),
+  status: QuoteStatus,
+  createdAt: z.string(),
+});
+export type QuoteRecord = z.infer<typeof QuoteRecord>;
+
+export const QuoteStatusUpdateInput = z.object({
+  status: QuoteStatus,
+});
+export type QuoteStatusUpdateInput = z.infer<typeof QuoteStatusUpdateInput>;
+
+export const ProductQuickPatchInput = z.object({
+  isActive: z.boolean().optional(),
+  isFeatured: z.boolean().optional(),
+});
+export type ProductQuickPatchInput = z.infer<typeof ProductQuickPatchInput>;
+
+export const ProductImageUpdateInput = z.object({
+  alt: z.string().trim().min(2).max(200).optional(),
+  sortOrder: z.number().int().min(0).max(999).optional(),
+  isCover: z.boolean().optional(),
+});
+export type ProductImageUpdateInput = z.infer<typeof ProductImageUpdateInput>;
 
 // Esquemas de entrada para Admin
 export const CategoryUpsertInput = z.object({

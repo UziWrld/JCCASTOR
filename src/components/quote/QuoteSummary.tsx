@@ -75,7 +75,7 @@ export function QuoteSummary({
       </Button>
 
       <p className="text-[11px] leading-snug text-stone-600 text-center">
-        {settings.quoteDisclaimer}
+        {settings.quoteDisclaimer} Descuentos e instalación (prioridad con compra de material) directo por WhatsApp. Pagos: {BUSINESS_DEFAULTS.paymentMethods.toLowerCase()} · {BUSINESS_DEFAULTS.taxRegime} · Retiro en tienda o acarreo coordinado.
       </p>
     </div>
   );

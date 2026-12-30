@@ -1,5 +1,6 @@
 import type { UseFormReturn } from "react-hook-form";
-import { Eraser } from "lucide-react";
+import { Eraser, Wrench } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -22,6 +23,7 @@ export function CustomerForm({ form, onForget }: CustomerFormProps) {
   } = form;
 
   const customerType = watch("type");
+  const needsInstallation = Boolean(watch("needsInstallation"));
 
   return (
     <div className="space-y-4">
@@ -119,13 +121,39 @@ export function CustomerForm({ form, onForget }: CustomerFormProps) {
         </div>
       </div>
 
+      <label
+        className={cn(
+          "flex min-h-11 items-start gap-3 rounded-md border p-3 transition-colors cursor-pointer",
+          needsInstallation
+            ? "border-brand-500 bg-brand-500/10"
+            : "border-stone-300 bg-white hover:bg-stone-100/70",
+        )}
+      >
+        <Checkbox
+          checked={needsInstallation}
+          onCheckedChange={(v) =>
+            setValue("needsInstallation", Boolean(v), { shouldDirty: true })
+          }
+          className="mt-0.5"
+        />
+        <div className="space-y-0.5 text-sm">
+          <span className="flex items-center gap-1.5 font-semibold text-carbon-950">
+            <Wrench className="h-3.5 w-3.5 text-brand-ink shrink-0" aria-hidden="true" />
+            <span>¿Deseas cotizar también el servicio de instalación?</span>
+          </span>
+          <span className="block text-xs text-stone-600">
+            Lo incluimos en tu mensaje de WhatsApp (priorizamos instalaciones al comprar el material con nosotros).
+          </span>
+        </div>
+      </label>
+
       <div className="space-y-1.5">
         <Label htmlFor="cust-notes">Notas adicionales (opcional)</Label>
         <Textarea
           id="cust-notes"
           aria-invalid={errors.notes ? "true" : "false"}
           aria-describedby={errors.notes ? "cust-notes-error" : undefined}
-          placeholder="Medidas, fecha tentativa de obra, consulta sobre envío o instalación…"
+          placeholder="Ej. medidas aproximadas, espacio a remodelar, fecha tentativa o consulta de descuento por cantidad…"
           rows={3}
           {...register("notes")}
         />

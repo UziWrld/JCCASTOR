@@ -106,6 +106,35 @@ describe("buildWhatsAppMessage y URL", () => {
     expect(urlRes.tooLong).toBe(false);
   });
 
+  it("incluye la solicitud de servicio de instalación cuando needsInstallation=true", () => {
+    const msg = buildWhatsAppMessage({
+      folio: "JC-20261230-XY45",
+      customer: {
+        name: "Ana Pérez",
+        city: "Floridablanca",
+        type: "hogar",
+        needsInstallation: true,
+      },
+      lines: [
+        {
+          lineId: "1",
+          productId: "p1",
+          productName: "Lámina UV",
+          productSlug: "lamina-uv",
+          variantId: "v1",
+          sku: "UV-01",
+          variantLabel: "Mármol Blanco",
+          qty: 4,
+          saleUnit: "unit",
+          unitPrice: 110000,
+        },
+      ],
+      settings: DEFAULT_SITE_SETTINGS,
+      now: new Date("2026-12-30T15:00:00Z"),
+    });
+    expect(msg).toContain("Servicio de instalación: Sí, deseo cotizar instalación");
+  });
+
   it("marca tooLong=true cuando el mensaje excede 1900 caracteres en URL", () => {
     const longMsg = "A".repeat(2000);
     const res = buildWhatsAppUrl("573104192066", longMsg);

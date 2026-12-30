@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { formatCOP } from "@/lib/format";
+import { formatCOP, UNIT_LABELS } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types/domain";
 
@@ -17,6 +17,16 @@ export function ProductCard({
   deferred = false,
 }: ProductCardProps) {
   const price = product.priceFromRetail;
+  const saleUnitLabel = product.primarySaleUnit
+    ? UNIT_LABELS[product.primarySaleUnit]
+    : null;
+  const pricePerM2 =
+    price != null &&
+    product.primaryCoverageM2 != null &&
+    product.primaryCoverageM2 > 0 &&
+    Math.abs(product.primaryCoverageM2 - 1) > 0.01
+      ? Math.round(price / product.primaryCoverageM2)
+      : null;
   const coverUrl = product.coverImageUrl ?? "/images/prod-techo-blanco.jpg";
   const secondaryUrl = product.secondaryImageUrl ?? null;
   const specSummary =
@@ -71,6 +81,12 @@ export function ProductCard({
             Destacado
           </Badge>
         )}
+
+        {product.primarySku && (
+          <span className="absolute bottom-2 right-2 bg-carbon-950/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-paper-50">
+            {product.primarySku}
+          </span>
+        )}
       </Link>
 
       <div className="flex flex-1 flex-col p-3.5 sm:p-5">
@@ -99,9 +115,22 @@ export function ProductCard({
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-stone-300 pt-2.5 sm:pt-3">
             <div className="min-w-0 shrink-0">
               {price != null ? (
-                <span className="block font-mono text-sm sm:text-base font-bold text-carbon-950 tabular-nums">
-                  {formatCOP(price)}
-                </span>
+                <>
+                  <span className="block font-mono text-sm sm:text-base font-bold text-carbon-950 tabular-nums">
+                    {formatCOP(price)}
+                    {saleUnitLabel && (
+                      <span className="font-sans text-[11px] font-normal text-stone-600">
+                        {" "}
+                        / {saleUnitLabel}
+                      </span>
+                    )}
+                  </span>
+                  {pricePerM2 != null && (
+                    <span className="block font-mono text-[11px] text-stone-600 tabular-nums">
+                      ≈ {formatCOP(pricePerM2)} / m²
+                    </span>
+                  )}
+                </>
               ) : (
                 <span className="block text-xs sm:text-sm font-semibold text-brand-ink">
                   A consultar

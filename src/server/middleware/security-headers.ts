@@ -8,7 +8,7 @@ const CSP_VALUE = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "connect-src 'self' https://challenges.cloudflare.com https://*.supabase.co",
-  "frame-src https://challenges.cloudflare.com",
+  "frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "frame-ancestors 'none'",

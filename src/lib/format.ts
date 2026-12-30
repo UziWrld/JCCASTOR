@@ -36,6 +36,6 @@ export const STOCK_STATUS_LABELS: Record<StockStatus, string> = {
 
 export const CUSTOMER_TYPE_LABELS: Record<CustomerType, string> = {
   hogar: "Hogar",
-  maestro: "Maestro de obra",
-  constructora: "Constructora",
+  maestro: "Maestro / Instalador",
+  constructora: "Constructora / Arq.",
 };

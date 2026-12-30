@@ -3,9 +3,17 @@ import { z } from "zod";
 import type { AppEnv } from "@/server/env";
 import { authMiddleware, signHs256Jwt } from "@/server/middleware/auth";
 import {
+  adminLoginRateLimitMiddleware,
+  timingSafeEqualStrings,
+} from "@/server/middleware/rateLimit";
+import {
   CategoryUpsertInput,
   ProductImageInput,
+  ProductImageUpdateInput,
+  ProductQuickPatchInput,
   ProductUpsertInput,
+  QuoteStatus,
+  QuoteStatusUpdateInput,
   SiteSettings,
   VariantUpsertInput,
 } from "@/types/domain";
@@ -18,7 +26,7 @@ const LoginInput = z.object({
 export const adminRoutes = new Hono<AppEnv>();
 
 // Login local (solo modo D1 con ADMIN_PASSWORD y ADMIN_JWT_SECRET en .dev.vars/secrets)
-adminRoutes.post("/auth/login", async (c) => {
+adminRoutes.post("/auth/login", adminLoginRateLimitMiddleware, async (c) => {
   let body: unknown;
   try {
     body = await c.req.json();
@@ -40,10 +48,15 @@ adminRoutes.post("/auth/login", async (c) => {
   const expectedEmail = c.env?.ADMIN_EMAIL ?? "admin@pvcjccastor.com";
   const providedEmail = parsed.data.email ?? expectedEmail;
 
-  if (
-    parsed.data.password !== c.env.ADMIN_PASSWORD ||
-    providedEmail.toLowerCase() !== expectedEmail.toLowerCase()
-  ) {
+  const [passwordOk, emailOk] = await Promise.all([
+    timingSafeEqualStrings(parsed.data.password, c.env.ADMIN_PASSWORD),
+    timingSafeEqualStrings(
+      providedEmail.trim().toLowerCase(),
+      expectedEmail.trim().toLowerCase(),
+    ),
+  ]);
+
+  if (!passwordOk || !emailOk) {
     return c.json({ error: "Correo o contraseña incorrectos." }, 401);
   }
 
@@ -150,6 +163,22 @@ adminRoutes.put("/products/:id", async (c) => {
   return c.json(saved);
 });
 
+adminRoutes.patch("/products/:id", async (c) => {
+  const parsed = ProductQuickPatchInput.safeParse(await c.req.json());
+  if (!parsed.success) {
+    return c.json({ error: "Datos inválidos.", details: parsed.error.flatten() }, 400);
+  }
+  const repo = c.get("repo");
+  if (!repo.patchProductFlags) {
+    return c.json({ error: "No soportado por el adaptador." }, 501);
+  }
+  const saved = await repo.patchProductFlags(c.req.param("id"), parsed.data);
+  if (!saved) {
+    return c.json({ error: "Producto no encontrado." }, 404);
+  }
+  return c.json(saved);
+});
+
 adminRoutes.delete("/products/:id", async (c) => {
   await c.get("repo").deleteProduct(c.req.param("id"));
   return c.json({ ok: true });
@@ -194,6 +223,22 @@ adminRoutes.post("/images", async (c) => {
   return c.json(saved, 201);
 });
 
+adminRoutes.patch("/images/:id", async (c) => {
+  const parsed = ProductImageUpdateInput.safeParse(await c.req.json());
+  if (!parsed.success) {
+    return c.json({ error: "Datos de imagen inválidos.", details: parsed.error.flatten() }, 400);
+  }
+  const repo = c.get("repo");
+  if (!repo.updateProductImage) {
+    return c.json({ error: "No soportado por el adaptador." }, 501);
+  }
+  const saved = await repo.updateProductImage(c.req.param("id"), parsed.data);
+  if (!saved) {
+    return c.json({ error: "Imagen no encontrada." }, 404);
+  }
+  return c.json(saved);
+});
+
 adminRoutes.delete("/images/:id", async (c) => {
   const repo = c.get("repo");
   if (!repo.deleteProductImage) {
@@ -201,6 +246,40 @@ adminRoutes.delete("/images/:id", async (c) => {
   }
   await repo.deleteProductImage(c.req.param("id"));
   return c.json({ ok: true });
+});
+
+adminRoutes.get("/quotes", async (c) => {
+  const repo = c.get("repo");
+  if (!repo.listQuotesAdmin) {
+    return c.json([]);
+  }
+  const rawStatus = c.req.query("status");
+  const parsedStatus = rawStatus ? QuoteStatus.safeParse(rawStatus) : null;
+  if (parsedStatus && !parsedStatus.success) {
+    return c.json({ error: "Estado de cotización inválido." }, 400);
+  }
+  const q = c.req.query("q");
+  const quotes = await repo.listQuotesAdmin({
+    status: parsedStatus?.success ? parsedStatus.data : undefined,
+    q: q || undefined,
+  });
+  return c.json(quotes);
+});
+
+adminRoutes.patch("/quotes/:id", async (c) => {
+  const parsed = QuoteStatusUpdateInput.safeParse(await c.req.json());
+  if (!parsed.success) {
+    return c.json({ error: "Estado inválido." }, 400);
+  }
+  const repo = c.get("repo");
+  if (!repo.updateQuoteStatus) {
+    return c.json({ error: "No soportado por el adaptador." }, 501);
+  }
+  const updated = await repo.updateQuoteStatus(c.req.param("id"), parsed.data.status);
+  if (!updated) {
+    return c.json({ error: "Cotización no encontrada." }, 404);
+  }
+  return c.json(updated);
 });
 
 adminRoutes.get("/settings", async (c) => {

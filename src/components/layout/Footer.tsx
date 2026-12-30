@@ -1,6 +1,11 @@
 import { Link } from "react-router";
 import { MapPin, MessageCircle, Clock, Phone } from "lucide-react";
-import { InstagramIcon } from "@/components/icons/InstagramIcon";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  TikTokIcon,
+} from "@/components/icons/SocialIcons";
 import { BUSINESS_DEFAULTS, DEFAULT_SITE_SETTINGS } from "@/config/business";
 import { useSiteSettings } from "@/features/catalog/queries";
 import { buildQuickContactUrl } from "@/lib/quote/whatsapp";
@@ -28,6 +33,49 @@ export function Footer() {
             <p className="text-xs text-stone-400 max-w-md border-l-2 border-ochre-500 pl-3">
               {settings.quoteDisclaimer}
             </p>
+            <div className="pt-1">
+              <p className="text-xs font-mono uppercase tracking-wider text-stone-400 mb-2">
+                Síguenos en redes
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  {
+                    label: "Instagram",
+                    href: settings.instagramUrl,
+                    icon: InstagramIcon,
+                  },
+                  {
+                    label: "Facebook",
+                    href: BUSINESS_DEFAULTS.facebookUrl,
+                    icon: FacebookIcon,
+                  },
+                  {
+                    label: "TikTok",
+                    href: BUSINESS_DEFAULTS.tiktokUrl,
+                    icon: TikTokIcon,
+                  },
+                  {
+                    label: "LinkedIn",
+                    href: BUSINESS_DEFAULTS.linkedinUrl,
+                    icon: LinkedInIcon,
+                  },
+                ].map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-md border border-graphite-700 bg-graphite-900 px-3 text-xs font-semibold text-paper-50 transition-colors hover:border-brand-500 hover:text-ochre-300"
+                    >
+                      <Icon className="h-4 w-4 text-brand-500 shrink-0" />
+                      <span>{social.label}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           <div className="space-y-3">
@@ -37,7 +85,14 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-stone-300">
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 text-brand-500 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{settings.address}</span>
+                <a
+                  href={BUSINESS_DEFAULTS.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-brand-500 transition-colors"
+                >
+                  {settings.address}
+                </a>
               </li>
               <li className="flex items-start gap-2">
                 <Clock className="h-4 w-4 text-brand-500 shrink-0 mt-0.5" aria-hidden="true" />
@@ -61,17 +116,6 @@ export function Footer() {
                 >
                   <MessageCircle className="h-4 w-4 text-brand-500" aria-hidden="true" />
                   <span>WhatsApp: {settings.whatsappDisplay}</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={settings.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 text-paper-50 hover:text-brand-500 transition-colors"
-                >
-                  <InstagramIcon className="h-4 w-4 text-brand-500" />
-                  <span>@pvcjccastor</span>
                 </a>
               </li>
             </ul>
@@ -111,11 +155,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-t border-graphite-700 pt-6 text-xs text-stone-400">
+        <div className="mt-10 border-t border-graphite-700 pt-6 text-xs text-stone-400">
           <p>
             © {new Date().getFullYear()} {settings.businessName}. Bucaramanga, Santander, Colombia.
           </p>
-          <p>Sin pagos en línea · Cotizaciones atendidas por WhatsApp.</p>
         </div>
       </div>
     </footer>

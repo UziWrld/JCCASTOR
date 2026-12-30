@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ProductUpsertInput, type Category, type ProductWithVariants } from "@/types/domain";
+import { BUSINESS_DEFAULTS } from "@/config/business";
 import { slugify } from "@/lib/utils";
 
 interface ProductFormProps {
@@ -23,6 +24,17 @@ interface ProductFormProps {
   isSaving: boolean;
   onSave: (data: ProductUpsertInput) => Promise<void>;
 }
+
+const COMMON_SPEC_KEYS = [
+  "Material",
+  "Espesor",
+  "Medidas",
+  "Rendimiento",
+  "Instalación",
+  "Acabado",
+  "Uso",
+  "Garantía",
+] as const;
 
 export function ProductForm({
   categories,
@@ -51,8 +63,6 @@ export function ProductForm({
       longDesc: initial?.longDesc ?? "",
       isFeatured: initial?.isFeatured ?? false,
       isActive: initial?.isActive ?? true,
-      seoTitle: initial?.seoTitle ?? "",
-      seoDescription: initial?.seoDescription ?? "",
     },
   });
 
@@ -68,41 +78,52 @@ export function ProductForm({
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const categoryName = categories.find((c) => c.id === values.categoryId)?.name;
+    const cleanName = values.name.trim();
+    const autoSeoTitle = (
+      categoryName
+        ? `${cleanName} | ${categoryName} — ${BUSINESS_DEFAULTS.businessName}`
+        : `${cleanName} — ${BUSINESS_DEFAULTS.businessName}`
+    ).slice(0, 160);
+    const rawDesc =
+      values.shortDesc?.trim() ||
+      values.longDesc?.trim() ||
+      `${cleanName} disponible al detal y al por mayor en ${BUSINESS_DEFAULTS.businessName}, Bucaramanga.`;
+    const autoSeoDescription = rawDesc.slice(0, 320);
+
     await onSave({
       ...values,
       slug: values.slug?.trim() || slugify(values.name),
+      seoTitle: autoSeoTitle,
+      seoDescription: autoSeoDescription,
       specs,
       features,
     });
   });
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 rounded-lg border border-stone-300 bg-white p-6">
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-6 rounded-lg border border-stone-300 bg-white p-6"
+    >
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="prod-name">Nombre del producto *</Label>
           <Input id="prod-name" {...form.register("name")} />
           {form.formState.errors.name && (
-            <p className="text-xs text-danger">{form.formState.errors.name.message}</p>
+            <p className="text-xs text-danger">
+              {form.formState.errors.name.message}
+            </p>
           )}
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="prod-slug">Slug URL</Label>
-          <Input
-            id="prod-slug"
-            placeholder="se-genera-automaticamente"
-            {...form.register("slug")}
-          />
-        </div>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
           <Label>Categoría *</Label>
           <Select
             value={form.watch("categoryId")}
-            onValueChange={(v) => form.setValue("categoryId", v, { shouldValidate: true })}
+            onValueChange={(v) =>
+              form.setValue("categoryId", v, { shouldValidate: true, shouldDirty: true })
+            }
           >
             <SelectTrigger>
               <SelectValue placeholder="Selecciona categoría" />
@@ -116,23 +137,27 @@ export function ProductForm({
             </SelectContent>
           </Select>
         </div>
+      </div>
 
-        <div className="flex items-end gap-6 pb-2">
-          <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
-            <Checkbox
-              checked={Boolean(form.watch("isActive"))}
-              onCheckedChange={(v) => form.setValue("isActive", Boolean(v))}
-            />
-            <span>Activo en catálogo</span>
-          </label>
-          <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
-            <Checkbox
-              checked={Boolean(form.watch("isFeatured"))}
-              onCheckedChange={(v) => form.setValue("isFeatured", Boolean(v))}
-            />
-            <span>Destacado en inicio</span>
-          </label>
-        </div>
+      <div className="flex flex-wrap items-center gap-6">
+        <label className="flex min-h-11 items-center gap-2 text-sm font-medium cursor-pointer">
+          <Checkbox
+            checked={Boolean(form.watch("isActive"))}
+            onCheckedChange={(v) =>
+              form.setValue("isActive", Boolean(v), { shouldDirty: true })
+            }
+          />
+          <span>Activo en catálogo</span>
+        </label>
+        <label className="flex min-h-11 items-center gap-2 text-sm font-medium cursor-pointer">
+          <Checkbox
+            checked={Boolean(form.watch("isFeatured"))}
+            onCheckedChange={(v) =>
+              form.setValue("isFeatured", Boolean(v), { shouldDirty: true })
+            }
+          />
+          <span>Destacado en inicio</span>
+        </label>
       </div>
 
       <div className="space-y-1.5">
@@ -159,10 +184,16 @@ export function ProductForm({
             <span>Agregar fila</span>
           </Button>
         </div>
+        <datalist id="common-spec-keys">
+          {COMMON_SPEC_KEYS.map((k) => (
+            <option key={k} value={k} />
+          ))}
+        </datalist>
         <div className="space-y-2">
           {specsList.map((row, idx) => (
             <div key={idx} className="grid grid-cols-[1fr_1fr_auto] gap-2">
               <Input
+                list="common-spec-keys"
                 placeholder="Ej. Espesor"
                 value={row.key}
                 onChange={(e) =>
@@ -211,7 +242,12 @@ export function ProductForm({
         />
       </div>
 
-      <div className="flex justify-end border-t border-stone-200 pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 pt-4">
+        <span className="text-xs text-stone-600">
+          {form.formState.isDirty
+            ? "Tienes cambios sin guardar."
+            : "Todos los campos sincronizados."}
+        </span>
         <Button type="submit" size="lg" disabled={isSaving}>
           {isSaving ? "Guardando..." : initial ? "Guardar cambios" : "Crear producto"}
         </Button>

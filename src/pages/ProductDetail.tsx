@@ -20,7 +20,7 @@ import { VariantPicker } from "@/components/catalog/VariantPicker";
 import { WasteCalculator } from "@/components/quote/WasteCalculator";
 import { Seo } from "@/components/seo/Seo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { DEFAULT_SITE_SETTINGS } from "@/config/business";
+import { BUSINESS_DEFAULTS, DEFAULT_SITE_SETTINGS } from "@/config/business";
 import { env } from "@/config/env";
 import {
   useProductBySlug,
@@ -36,9 +36,9 @@ import type { ProductWithVariants, Variant } from "@/types/domain";
 import { cn } from "@/lib/utils";
 
 const COMPLEMENTARY_CATEGORY: Record<string, string> = {
-  "techos-pvc": "techos-pvc",
-  paredes: "paredes",
-  pisos: "pisos",
+  "techos-pvc": "iluminacion",
+  paredes: "accesorios-perfiles",
+  pisos: "accesorios-perfiles",
   iluminacion: "techos-pvc",
   "accesorios-perfiles": "paredes",
 };
@@ -167,6 +167,13 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
     null;
 
   const unitPrice = activeVariant?.priceRetail ?? null;
+  const pricePerM2 =
+    unitPrice != null &&
+    activeVariant?.coverageM2PerUnit != null &&
+    activeVariant.coverageM2PerUnit > 0 &&
+    Math.abs(activeVariant.coverageM2PerUnit - 1) > 0.01
+      ? Math.round(unitPrice / activeVariant.coverageM2PerUnit)
+      : null;
   const subtotal = unitPrice != null ? unitPrice * qty : null;
   const compactHighlights = buildCompactHighlights(product, activeVariant);
 
@@ -222,8 +229,12 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
       coverageM2PerUnit: activeVariant.coverageM2PerUnit,
       imageUrl: product.coverImageUrl,
     });
-    toast.success("Agregado a tu cotización");
-    setQuoteOpen(true);
+    toast.success(`Agregado: ${product.name} (×${qty})`, {
+      action: {
+        label: "Ver lista",
+        onClick: () => setQuoteOpen(true),
+      },
+    });
   };
 
   return (
@@ -333,12 +344,6 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
                 </div>
               )}
 
-              {product.shortDesc && (
-                <p className="text-sm text-stone-600 leading-relaxed">
-                  {product.shortDesc}
-                </p>
-              )}
-
               <div className="pt-1">
                 <div className="flex items-baseline gap-2 flex-wrap">
                   {unitPrice != null ? (
@@ -353,6 +358,11 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
                           ? UNIT_LABELS[activeVariant.saleUnit]
                           : "und"}
                       </span>
+                      {pricePerM2 != null && (
+                        <span className="rounded bg-stone-100 px-2 py-0.5 font-mono text-xs font-semibold text-brand-ink tabular-nums">
+                          ≈ {formatCOP(pricePerM2)} / m²
+                        </span>
+                      )}
                     </>
                   ) : (
                     <span className="font-display text-2xl font-bold text-brand-ink">
@@ -360,9 +370,6 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-xs text-stone-600">
-                  {settings.quoteDisclaimer}
-                </p>
               </div>
             </div>
 
@@ -480,10 +487,11 @@ function ProductDetailContent({ slug }: { slug: string | undefined }) {
                   className="h-5 w-5 text-success-ink"
                   aria-hidden="true"
                 />
-                <span>
-                  Consultar por WhatsApp ({settings.whatsappDisplay})
-                </span>
+                <span>Pedir descuento o instalación por WhatsApp</span>
               </a>
+              <p className="text-[11px] text-stone-600 leading-snug text-center pt-0.5">
+                Retiro en tienda o acarreo coordinado · {BUSINESS_DEFAULTS.paymentMethods} · {BUSINESS_DEFAULTS.taxRegime}
+              </p>
             </div>
 
             {/* Calculadora opcional colapsable bajo demanda */}

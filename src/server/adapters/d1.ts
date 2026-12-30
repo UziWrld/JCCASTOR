@@ -11,14 +11,19 @@ import type {
   ProductFilters,
   ProductImage,
   ProductImageInput,
+  ProductImageUpdateInput,
+  ProductQuickPatchInput,
   ProductUpsertInput,
   ProductWithVariants,
+  QuoteLine,
   QuoteLogInput,
+  QuoteRecord,
+  QuoteStatus,
   SiteSettings,
   Variant,
   VariantUpsertInput,
 } from "@/types/domain";
-import { BusinessHours } from "@/types/domain";
+import { BusinessHours, QuoteLine as QuoteLineSchema } from "@/types/domain";
 
 type D1CategoryRow = {
   id: string;
@@ -47,6 +52,28 @@ type D1ProductRow = {
   secondary_image_url?: string | null;
   price_from_retail?: number | null;
   price_from_wholesale?: number | null;
+  primary_sku?: string | null;
+  primary_sale_unit?: Variant["saleUnit"] | null;
+  primary_coverage_m2?: number | null;
+  variant_count?: number | null;
+  image_count?: number | null;
+  has_installed_image?: number | null;
+  low_stock_count?: number | null;
+  out_of_stock_count?: number | null;
+};
+
+type D1QuoteRow = {
+  id: string;
+  folio: string;
+  modality: QuoteRecord["modality"];
+  customer_name: string;
+  customer_city: string;
+  customer_type: QuoteRecord["customerType"];
+  notes: string | null;
+  items: string;
+  est_total: number | null;
+  status: QuoteStatus;
+  created_at: string;
 };
 
 type D1VariantRow = {
@@ -155,6 +182,54 @@ function mapProduct(row: D1ProductRow): Product {
     secondaryImageUrl: row.secondary_image_url ?? null,
     priceFromRetail: row.price_from_retail ?? null,
     priceFromWholesale: row.price_from_wholesale ?? null,
+    ...(row.primary_sku !== undefined ? { primarySku: row.primary_sku } : {}),
+    ...(row.primary_sale_unit !== undefined
+      ? { primarySaleUnit: row.primary_sale_unit }
+      : {}),
+    ...(row.primary_coverage_m2 !== undefined
+      ? { primaryCoverageM2: row.primary_coverage_m2 }
+      : {}),
+    ...(row.variant_count != null ? { variantCount: Number(row.variant_count) } : {}),
+    ...(row.image_count != null ? { imageCount: Number(row.image_count) } : {}),
+    ...(row.has_installed_image != null
+      ? { hasInstalledImage: row.has_installed_image === 1 }
+      : {}),
+    ...(row.low_stock_count != null
+      ? { lowStockCount: Number(row.low_stock_count) }
+      : {}),
+    ...(row.out_of_stock_count != null
+      ? { outOfStockCount: Number(row.out_of_stock_count) }
+      : {}),
+  };
+}
+
+function mapQuote(row: D1QuoteRow): QuoteRecord {
+  let items: QuoteLine[] = [];
+  try {
+    const raw: unknown = JSON.parse(row.items);
+    if (Array.isArray(raw)) {
+      const parsed: QuoteLine[] = [];
+      for (const entry of raw) {
+        const res = QuoteLineSchema.safeParse(entry);
+        if (res.success) parsed.push(res.data);
+      }
+      items = parsed;
+    }
+  } catch {
+    items = [];
+  }
+  return {
+    id: row.id,
+    folio: row.folio,
+    modality: row.modality,
+    customerName: row.customer_name,
+    customerCity: row.customer_city,
+    customerType: row.customer_type,
+    notes: row.notes,
+    items,
+    estTotal: row.est_total,
+    status: row.status,
+    createdAt: row.created_at,
   };
 }
 
@@ -321,7 +396,25 @@ export class D1CatalogRepository implements CatalogRepository {
         (
           SELECT MIN(vw.price_wholesale) FROM product_variants vw
           WHERE vw.product_id = p.id AND vw.is_active = 1 AND vw.price_wholesale IS NOT NULL
-        ) AS price_from_wholesale
+        ) AS price_from_wholesale,
+        (
+          SELECT v1.sku FROM product_variants v1
+          WHERE v1.product_id = p.id AND v1.is_active = 1
+          ORDER BY v1.sort_order ASC, v1.sku ASC
+          LIMIT 1
+        ) AS primary_sku,
+        (
+          SELECT v2.sale_unit FROM product_variants v2
+          WHERE v2.product_id = p.id AND v2.is_active = 1
+          ORDER BY v2.sort_order ASC, v2.sku ASC
+          LIMIT 1
+        ) AS primary_sale_unit,
+        (
+          SELECT v3.coverage_m2_per_unit FROM product_variants v3
+          WHERE v3.product_id = p.id AND v3.is_active = 1
+          ORDER BY v3.sort_order ASC, v3.sku ASC
+          LIMIT 1
+        ) AS primary_coverage_m2
       ${baseSelect}
       ${orderSql}
       LIMIT ? OFFSET ?
@@ -360,7 +453,34 @@ export class D1CatalogRepository implements CatalogRepository {
           (
             SELECT MIN(vw.price_wholesale) FROM product_variants vw
             WHERE vw.product_id = p.id AND vw.price_wholesale IS NOT NULL
-          ) AS price_from_wholesale
+          ) AS price_from_wholesale,
+          (
+            SELECT vsku.sku FROM product_variants vsku
+            WHERE vsku.product_id = p.id
+            ORDER BY vsku.sort_order ASC, vsku.sku ASC
+            LIMIT 1
+          ) AS primary_sku,
+          (
+            SELECT COUNT(*) FROM product_variants vc
+            WHERE vc.product_id = p.id
+          ) AS variant_count,
+          (
+            SELECT COUNT(*) FROM product_images pic
+            WHERE pic.product_id = p.id
+          ) AS image_count,
+          CASE WHEN EXISTS (
+            SELECT 1 FROM product_images pii
+            WHERE pii.product_id = p.id
+              AND (pii.url LIKE '%-instalado.%' OR LOWER(pii.alt) LIKE '%instalado%')
+          ) THEN 1 ELSE 0 END AS has_installed_image,
+          (
+            SELECT COUNT(*) FROM product_variants vlow
+            WHERE vlow.product_id = p.id AND vlow.stock_status = 'low'
+          ) AS low_stock_count,
+          (
+            SELECT COUNT(*) FROM product_variants vout
+            WHERE vout.product_id = p.id AND vout.stock_status = 'out_of_stock'
+          ) AS out_of_stock_count
         FROM products p
         ORDER BY p.updated_at DESC, p.name ASC
       `)
@@ -661,6 +781,48 @@ export class D1CatalogRepository implements CatalogRepository {
     };
   }
 
+  async patchProductFlags(
+    id: string,
+    flags: ProductQuickPatchInput,
+  ): Promise<Product | null> {
+    const sets: string[] = [];
+    const params: unknown[] = [];
+    if (flags.isActive !== undefined) {
+      sets.push("is_active = ?");
+      params.push(flags.isActive ? 1 : 0);
+    }
+    if (flags.isFeatured !== undefined) {
+      sets.push("is_featured = ?");
+      params.push(flags.isFeatured ? 1 : 0);
+    }
+    if (sets.length > 0) {
+      sets.push("updated_at = datetime('now')");
+      await this.db
+        .prepare(`UPDATE products SET ${sets.join(", ")} WHERE id = ?`)
+        .bind(...params, id)
+        .run();
+    }
+    const saved = await this.getProductByIdAdmin(id);
+    if (!saved) return null;
+    return {
+      id: saved.id,
+      categoryId: saved.categoryId,
+      slug: saved.slug,
+      name: saved.name,
+      shortDesc: saved.shortDesc,
+      longDesc: saved.longDesc,
+      specs: saved.specs,
+      features: saved.features,
+      isFeatured: saved.isFeatured,
+      isActive: saved.isActive,
+      seoTitle: saved.seoTitle,
+      seoDescription: saved.seoDescription,
+      coverImageUrl: saved.coverImageUrl,
+      priceFromRetail: saved.priceFromRetail,
+      priceFromWholesale: saved.priceFromWholesale,
+    };
+  }
+
   async deleteProduct(id: string): Promise<void> {
     await this.db.prepare("DELETE FROM products WHERE id = ?").bind(id).run();
   }
@@ -786,8 +948,104 @@ export class D1CatalogRepository implements CatalogRepository {
     };
   }
 
+  async updateProductImage(
+    id: string,
+    input: ProductImageUpdateInput,
+  ): Promise<ProductImage | null> {
+    const existing = await this.db
+      .prepare(
+        "SELECT id, product_id, variant_id, url, alt, sort_order, is_cover FROM product_images WHERE id = ? LIMIT 1",
+      )
+      .bind(id)
+      .first<D1ImageRow>();
+    if (!existing) return null;
+
+    if (input.isCover === true) {
+      await this.db
+        .prepare("UPDATE product_images SET is_cover = 0 WHERE product_id = ?")
+        .bind(existing.product_id)
+        .run();
+    }
+
+    const nextAlt = input.alt ?? existing.alt;
+    const nextSort = input.sortOrder ?? existing.sort_order;
+    const nextCover =
+      input.isCover !== undefined ? (input.isCover ? 1 : 0) : existing.is_cover;
+
+    await this.db
+      .prepare(
+        "UPDATE product_images SET alt = ?, sort_order = ?, is_cover = ? WHERE id = ?",
+      )
+      .bind(nextAlt, nextSort, nextCover, id)
+      .run();
+
+    return {
+      id: existing.id,
+      variantId: existing.variant_id,
+      url: existing.url,
+      alt: nextAlt,
+      sortOrder: nextSort,
+      isCover: nextCover === 1,
+    };
+  }
+
   async deleteProductImage(id: string): Promise<void> {
     await this.db.prepare("DELETE FROM product_images WHERE id = ?").bind(id).run();
+  }
+
+  async listQuotesAdmin(filters?: {
+    status?: QuoteStatus;
+    q?: string;
+    limit?: number;
+  }): Promise<QuoteRecord[]> {
+    const where: string[] = [];
+    const params: unknown[] = [];
+
+    if (filters?.status) {
+      where.push("status = ?");
+      params.push(filters.status);
+    }
+    if (filters?.q && filters.q.trim().length > 0) {
+      const like = `%${filters.q.trim().toLowerCase()}%`;
+      where.push(
+        "(LOWER(folio) LIKE ? OR LOWER(customer_name) LIKE ? OR LOWER(customer_city) LIKE ?)",
+      );
+      params.push(like, like, like);
+    }
+
+    const limit = Math.min(200, Math.max(1, filters?.limit ?? 100));
+    const whereSql = where.length > 0 ? `WHERE ${where.join(" AND ")}` : "";
+    const res = await this.db
+      .prepare(
+        `SELECT id, folio, modality, customer_name, customer_city, customer_type, notes, items, est_total, status, created_at
+         FROM quotes
+         ${whereSql}
+         ORDER BY created_at DESC
+         LIMIT ?`,
+      )
+      .bind(...params, limit)
+      .all<D1QuoteRow>();
+
+    return (res.results ?? []).map(mapQuote);
+  }
+
+  async updateQuoteStatus(
+    id: string,
+    status: QuoteStatus,
+  ): Promise<QuoteRecord | null> {
+    await this.db
+      .prepare("UPDATE quotes SET status = ? WHERE id = ?")
+      .bind(status, id)
+      .run();
+
+    const row = await this.db
+      .prepare(
+        "SELECT id, folio, modality, customer_name, customer_city, customer_type, notes, items, est_total, status, created_at FROM quotes WHERE id = ? LIMIT 1",
+      )
+      .bind(id)
+      .first<D1QuoteRow>();
+
+    return row ? mapQuote(row) : null;
   }
 
   async updateSiteSettings(input: Partial<SiteSettings>): Promise<SiteSettings> {

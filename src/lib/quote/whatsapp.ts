@@ -135,6 +135,9 @@ export function buildWhatsAppMessage(args: {
     `Nombre: ${sanitize(customer.name, 60)}`,
     `Ciudad/Zona: ${sanitize(customer.city, 60)}`,
     `Tipo de cliente: ${CUSTOMER_LABEL[customer.type]}`,
+    customer.needsInstallation
+      ? "Servicio de instalación: Sí, deseo cotizar instalación"
+      : "",
     "",
     "*Productos*",
     body,

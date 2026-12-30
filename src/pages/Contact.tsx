@@ -7,7 +7,13 @@ import {
   Phone,
 } from "lucide-react";
 import { toast } from "sonner";
-import { InstagramIcon } from "@/components/icons/InstagramIcon";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  TikTokIcon,
+} from "@/components/icons/SocialIcons";
+import { StoreMiniMap } from "@/components/location/StoreMiniMap";
 import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/seo/Seo";
 import { BUSINESS_DEFAULTS, DEFAULT_SITE_SETTINGS } from "@/config/business";
@@ -34,16 +40,21 @@ const QUICK_TOPICS = [
       "Hola PVC JC CASTOR, me interesan láminas mármol UV y/o lamas WPC para pared.",
   },
   {
-    label: "Consultar disponibilidad / despacho",
+    label: "Cotizar servicio de instalación",
     message:
-      "Hola PVC JC CASTOR, quiero consultar disponibilidad en tienda y opciones de despacho.",
+      "Hola PVC JC CASTOR, quiero cotizar el servicio de instalación para mi espacio.",
+  },
+  {
+    label: "Descuento por cantidad / stock",
+    message:
+      "Hola PVC JC CASTOR, quiero consultar disponibilidad en tienda y descuento según la cantidad de mi pedido.",
   },
 ];
 
 export function Contact() {
   const { data: settings = DEFAULT_SITE_SETTINGS } = useSiteSettings();
   const waUrl = buildQuickContactUrl(settings.whatsappNumber);
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.address)}`;
+  const mapsUrl = BUSINESS_DEFAULTS.googleMapsUrl;
 
   const handleCopyAddress = async () => {
     try {
@@ -138,18 +149,70 @@ export function Contact() {
                 </div>
               </li>
 
-              <li className="flex items-start gap-3 pt-4">
-                <InstagramIcon className="h-5 w-5 text-brand-ink shrink-0 mt-3" />
-                <div>
-                  <strong className="block">Instagram</strong>
-                  <a
-                    href={settings.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center text-brand-ink font-semibold hover:underline"
-                  >
-                    @pvcjccastor
-                  </a>
+              <li className="py-4 space-y-1 text-stone-700">
+                <strong className="block text-carbon-950">
+                  Condiciones comerciales
+                </strong>
+                <p>
+                  <strong>Medios de pago:</strong> {BUSINESS_DEFAULTS.paymentMethods}{" "}
+                  · {BUSINESS_DEFAULTS.taxRegime}.
+                </p>
+                <p>
+                  <strong>Transporte:</strong> {BUSINESS_DEFAULTS.transportPolicy}
+                </p>
+                <p>
+                  <strong>Instalación:</strong> {BUSINESS_DEFAULTS.installationPolicy}
+                </p>
+              </li>
+
+              <li className="pt-4 space-y-2.5">
+                <strong className="block">Redes sociales</strong>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    {
+                      label: "Instagram",
+                      handle: "@pvcjccastor",
+                      href: settings.instagramUrl,
+                      icon: InstagramIcon,
+                    },
+                    {
+                      label: "Facebook",
+                      handle: "PVC JC Castor",
+                      href: BUSINESS_DEFAULTS.facebookUrl,
+                      icon: FacebookIcon,
+                    },
+                    {
+                      label: "TikTok",
+                      handle: "@jccastor7",
+                      href: BUSINESS_DEFAULTS.tiktokUrl,
+                      icon: TikTokIcon,
+                    },
+                    {
+                      label: "LinkedIn",
+                      handle: "JC Castor",
+                      href: BUSINESS_DEFAULTS.linkedinUrl,
+                      icon: LinkedInIcon,
+                    },
+                  ].map((social) => {
+                    const Icon = social.icon;
+                    return (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-md border border-stone-300 bg-paper-50 px-3 py-1.5 text-xs font-semibold text-carbon-950 transition-colors hover:border-brand-500 hover:text-brand-ink"
+                      >
+                        <Icon className="h-4 w-4 text-brand-ink shrink-0" />
+                        <span>
+                          {social.label}
+                          <span className="font-normal text-stone-600 ml-1">
+                            · {social.handle}
+                          </span>
+                        </span>
+                      </a>
+                    );
+                  })}
                 </div>
               </li>
             </ul>
@@ -167,7 +230,7 @@ export function Contact() {
                 </h2>
               </div>
               <p className="text-sm text-stone-300 leading-relaxed">
-                Elige un tema rápido o envíanos las medidas aproximadas de tu espacio para confirmar precios vigentes y disponibilidad en tienda.
+                Elige un tema rápido o envíanos tus medidas para confirmar disponibilidad en tienda, cotizar descuento según la cantidad o solicitar el servicio de instalación.
               </p>
 
               <div className="grid gap-2 sm:grid-cols-2 pt-1">
@@ -214,6 +277,15 @@ export function Contact() {
             </div>
           </div>
         </div>
+
+        {/* Minimapa interactivo de ubicación */}
+        <section aria-label="Mapa de ubicación de la tienda">
+          <StoreMiniMap
+            address={settings.address}
+            businessName={settings.businessName}
+            variant="full"
+          />
+        </section>
       </div>
     </>
   );
