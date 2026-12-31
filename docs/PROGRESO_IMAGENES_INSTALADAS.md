@@ -9,27 +9,27 @@
 > ```
 > El script detecta automáticamente qué archivos ya existen en disco, activa la pestaña **"Foto catálogo | Así se ve instalado"** en esos productos y actualiza esta lista.
 
-## Resumen general: **72 / 111 listas** (39 pendientes)
+## Resumen general: **83 / 111 listas** (28 pendientes)
 
 ### Próxima tanda recomendada para retomar (cuando se renueve la cuota de imágenes)
-- [ ] **UV-24** (`UV-24`) — Mural UV · Jaguar Neón Fuego  
-  - Base real: `public/images/catalogo/laminas-uv/uv-24.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-24-instalado.jpg`
-- [ ] **UV-25** (`UV-25`) — Mural UV · Caballo Oscuro Clásico  
-  - Base real: `public/images/catalogo/laminas-uv/uv-25.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-25-instalado.jpg`
-- [ ] **UV-27** (`UV-27`) — Mural UV · Gato Siamés Ojos Azules  
-  - Base real: `public/images/catalogo/laminas-uv/uv-27.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/uv-27-instalado.jpg`
-- [ ] **WP-12** (`WP-12`) — Lama WPC · Madera Cedro Cálido  
-  - Base real: `public/images/catalogo/lamas-wpc/wp-12.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/wp-12-instalado.jpg`
-- [ ] **WP-13** (`WP-13`) — Lama WPC · Nogal Grisáceo Ahumado  
-  - Base real: `public/images/catalogo/lamas-wpc/wp-13.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/wp-13-instalado.jpg`
-- [ ] **WP-14** (`WP-14`) — Lama WPC · Roble Arena Claro  
-  - Base real: `public/images/catalogo/lamas-wpc/wp-14.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/wp-14-instalado.jpg`
+- [ ] **WP-17** (`WP-17`) — Lama WPC · Espejo Plata Ranura Negra  
+  - Base real: `public/images/catalogo/lamas-wpc/wp-17.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/wp-17-instalado.jpg`
+- [ ] **WP-21** (`WP-21`) — Lama WPC · Espejo Dorado Ranura Negra  
+  - Base real: `public/images/catalogo/lamas-wpc/wp-21.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/wp-21-instalado.jpg`
+- [ ] **WP-22** (`WP-22`) — Lama WPC · Nogal Oscuro Chocolate  
+  - Base real: `public/images/catalogo/lamas-wpc/wp-22.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/wp-22-instalado.jpg`
+- [ ] **WP-23** (`WP-23`) — Lama WPC · Gris Topo Moderno  
+  - Base real: `public/images/catalogo/lamas-wpc/wp-23.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/wp-23-instalado.jpg`
+- [ ] **PF-02** (`PF-02`) — Rollo WPC · Madera Nogal Oscuro  
+  - Base real: `public/images/catalogo/paneles-rollos/pf-02.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/pf-02-instalado.jpg`
+- [ ] **PF-03** (`PF-03`) — Rollo Adhesivo · Mármol Crema Suave  
+  - Base real: `public/images/catalogo/paneles-rollos/pf-03.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/pf-03-instalado.jpg`
 
 ---
 
@@ -114,19 +114,19 @@
 | ✅ Listo | `UV-19` | `UV-19` | Lámina UV · Espejo Rosa Cobre UV | `public/images/catalogo/laminas-uv/uv-19.jpg` | `public/images/referencias/paredes/uv-19-instalado.jpg` |
 | ✅ Listo | `UV-20` | `UV-20` | Lámina UV · Espejo Negro Ahumado UV | `public/images/catalogo/laminas-uv/uv-20.jpg` | `public/images/referencias/paredes/uv-20-instalado.jpg` |
 
-## 3B. Paredes — Murales UV Artísticos y Animales (UV-21 a UV-27) — 4/7 listas
+## 3B. Paredes — Murales UV Artísticos y Animales (UV-21 a UV-27) — 7/7 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
 | ✅ Listo | `UV-21` | `UV-21` | Mural UV · Virgen María Nubes | `public/images/catalogo/laminas-uv/uv-21.jpg` | `public/images/referencias/paredes/uv-21-instalado.jpg` |
 | ✅ Listo | `UV-22` | `UV-22` | Mural UV · Virgen en Oración Dorado | `public/images/catalogo/laminas-uv/uv-22.jpg` | `public/images/referencias/paredes/uv-22-instalado.jpg` |
 | ✅ Listo | `UV-23` | `UV-23` | Mural UV · Caballo Dorado al Galope | `public/images/catalogo/laminas-uv/uv-23.jpg` | `public/images/referencias/paredes/uv-23-instalado.jpg` |
-| ⏳ Pendiente | `UV-24` | `UV-24` | Mural UV · Jaguar Neón Fuego | `public/images/catalogo/laminas-uv/uv-24.jpg` | `public/images/referencias/paredes/uv-24-instalado.jpg` |
-| ⏳ Pendiente | `UV-25` | `UV-25` | Mural UV · Caballo Oscuro Clásico | `public/images/catalogo/laminas-uv/uv-25.jpg` | `public/images/referencias/paredes/uv-25-instalado.jpg` |
+| ✅ Listo | `UV-24` | `UV-24` | Mural UV · Jaguar Neón Fuego | `public/images/catalogo/laminas-uv/uv-24.jpg` | `public/images/referencias/paredes/uv-24-instalado.jpg` |
+| ✅ Listo | `UV-25` | `UV-25` | Mural UV · Caballo Oscuro Clásico | `public/images/catalogo/laminas-uv/uv-25.jpg` | `public/images/referencias/paredes/uv-25-instalado.jpg` |
 | ✅ Listo | `UV-26` | `UV-26` | Mural UV · Tigre Blanco Humo | `public/images/catalogo/laminas-uv/uv-26.jpg` | `public/images/referencias/paredes/uv-26-instalado.jpg` |
-| ⏳ Pendiente | `UV-27` | `UV-27` | Mural UV · Gato Siamés Ojos Azules | `public/images/catalogo/laminas-uv/uv-27.jpg` | `public/images/referencias/paredes/uv-27-instalado.jpg` |
+| ✅ Listo | `UV-27` | `UV-27` | Mural UV · Gato Siamés Ojos Azules | `public/images/catalogo/laminas-uv/uv-27.jpg` | `public/images/referencias/paredes/uv-27-instalado.jpg` |
 
-## 3C. Paredes — Lamas Decorativas WPC Interior (WP-01 a WP-23) — 11/23 listas
+## 3C. Paredes — Lamas Decorativas WPC Interior (WP-01 a WP-23) — 19/23 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
@@ -141,15 +141,15 @@
 | ✅ Listo | `WP-09` | `WP-09` | Lama WPC · Roble Natural Claro | `public/images/catalogo/lamas-wpc/wp-09.jpg` | `public/images/referencias/paredes/wp-09-instalado.jpg` |
 | ✅ Listo | `WP-10` | `WP-10` | Lama WPC · Roble Miel Suave | `public/images/catalogo/lamas-wpc/wp-10.jpg` | `public/images/referencias/paredes/wp-10-instalado.jpg` |
 | ✅ Listo | `WP-11` | `WP-11` | Lama WPC · Gris Cemento Ranura Negra | `public/images/catalogo/lamas-wpc/wp-11.jpg` | `public/images/referencias/paredes/wp-11-instalado.jpg` |
-| ⏳ Pendiente | `WP-12` | `WP-12` | Lama WPC · Madera Cedro Cálido | `public/images/catalogo/lamas-wpc/wp-12.jpg` | `public/images/referencias/paredes/wp-12-instalado.jpg` |
-| ⏳ Pendiente | `WP-13` | `WP-13` | Lama WPC · Nogal Grisáceo Ahumado | `public/images/catalogo/lamas-wpc/wp-13.jpg` | `public/images/referencias/paredes/wp-13-instalado.jpg` |
-| ⏳ Pendiente | `WP-14` | `WP-14` | Lama WPC · Roble Arena Claro | `public/images/catalogo/lamas-wpc/wp-14.jpg` | `public/images/referencias/paredes/wp-14-instalado.jpg` |
-| ⏳ Pendiente | `WP-15` | `WP-15` | Lama WPC · Caoba Rojizo Intenso | `public/images/catalogo/lamas-wpc/wp-15.jpg` | `public/images/referencias/paredes/wp-15-instalado.jpg` |
-| ⏳ Pendiente | `WP-16` | `WP-16` | Lama WPC · Rosa Pastel | `public/images/catalogo/lamas-wpc/wp-16.jpg` | `public/images/referencias/paredes/wp-16-instalado.jpg` |
+| ✅ Listo | `WP-12` | `WP-12` | Lama WPC · Madera Cedro Cálido | `public/images/catalogo/lamas-wpc/wp-12.jpg` | `public/images/referencias/paredes/wp-12-instalado.jpg` |
+| ✅ Listo | `WP-13` | `WP-13` | Lama WPC · Nogal Grisáceo Ahumado | `public/images/catalogo/lamas-wpc/wp-13.jpg` | `public/images/referencias/paredes/wp-13-instalado.jpg` |
+| ✅ Listo | `WP-14` | `WP-14` | Lama WPC · Roble Arena Claro | `public/images/catalogo/lamas-wpc/wp-14.jpg` | `public/images/referencias/paredes/wp-14-instalado.jpg` |
+| ✅ Listo | `WP-15` | `WP-15` | Lama WPC · Caoba Rojizo Intenso | `public/images/catalogo/lamas-wpc/wp-15.jpg` | `public/images/referencias/paredes/wp-15-instalado.jpg` |
+| ✅ Listo | `WP-16` | `WP-16` | Lama WPC · Rosa Pastel | `public/images/catalogo/lamas-wpc/wp-16.jpg` | `public/images/referencias/paredes/wp-16-instalado.jpg` |
 | ⏳ Pendiente | `WP-17` | `WP-17` | Lama WPC · Espejo Plata Ranura Negra | `public/images/catalogo/lamas-wpc/wp-17.jpg` | `public/images/referencias/paredes/wp-17-instalado.jpg` |
-| ⏳ Pendiente | `WP-18` | `WP-18` | Lama WPC · Roble Dorado Veteado | `public/images/catalogo/lamas-wpc/wp-18.jpg` | `public/images/referencias/paredes/wp-18-instalado.jpg` |
-| ⏳ Pendiente | `WP-19` | `WP-19` | Lama WPC · Negro Mármol Veta Blanca | `public/images/catalogo/lamas-wpc/wp-19.jpg` | `public/images/referencias/paredes/wp-19-instalado.jpg` |
-| ⏳ Pendiente | `WP-20` | `WP-20` | Lama WPC · Gris Carbón Textura Madera | `public/images/catalogo/lamas-wpc/wp-20.jpg` | `public/images/referencias/paredes/wp-20-instalado.jpg` |
+| ✅ Listo | `WP-18` | `WP-18` | Lama WPC · Roble Dorado Veteado | `public/images/catalogo/lamas-wpc/wp-18.jpg` | `public/images/referencias/paredes/wp-18-instalado.jpg` |
+| ✅ Listo | `WP-19` | `WP-19` | Lama WPC · Negro Mármol Veta Blanca | `public/images/catalogo/lamas-wpc/wp-19.jpg` | `public/images/referencias/paredes/wp-19-instalado.jpg` |
+| ✅ Listo | `WP-20` | `WP-20` | Lama WPC · Gris Carbón Textura Madera | `public/images/catalogo/lamas-wpc/wp-20.jpg` | `public/images/referencias/paredes/wp-20-instalado.jpg` |
 | ⏳ Pendiente | `WP-21` | `WP-21` | Lama WPC · Espejo Dorado Ranura Negra | `public/images/catalogo/lamas-wpc/wp-21.jpg` | `public/images/referencias/paredes/wp-21-instalado.jpg` |
 | ⏳ Pendiente | `WP-22` | `WP-22` | Lama WPC · Nogal Oscuro Chocolate | `public/images/catalogo/lamas-wpc/wp-22.jpg` | `public/images/referencias/paredes/wp-22-instalado.jpg` |
 | ⏳ Pendiente | `WP-23` | `WP-23` | Lama WPC · Gris Topo Moderno | `public/images/catalogo/lamas-wpc/wp-23.jpg` | `public/images/referencias/paredes/wp-23-instalado.jpg` |
