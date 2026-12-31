@@ -9,27 +9,27 @@
 > ```
 > El script detecta automáticamente qué archivos ya existen en disco, activa la pestaña **"Foto catálogo | Así se ve instalado"** en esos productos y actualiza esta lista.
 
-## Resumen general: **95 / 111 listas** (16 pendientes)
+## Resumen general: **104 / 111 listas** (7 pendientes)
 
 ### Próxima tanda recomendada para retomar (cuando se renueve la cuota de imágenes)
-- [ ] **PF-10** (`PF-10`) — Rollo Metalizado · Cuadro Dorado Metalizado  
-  - Base real: `public/images/catalogo/paneles-rollos/pf-10.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/pf-10-instalado.jpg`
-- [ ] **PF-11** (`PF-11`) — Rollo Metalizado · Cuadro Negro Metalizado  
-  - Base real: `public/images/catalogo/paneles-rollos/pf-11.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/pf-11-instalado.jpg`
-- [ ] **PF-12** (`PF-12`) — Rollo Metalizado · Hexágono Dorado Metalizado  
-  - Base real: `public/images/catalogo/paneles-rollos/pf-12.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/pf-12-instalado.jpg`
-- [ ] **PF-13** (`PF-13`) — Rollo WPC · Listones Café Wengué  
-  - Base real: `public/images/catalogo/paneles-rollos/pf-13.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/pf-13-instalado.jpg`
-- [ ] **PF-14** (`PF-14`) — Rollo WPC · Listones Gris Roble  
-  - Base real: `public/images/catalogo/paneles-rollos/pf-14.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/pf-14-instalado.jpg`
-- [ ] **PF-15** (`PF-15`) — Rollo Adhesivo · Mármol Rosa y Oro  
-  - Base real: `public/images/catalogo/paneles-rollos/pf-15.jpg`  
-  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/pf-15-instalado.jpg`
+- [ ] **PF-18** (`PF-18`) — Rollo Adhesivo · Mármol Blanco Veta Café Oro  
+  - Base real: `public/images/catalogo/paneles-rollos/pf-18.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/pf-18-instalado.jpg`
+- [ ] **PF-19** (`PF-19`) — Rollo WPC · Listones Roble Claro  
+  - Base real: `public/images/catalogo/paneles-rollos/pf-19.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/pf-19-instalado.jpg`
+- [ ] **PF-20** (`PF-20`) — Rollo Adhesivo · Mármol Blanco Veta Dorada  
+  - Base real: `public/images/catalogo/paneles-rollos/pf-20.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/pf-20-instalado.jpg`
+- [ ] **PF-22** (`PF-22`) — Rollo WPC · Mármol Negro con Filo Dorado  
+  - Base real: `public/images/catalogo/paneles-rollos/pf-22.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/pf-22-instalado.jpg`
+- [ ] **LM-01** (`LM-01`) — Listón Panel PS · Blanco con Detalle Plateado  
+  - Base real: `public/images/catalogo/listones-metalicos/lm-01.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/lm-01-instalado.jpg`
+- [ ] **LM-02** (`LM-02`) — Listón Panel PS · Blanco con Detalle Dorado  
+  - Base real: `public/images/catalogo/listones-metalicos/lm-02.jpg`  
+  - Destino (960×720 JPEG q85): `public/images/referencias/paredes/lm-02-instalado.jpg`
 
 ---
 
@@ -154,7 +154,7 @@
 | ✅ Listo | `WP-22` | `WP-22` | Lama WPC · Nogal Oscuro Chocolate | `public/images/catalogo/lamas-wpc/wp-22.jpg` | `public/images/referencias/paredes/wp-22-instalado.jpg` |
 | ✅ Listo | `WP-23` | `WP-23` | Lama WPC · Gris Topo Moderno | `public/images/catalogo/lamas-wpc/wp-23.jpg` | `public/images/referencias/paredes/wp-23-instalado.jpg` |
 
-## 3D. Paredes — Rollos Decorativos 60×3 m (PF-02 a PF-22) — 8/21 listas
+## 3D. Paredes — Rollos Decorativos 60×3 m (PF-02 a PF-22) — 17/21 listas
 
 | Estado | Ref. | SKU | Producto | Foto real base | Imagen instalada destino |
 |---|---|---|---|---|---|
@@ -166,18 +166,18 @@
 | ✅ Listo | `PF-07` | `PF-07` | Rollo WPC · Acanalado Roble Medio | `public/images/catalogo/paneles-rollos/pf-07.jpg` | `public/images/referencias/paredes/pf-07-instalado.jpg` |
 | ✅ Listo | `PF-08` | `PF-08` | Rollo WPC · Listones Cerezo Cálido | `public/images/catalogo/paneles-rollos/pf-08.jpg` | `public/images/referencias/paredes/pf-08-instalado.jpg` |
 | ✅ Listo | `PF-09` | `PF-09` | Rollo WPC · Listones Roble Miel | `public/images/catalogo/paneles-rollos/pf-09.jpg` | `public/images/referencias/paredes/pf-09-instalado.jpg` |
-| ⏳ Pendiente | `PF-10` | `PF-10` | Rollo Metalizado · Cuadro Dorado Metalizado | `public/images/catalogo/paneles-rollos/pf-10.jpg` | `public/images/referencias/paredes/pf-10-instalado.jpg` |
-| ⏳ Pendiente | `PF-11` | `PF-11` | Rollo Metalizado · Cuadro Negro Metalizado | `public/images/catalogo/paneles-rollos/pf-11.jpg` | `public/images/referencias/paredes/pf-11-instalado.jpg` |
-| ⏳ Pendiente | `PF-12` | `PF-12` | Rollo Metalizado · Hexágono Dorado Metalizado | `public/images/catalogo/paneles-rollos/pf-12.jpg` | `public/images/referencias/paredes/pf-12-instalado.jpg` |
-| ⏳ Pendiente | `PF-13` | `PF-13` | Rollo WPC · Listones Café Wengué | `public/images/catalogo/paneles-rollos/pf-13.jpg` | `public/images/referencias/paredes/pf-13-instalado.jpg` |
-| ⏳ Pendiente | `PF-14` | `PF-14` | Rollo WPC · Listones Gris Roble | `public/images/catalogo/paneles-rollos/pf-14.jpg` | `public/images/referencias/paredes/pf-14-instalado.jpg` |
-| ⏳ Pendiente | `PF-15` | `PF-15` | Rollo Adhesivo · Mármol Rosa y Oro | `public/images/catalogo/paneles-rollos/pf-15.jpg` | `public/images/referencias/paredes/pf-15-instalado.jpg` |
-| ⏳ Pendiente | `PF-16` | `PF-16` | Rollo Adhesivo · Mármol Gris Humo | `public/images/catalogo/paneles-rollos/pf-16.jpg` | `public/images/referencias/paredes/pf-16-instalado.jpg` |
-| ⏳ Pendiente | `PF-17` | `PF-17` | Rollo Adhesivo · Mármol Blanco Carrara | `public/images/catalogo/paneles-rollos/pf-17.jpg` | `public/images/referencias/paredes/pf-17-instalado.jpg` |
+| ✅ Listo | `PF-10` | `PF-10` | Rollo Metalizado · Cuadro Dorado Metalizado | `public/images/catalogo/paneles-rollos/pf-10.jpg` | `public/images/referencias/paredes/pf-10-instalado.jpg` |
+| ✅ Listo | `PF-11` | `PF-11` | Rollo Metalizado · Cuadro Negro Metalizado | `public/images/catalogo/paneles-rollos/pf-11.jpg` | `public/images/referencias/paredes/pf-11-instalado.jpg` |
+| ✅ Listo | `PF-12` | `PF-12` | Rollo Metalizado · Hexágono Dorado Metalizado | `public/images/catalogo/paneles-rollos/pf-12.jpg` | `public/images/referencias/paredes/pf-12-instalado.jpg` |
+| ✅ Listo | `PF-13` | `PF-13` | Rollo WPC · Listones Café Wengué | `public/images/catalogo/paneles-rollos/pf-13.jpg` | `public/images/referencias/paredes/pf-13-instalado.jpg` |
+| ✅ Listo | `PF-14` | `PF-14` | Rollo WPC · Listones Gris Roble | `public/images/catalogo/paneles-rollos/pf-14.jpg` | `public/images/referencias/paredes/pf-14-instalado.jpg` |
+| ✅ Listo | `PF-15` | `PF-15` | Rollo Adhesivo · Mármol Rosa y Oro | `public/images/catalogo/paneles-rollos/pf-15.jpg` | `public/images/referencias/paredes/pf-15-instalado.jpg` |
+| ✅ Listo | `PF-16` | `PF-16` | Rollo Adhesivo · Mármol Gris Humo | `public/images/catalogo/paneles-rollos/pf-16.jpg` | `public/images/referencias/paredes/pf-16-instalado.jpg` |
+| ✅ Listo | `PF-17` | `PF-17` | Rollo Adhesivo · Mármol Blanco Carrara | `public/images/catalogo/paneles-rollos/pf-17.jpg` | `public/images/referencias/paredes/pf-17-instalado.jpg` |
 | ⏳ Pendiente | `PF-18` | `PF-18` | Rollo Adhesivo · Mármol Blanco Veta Café Oro | `public/images/catalogo/paneles-rollos/pf-18.jpg` | `public/images/referencias/paredes/pf-18-instalado.jpg` |
 | ⏳ Pendiente | `PF-19` | `PF-19` | Rollo WPC · Listones Roble Claro | `public/images/catalogo/paneles-rollos/pf-19.jpg` | `public/images/referencias/paredes/pf-19-instalado.jpg` |
 | ⏳ Pendiente | `PF-20` | `PF-20` | Rollo Adhesivo · Mármol Blanco Veta Dorada | `public/images/catalogo/paneles-rollos/pf-20.jpg` | `public/images/referencias/paredes/pf-20-instalado.jpg` |
-| ⏳ Pendiente | `PF-21` | `PF-21` | Rollo Adhesivo · Mármol Esmeralda y Oro | `public/images/catalogo/paneles-rollos/pf-21.jpg` | `public/images/referencias/paredes/pf-21-instalado.jpg` |
+| ✅ Listo | `PF-21` | `PF-21` | Rollo Adhesivo · Mármol Esmeralda y Oro | `public/images/catalogo/paneles-rollos/pf-21.jpg` | `public/images/referencias/paredes/pf-21-instalado.jpg` |
 | ⏳ Pendiente | `PF-22` | `PF-22` | Rollo WPC · Mármol Negro con Filo Dorado | `public/images/catalogo/paneles-rollos/pf-22.jpg` | `public/images/referencias/paredes/pf-22-instalado.jpg` |
 
 ## 3E. Paredes — Listones con Detalle Metálico (LM-01 a LM-03) — 0/3 listas
