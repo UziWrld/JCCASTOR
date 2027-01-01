@@ -134,7 +134,7 @@ INSERT OR IGNORE INTO products (id, category_id, slug, name, short_desc, long_de
   ('20000000-0000-4000-8000-000000000015', '10000000-0000-4000-8000-000000000005', 'tornilleria-anclajes-fijacion', 'Tornillería, Anclajes y Puntillas', 'Tornillo lenteja, estructura, autoperforante, anclajes interior/exterior y puntillas.', 'Fijaciones completas para el montaje seguro de estructura metálica, láminas PVC y paneles WPC. Disponible por unidad, bolsa o caja (consultar precio de caja/bolsa por WhatsApp).', '{"Aplicación":"Fijación de techos PVC y muros WPC","Presentaciones":"Unidad · Bolsa · Caja"}', '["Todo lo necesario para instalar en un solo pedido","Anclajes específicos para WPC interior y exterior","Tornillería galvanizada de alta fijación"]', 0, 1),
   ('20000000-0000-4000-8000-000000000016', '10000000-0000-4000-8000-000000000005', 'pegante-sj', 'Pegante SJ de Montaje', 'Adhesivo de alta adherencia para instalar láminas UV, paneles WPC, PS y remates sin perforar.', 'Pegante de montaje recomendado por PVC JC CASTOR para fijar láminas UV marmolizadas, paneles PS, WPC y guarda escobas de forma firme y limpia.', '{"Aplicación":"Láminas UV, WPC, PS, guarda escobas y perfiles","Tipo":"Adhesivo de montaje"}', '["Fuerte agarre inicial sobre muros nivelados","Ideal para obra seca sin perforaciones","Indispensable para láminas UV y panel PS"]', 1, 1);
 
--- 224 Imágenes de productos
+-- 230 Imágenes de productos
 INSERT OR IGNORE INTO product_images (id, product_id, url, alt, sort_order, is_cover) VALUES
   ('31100000-0000-4000-8000-000000000001', '21000000-0000-4000-8000-000000000001', '/images/referencias/techos/te-01-instalado.jpg', 'Techo PVC · Madera Caoba Rojizo instalado en ambiente', 0, 1),
   ('31000000-0000-4000-8000-000000000001', '21000000-0000-4000-8000-000000000001', '/images/catalogo/techos/te-01.jpg', 'Muestra real · Madera Caoba Rojizo', 1, 0),
@@ -343,14 +343,20 @@ INSERT OR IGNORE INTO product_images (id, product_id, url, alt, sort_order, is_c
   ('37000000-0000-4000-8000-000000000015', '27000000-0000-4000-8000-000000000015', '/images/catalogo/paneles-rollos/pf-16.jpg', 'Muestra real · Mármol Gris Humo', 1, 0),
   ('37100000-0000-4000-8000-000000000016', '27000000-0000-4000-8000-000000000016', '/images/referencias/paredes/pf-17-instalado.jpg', 'Rollo Adhesivo · Mármol Blanco Carrara instalado en ambiente', 0, 1),
   ('37000000-0000-4000-8000-000000000016', '27000000-0000-4000-8000-000000000016', '/images/catalogo/paneles-rollos/pf-17.jpg', 'Muestra real · Mármol Blanco Carrara', 1, 0),
-  ('37000000-0000-4000-8000-000000000017', '27000000-0000-4000-8000-000000000017', '/images/catalogo/paneles-rollos/pf-18.jpg', 'Muestra real · Mármol Blanco Veta Café Oro', 0, 1),
-  ('37000000-0000-4000-8000-000000000018', '27000000-0000-4000-8000-000000000018', '/images/catalogo/paneles-rollos/pf-19.jpg', 'Muestra real · Listones Roble Claro', 0, 1),
-  ('37000000-0000-4000-8000-000000000019', '27000000-0000-4000-8000-000000000019', '/images/catalogo/paneles-rollos/pf-20.jpg', 'Muestra real · Mármol Blanco Veta Dorada', 0, 1),
+  ('37100000-0000-4000-8000-000000000017', '27000000-0000-4000-8000-000000000017', '/images/referencias/paredes/pf-18-instalado.jpg', 'Rollo Adhesivo · Mármol Blanco Veta Café Oro instalado en ambiente', 0, 1),
+  ('37000000-0000-4000-8000-000000000017', '27000000-0000-4000-8000-000000000017', '/images/catalogo/paneles-rollos/pf-18.jpg', 'Muestra real · Mármol Blanco Veta Café Oro', 1, 0),
+  ('37100000-0000-4000-8000-000000000018', '27000000-0000-4000-8000-000000000018', '/images/referencias/paredes/pf-19-instalado.jpg', 'Rollo WPC · Listones Roble Claro instalado en ambiente', 0, 1),
+  ('37000000-0000-4000-8000-000000000018', '27000000-0000-4000-8000-000000000018', '/images/catalogo/paneles-rollos/pf-19.jpg', 'Muestra real · Listones Roble Claro', 1, 0),
+  ('37100000-0000-4000-8000-000000000019', '27000000-0000-4000-8000-000000000019', '/images/referencias/paredes/pf-20-instalado.jpg', 'Rollo Adhesivo · Mármol Blanco Veta Dorada instalado en ambiente', 0, 1),
+  ('37000000-0000-4000-8000-000000000019', '27000000-0000-4000-8000-000000000019', '/images/catalogo/paneles-rollos/pf-20.jpg', 'Muestra real · Mármol Blanco Veta Dorada', 1, 0),
   ('37100000-0000-4000-8000-000000000020', '27000000-0000-4000-8000-000000000020', '/images/referencias/paredes/pf-21-instalado.jpg', 'Rollo Adhesivo · Mármol Esmeralda y Oro instalado en ambiente', 0, 1),
   ('37000000-0000-4000-8000-000000000020', '27000000-0000-4000-8000-000000000020', '/images/catalogo/paneles-rollos/pf-21.jpg', 'Muestra real · Mármol Esmeralda y Oro', 1, 0),
-  ('37000000-0000-4000-8000-000000000021', '27000000-0000-4000-8000-000000000021', '/images/catalogo/paneles-rollos/pf-22.jpg', 'Muestra real · Mármol Negro con Filo Dorado', 0, 1),
-  ('38000000-0000-4000-8000-000000000001', '28000000-0000-4000-8000-000000000001', '/images/catalogo/listones-metalicos/lm-01.jpg', 'Muestra real · Blanco con Detalle Plateado', 0, 1),
-  ('38000000-0000-4000-8000-000000000002', '28000000-0000-4000-8000-000000000002', '/images/catalogo/listones-metalicos/lm-02.jpg', 'Muestra real · Blanco con Detalle Dorado', 0, 1),
+  ('37100000-0000-4000-8000-000000000021', '27000000-0000-4000-8000-000000000021', '/images/referencias/paredes/pf-22-instalado.jpg', 'Rollo WPC · Mármol Negro con Filo Dorado instalado en ambiente', 0, 1),
+  ('37000000-0000-4000-8000-000000000021', '27000000-0000-4000-8000-000000000021', '/images/catalogo/paneles-rollos/pf-22.jpg', 'Muestra real · Mármol Negro con Filo Dorado', 1, 0),
+  ('38100000-0000-4000-8000-000000000001', '28000000-0000-4000-8000-000000000001', '/images/referencias/paredes/lm-01-instalado.jpg', 'Listón Panel PS · Blanco con Detalle Plateado instalado en ambiente', 0, 1),
+  ('38000000-0000-4000-8000-000000000001', '28000000-0000-4000-8000-000000000001', '/images/catalogo/listones-metalicos/lm-01.jpg', 'Muestra real · Blanco con Detalle Plateado', 1, 0),
+  ('38100000-0000-4000-8000-000000000002', '28000000-0000-4000-8000-000000000002', '/images/referencias/paredes/lm-02-instalado.jpg', 'Listón Panel PS · Blanco con Detalle Dorado instalado en ambiente', 0, 1),
+  ('38000000-0000-4000-8000-000000000002', '28000000-0000-4000-8000-000000000002', '/images/catalogo/listones-metalicos/lm-02.jpg', 'Muestra real · Blanco con Detalle Dorado', 1, 0),
   ('38000000-0000-4000-8000-000000000003', '28000000-0000-4000-8000-000000000003', '/images/catalogo/listones-metalicos/lm-03.jpg', 'Muestra real · Nogal con Detalle Dorado', 0, 1),
   ('30000000-0000-4000-8000-000000000008', '20000000-0000-4000-8000-000000000008', '/images/catalogo/paneles-rollos/pf-01.jpg', 'Muestra real · Colección Panel PS Decorativo', 0, 1),
   ('30000000-0000-4000-8000-000000000004', '20000000-0000-4000-8000-000000000004', '/images/prod-pared-wpc.jpg', 'Paneles WPC Plana y Formato Ancho instalados', 0, 1),
